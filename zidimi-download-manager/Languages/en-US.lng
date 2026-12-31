@@ -411,7 +411,7 @@ Browser.RegisterNativeHostError=Could not install native host: {0}
 Title=About
 Description=Fast, modern download manager with HTTP segmentation, resume support, and UI built on Zidimi SDK.
 Version=Version
-License=Apache License 2.0
+License=Zidimi Proprietary License
 BuiltWith=Built on Zidimi SDK
 Close=Close
 

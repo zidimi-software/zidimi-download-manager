@@ -865,6 +865,8 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
     public async Task CaptureDebugScreenshotAsync(string path, string? dialog)
     {
         ContextMenu? debugMenu = null;
+        var sampleItem = _viewModel.Items.FirstOrDefault(i => i.Model.Status == DownloadStatus.Completed && i.Model.TotalBytes > 0)
+            ?? _viewModel.Items.FirstOrDefault();
         await Task.Delay(1500).ConfigureAwait(true);
 
         switch (dialog?.ToLowerInvariant())
@@ -946,31 +948,30 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
                 ShowDialog(ExtensionsDialog);
                 break;
             case "info":
-                var first = _viewModel.Items.FirstOrDefault();
-                if (first is not null)
+                if (sampleItem is not null)
                 {
-                    OpenInfoDialog(first);
+                    OpenInfoDialog(sampleItem);
                 }
 
                 break;
             case "refreshlink":
-                if (_viewModel.Items.FirstOrDefault() is { } refreshRow)
+                if (sampleItem is not null)
                 {
-                    OpenRefreshLink(refreshRow);
+                    OpenRefreshLink(sampleItem);
                 }
 
                 break;
             case "properties":
-                if (_viewModel.Items.FirstOrDefault() is { } propertiesRow)
+                if (sampleItem is not null)
                 {
-                    OpenProperties(propertiesRow);
+                    OpenProperties(sampleItem);
                 }
 
                 break;
             case "fileinfo":
-                if (_viewModel.Items.FirstOrDefault() is { } fileInfoRow)
+                if (sampleItem is not null)
                 {
-                    OpenFileInfo(fileInfoRow.Model);
+                    OpenFileInfo(sampleItem.Model);
                 }
 
                 break;
@@ -978,7 +979,7 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
                 new InputWindow(
                     _localization["Menu.Rename"],
                     _localization["Dialogs.Rename.Prompt"],
-                    _viewModel.Items.FirstOrDefault()?.Model.FileName ?? "file.zip") { Owner = this }.Show();
+                    sampleItem?.Model.FileName ?? "file.zip") { Owner = this }.Show();
                 break;
             case "contextmenu":
                 ItemsList.UpdateLayout();

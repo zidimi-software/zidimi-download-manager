@@ -411,7 +411,7 @@ Browser.RegisterNativeHostError=Không cài được native host: {0}
 Title=Giới thiệu
 Description=Trình quản lý tải xuống nhanh, hiện đại với tải phân đoạn HTTP đa luồng, hỗ trợ tiếp tục và giao diện xây dựng trên Zidimi SDK.
 Version=Phiên bản
-License=Apache License 2.0
+License=Giấy phép độc quyền Zidimi
 BuiltWith=Xây dựng trên Zidimi SDK
 Close=Đóng
 

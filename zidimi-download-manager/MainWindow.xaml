@@ -23,13 +23,13 @@
     <Window.Resources>
         <Style x:Key="SearchInput" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
             <Setter Property="Height" Value="32" />
-            <Setter Property="Padding" Value="10,0" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="{StaticResource Design.Padding.Small}" />
+            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Body}" />
         </Style>
 
         <Style x:Key="SearchWatermark" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Body}" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Margin" Value="11,0,0,0" />
             <Setter Property="IsHitTestVisible" Value="False" />
@@ -50,13 +50,13 @@
         <Style x:Key="DetailKey" TargetType="TextBlock">
             <Setter Property="Width" Value="90" />
             <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Small}" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
 
         <Style x:Key="DetailValue" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Small}" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
@@ -64,7 +64,7 @@
         <!-- Segmented bandwidth buttons (Cao / Vừa / Chậm): 20px tall, joined borders -->
         <Style x:Key="SegmentRadio" TargetType="RadioButton">
             <Setter Property="Height" Value="20" />
-            <Setter Property="Padding" Value="8,0" />
+            <Setter Property="Padding" Value="{StaticResource Design.Padding.Nav}" />
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
             <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
@@ -138,7 +138,7 @@
             <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ControlLineBrush}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="CornerRadius" Value="{StaticResource Design.Radius.Large}" />
             <Setter Property="HorizontalAlignment" Value="Center" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Effect">
@@ -153,35 +153,35 @@
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
             <Setter Property="BorderThickness" Value="0,0,0,1" />
             <Setter Property="CornerRadius" Value="8,8,0,0" />
-            <Setter Property="Padding" Value="20,0" />
+            <Setter Property="Padding" Value="{StaticResource Design.Padding.DialogHeader}" />
         </Style>
         <Style x:Key="DialogTitle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Body}" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style x:Key="DialogBody" TargetType="Border">
-            <Setter Property="Padding" Value="20,16" />
+            <Setter Property="Padding" Value="{StaticResource Design.Padding.DialogBody}" />
         </Style>
         <Style x:Key="DialogFooter" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource ChromeBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
             <Setter Property="BorderThickness" Value="0,1,0,0" />
             <Setter Property="CornerRadius" Value="0,0,8,8" />
-            <Setter Property="Padding" Value="20,12" />
+            <Setter Property="Padding" Value="{StaticResource Design.Padding.DialogFooter}" />
         </Style>
         <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Small}" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
-            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="Margin" Value="{StaticResource Design.Margin.Bottom4}" />
         </Style>
         <Style x:Key="FieldHint" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Margin" Value="0,4,0,0" />
+            <Setter Property="Margin" Value="{StaticResource Design.Margin.Top4}" />
         </Style>
         <Style x:Key="FieldError" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11.5" />
@@ -242,7 +242,7 @@
             <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
             <Setter Property="BorderThickness" Value="0,0,0,1" />
-            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Padding" Value="{StaticResource Design.Padding.Small}" />
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
@@ -250,10 +250,10 @@
             <Setter Property="HorizontalContentAlignment" Value="Right" />
         </Style>
         <Style x:Key="DownloadCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource ZidimiDataGridCellStyle}">
-            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Padding" Value="{StaticResource Design.Padding.Small}" />
         </Style>
         <Style x:Key="DownloadCellText" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Small}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
@@ -347,7 +347,7 @@
                     Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="0,0,0,1"
-                    Padding="8,0">
+                    Padding="{StaticResource Design.Padding.Nav}">
                 <DockPanel LastChildFill="True">
                     <Grid DockPanel.Dock="Right" Width="120" Height="32" VerticalAlignment="Center">
                         <TextBox x:Name="SearchBox"
@@ -363,54 +363,54 @@
                                 ToolTip="{DynamicResource Lng.Toolbar.AddTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Add}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.AddLink}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.AddLink}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding ResumeSelectedCommand}"
                                 ToolTip="{DynamicResource Lng.Item.Resume}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Resume}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.Resume}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.Resume}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding PauseSelectedCommand}"
                                 ToolTip="{DynamicResource Lng.Item.Pause}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Pause}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.Pause}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.Pause}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding PauseAllCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.PauseAllTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Stop}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.StopAll}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.StopAll}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding DeleteSelectedCommand}"
                                 ToolTip="{DynamicResource Lng.Menu.DeleteSelected}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Delete}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.Delete}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.Delete}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding DeleteCompletedCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.DeleteDoneTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Clean}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.CleanDone}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.CleanDone}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Border Width="1" Height="32" Background="{DynamicResource BorderBrush}" Margin="4,0" />
@@ -418,45 +418,45 @@
                                 ToolTip="{DynamicResource Lng.Toolbar.SchedulerTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Clock}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.Scheduler}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.Scheduler}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding StartQueueCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.RunQueueTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.QueueStart}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.RunQueue}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.RunQueue}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding StopQueueCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.StopQueueTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.QueueStop}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.StopQueue}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.StopQueue}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding OpenScanCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.ScanPageTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Globe}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.ScanPage}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.ScanPage}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Style="{StaticResource TToolButton}" Command="{Binding OpenSettingsCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.SettingsTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Settings}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
-                                      StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      StrokeThickness="{StaticResource Design.Stroke.Icon}" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
-                                <TextBlock Text="{DynamicResource Lng.Toolbar.Settings}" Margin="0,2,0,0" HorizontalAlignment="Center" />
+                                <TextBlock Text="{DynamicResource Lng.Toolbar.Settings}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -482,7 +482,7 @@
                                 <DataTemplate DataType="{x:Type vm:FilterNodeViewModel}">
                                     <Button Style="{StaticResource TNavButton}"
                                             Height="26"
-                                            Margin="0,0,0,2"
+                                            Margin="{StaticResource Design.Margin.TightBottom}"
                                             Padding="{Binding Indent}"
                                             Tag="{Binding IsSelected}"
                                             Command="{Binding DataContext.SelectNodeCommand, RelativeSource={RelativeSource AncestorType={x:Type z:ZidimiWindow}}}"
@@ -502,7 +502,7 @@
                                                   Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Left" />
                                             <TextBlock Grid.Column="2" Text="{Binding Label}" Margin="5,0,0,0"
                                                        TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="3" Text="{Binding CountText}" FontSize="11"
+                                            <TextBlock Grid.Column="3" Text="{Binding CountText}" FontSize="{StaticResource Design.Font.Size.Caption}"
                                                        Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                                         </Grid>
                                     </Button>
@@ -555,7 +555,7 @@
                                                 <z:ZidimiBadge Content="{Binding ExtBadge}" Padding="4,0" Height="16" MinWidth="30"
                                                                FontSize="9" FontWeight="Bold" Background="Transparent"
                                                                Foreground="{DynamicResource TextMutedBrush}" />
-                                                <TextBlock Text="{Binding FileName}" Margin="8,0,0,0" FontSize="12"
+                                                <TextBlock Text="{Binding FileName}" Margin="{StaticResource Design.Margin.InlineStart}" FontSize="{StaticResource Design.Font.Size.Small}"
                                                            Foreground="{DynamicResource TextPrimaryBrush}"
                                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
@@ -590,7 +590,7 @@
                                                         </Style>
                                                     </z:ZidimiProgressBar.Style>
                                                 </z:ZidimiProgressBar>
-                                                <TextBlock Text="{Binding StatusShortText}" Margin="6,0,0,0" FontSize="12" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding StatusShortText}" Margin="6,0,0,0" FontSize="{StaticResource Design.Font.Size.Small}" VerticalAlignment="Center">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock">
                                                             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -635,17 +635,17 @@
                         <!-- Empty state -->
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
                                     Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibilityConverter}}">
-                            <Path Data="{StaticResource ZIcon.Download}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="1.7"
+                            <Path Data="{StaticResource ZIcon.Download}" Stroke="{DynamicResource TextPrimaryBrush}" StrokeThickness="{StaticResource Design.Stroke.Icon}"
                                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                                   Width="56" Height="56" Stretch="Uniform" HorizontalAlignment="Center" Margin="0,0,0,16" />
-                            <TextBlock Text="{DynamicResource Lng.Empty.TitleShort}" FontSize="20" FontWeight="SemiBold"
+                            <TextBlock Text="{DynamicResource Lng.Empty.TitleShort}" FontSize="{StaticResource Design.Font.Size.Title}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" />
-                            <TextBlock Text="{DynamicResource Lng.Empty.SubtitleLong}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                            <TextBlock Text="{DynamicResource Lng.Empty.SubtitleLong}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}"
                                        Margin="0,6,0,16" MaxWidth="420" TextWrapping="Wrap" TextAlignment="Center" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                                 <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Toolbar.AddLink}"
                                         Command="{Binding AddNewCommand}" />
-                                <Button Content="{DynamicResource Lng.Empty.InstallExtension}" Margin="8,0,0,0"
+                                <Button Content="{DynamicResource Lng.Empty.InstallExtension}" Margin="{StaticResource Design.Margin.InlineStart}"
                                         Command="{Binding OpenExtensionsCommand}" />
                             </StackPanel>
                         </StackPanel>
@@ -660,24 +660,24 @@
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
 
-                            <Border Grid.Row="0" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="8,0">
+                            <Border Grid.Row="0" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="{StaticResource Design.Padding.Nav}">
                                 <DockPanel LastChildFill="True">
-                                    <Button DockPanel.Dock="Right" Style="{StaticResource TGhostButton}" Height="24" Padding="8,0"
-                                            FontSize="12" Foreground="{DynamicResource AccentForegroundBrush}"
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource TGhostButton}" Height="24" Padding="{StaticResource Design.Padding.Nav}"
+                                            FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource AccentForegroundBrush}"
                                             Content="{DynamicResource Lng.Details.OpenWindow}"
                                             Command="{Binding OpenDetailsCommand}"
                                             VerticalAlignment="Center" />
                                     <StackPanel Orientation="Horizontal">
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="12" GroupName="DetailTabs"
+                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabGeneral}" Tag="General"
                                                      IsChecked="{Binding IsGeneralTab, Mode=OneWay}" Click="OnDetailTabClick" />
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="12" GroupName="DetailTabs"
+                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabProgress}" Tag="Progress"
                                                      IsChecked="{Binding IsProgressTab, Mode=OneWay}" Click="OnDetailTabClick" />
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="12" GroupName="DetailTabs"
+                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabFiles}" Tag="Files"
                                                      IsChecked="{Binding IsFilesTab, Mode=OneWay}" Click="OnDetailTabClick" />
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="12" GroupName="DetailTabs"
+                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabLog}" Tag="Log"
                                                      IsChecked="{Binding IsLogTab, Mode=OneWay}" Click="OnDetailTabClick" />
                                     </StackPanel>
@@ -751,7 +751,7 @@
                                         </ItemsControl.ItemTemplate>
                                         </ItemsControl>
 
-                                        <ItemsControl ItemsSource="{Binding SelectedItem.ProgressBlocks}" Margin="0,10,0,0">
+                                        <ItemsControl ItemsSource="{Binding SelectedItem.ProgressBlocks}" Margin="{StaticResource Design.Margin.Top10}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <UniformGrid Columns="50" Rows="4" />
@@ -780,7 +780,7 @@
 
                             <TextBlock Grid.Row="1" Text="{DynamicResource Lng.Details.SelectHint}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
-                                       FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                                       FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}"
                                        Visibility="{Binding HasSelectedItem, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
                         </Grid>
                     </Border>
@@ -792,7 +792,7 @@
                     Background="{DynamicResource ChromeBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="0,1,0,0"
-                    Padding="12,0">
+                    Padding="{StaticResource Design.Padding.Horizontal12}">
                 <DockPanel LastChildFill="True">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{DynamicResource Lng.StatusBar.Bandwidth}" Style="{StaticResource StatusBarText}" Margin="0,0,6,0" />
@@ -832,46 +832,46 @@
                         <StackPanel>
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource Lng.Dialogs.Add.Url}" />
                             <TextBox Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Style="{StaticResource FieldError}" Text="{Binding UrlError}" Margin="0,4,0,0" />
+                            <TextBlock Style="{StaticResource FieldError}" Text="{Binding UrlError}" Margin="{StaticResource Design.Margin.Top4}" />
 
                             <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1"
-                                    CornerRadius="6" Padding="10,12" Margin="0,14,0,0">
+                                    CornerRadius="{StaticResource Design.Radius.Medium}" Padding="10,12" Margin="0,14,0,0">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="32" />
                                         <ColumnDefinition Width="12" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Width="32" Height="36" CornerRadius="4" VerticalAlignment="Center"
+                                    <Border Grid.Column="0" Width="32" Height="36" CornerRadius="{StaticResource Design.Radius.Small}" VerticalAlignment="Center"
                                             BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1" Background="{DynamicResource SurfaceBrush}">
                                         <TextBlock Text="{Binding ExtBadge}" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"
-                                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="{StaticResource Design.Margin.Bottom4}" />
                                     </Border>
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding FileName}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                                        <TextBlock Text="{Binding FileName}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                                    TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding PreviewSummary}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
-                                                   Margin="0,2,0,0" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding PreviewSummary}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}"
+                                                   Margin="{StaticResource Design.Margin.CaptionTop}" TextTrimming="CharacterEllipsis" />
                                     </StackPanel>
                                 </Grid>
                             </Border>
 
                             <Border Visibility="{Binding IsVideo, Converter={StaticResource BoolToVisibilityConverter}}"
                                     Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1"
-                                    CornerRadius="6" Padding="10" Margin="0,12,0,0">
+                                    CornerRadius="{StaticResource Design.Radius.Medium}" Padding="10" Margin="{StaticResource Design.Margin.SectionTop}">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="104" />
                                         <ColumnDefinition Width="12" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Width="104" Height="60" CornerRadius="4" Background="{DynamicResource ChromeBrush}" ClipToBounds="True">
+                                    <Border Grid.Column="0" Width="104" Height="60" CornerRadius="{StaticResource Design.Radius.Small}" Background="{DynamicResource ChromeBrush}" ClipToBounds="True">
                                         <Image Source="{Binding VideoThumbnail}" Stretch="UniformToFill" />
                                     </Border>
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding VideoTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                                        <TextBlock Text="{Binding VideoTitle}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                                    TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Text="{Binding VideoMeta}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,4"
+                                        <TextBlock Text="{Binding VideoMeta}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,4"
                                                    TextTrimming="CharacterEllipsis" />
                                         <ComboBox ItemsSource="{Binding Qualities}" DisplayMemberPath="Label" Width="200" HorizontalAlignment="Left"
                                                   SelectedItem="{Binding SelectedQuality, Mode=TwoWay}" />
@@ -889,11 +889,11 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBox Grid.Column="0" Text="{Binding FolderPath, UpdateSourceTrigger=PropertyChanged}" />
-                                <Button Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Add.Browse}" Margin="8,0,0,0"
+                                <Button Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Add.Browse}" Margin="{StaticResource Design.Margin.InlineStart}"
                                         Command="{Binding BrowseFolderCommand}" />
                             </Grid>
-                            <TextBlock Text="{Binding FreeSpaceText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" />
-                            <TextBlock Style="{StaticResource FieldError}" Text="{Binding FolderError}" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding FreeSpaceText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.Top4}" />
+                            <TextBlock Style="{StaticResource FieldError}" Text="{Binding FolderError}" Margin="{StaticResource Design.Margin.Top4}" />
 
                             <Grid Margin="0,14,0,0">
                                 <Grid.ColumnDefinitions>
@@ -917,8 +917,8 @@
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Add.Cancel}" Click="OnAddDialogCancelClick" />
-                            <Button Content="{DynamicResource Lng.Dialogs.Add.SaveLater}" Margin="8,0,0,0" Command="{Binding SaveLaterCommand}" />
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Add.Start}" Margin="8,0,0,0"
+                            <Button Content="{DynamicResource Lng.Dialogs.Add.SaveLater}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding SaveLaterCommand}" />
+                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Add.Start}" Margin="{StaticResource Design.Margin.InlineStart}"
                                     Command="{Binding DownloadCommand}" />
                         </StackPanel>
                     </Border>
@@ -952,10 +952,10 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBox Grid.Column="0" Text="{Binding PageUrl, UpdateSourceTrigger=PropertyChanged}" />
-                                <Button Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Batch.ScanPage}" Margin="8,0,0,0"
+                                <Button Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Batch.ScanPage}" Margin="{StaticResource Design.Margin.InlineStart}"
                                         Command="{Binding ScanCommand}" />
                             </Grid>
-                            <Grid Grid.Row="1" Margin="0,12,0,0">
+                            <Grid Grid.Row="1" Margin="{StaticResource Design.Margin.SectionTop}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="150" />
@@ -965,25 +965,25 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Batch.OnlyShow}" FontSize="12" FontWeight="SemiBold"
+                                <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Batch.OnlyShow}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <ComboBox Grid.Column="1" ItemsSource="{Binding TypeFilters}" DisplayMemberPath="Label"
                                           SelectedItem="{Binding SelectedTypeFilter, Mode=TwoWay}" />
                                 <TextBox Grid.Column="3" Text="{Binding NameFilter, UpdateSourceTrigger=PropertyChanged}"
                                          ToolTip="{DynamicResource Lng.Dialogs.Batch.NameFilterTooltip}" />
-                                <Button Grid.Column="5" Style="{StaticResource TGhostButton}" Height="26" Padding="10,0" FontSize="12"
+                                <Button Grid.Column="5" Style="{StaticResource TGhostButton}" Height="26" Padding="{StaticResource Design.Padding.Small}" FontSize="{StaticResource Design.Font.Size.Small}"
                                         Content="{DynamicResource Lng.Dialogs.Batch.SelectAll}" Command="{Binding SelectAllCommand}" />
-                                <Button Grid.Column="6" Style="{StaticResource TGhostButton}" Height="26" Padding="10,0" FontSize="12"
+                                <Button Grid.Column="6" Style="{StaticResource TGhostButton}" Height="26" Padding="{StaticResource Design.Padding.Small}" FontSize="{StaticResource Design.Font.Size.Small}"
                                         Content="{DynamicResource Lng.Dialogs.Batch.DeselectAll}" Command="{Binding DeselectAllCommand}" />
                             </Grid>
-                            <TextBlock Grid.Row="2" Style="{StaticResource FieldError}" Text="{Binding ErrorText}" Margin="0,8,0,0" />
-                            <Border Grid.Row="3" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Margin="0,12,0,0">
+                            <TextBlock Grid.Row="2" Style="{StaticResource FieldError}" Text="{Binding ErrorText}" Margin="{StaticResource Design.Margin.Top8}" />
+                            <Border Grid.Row="3" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Margin="{StaticResource Design.Margin.SectionTop}">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="30" />
                                         <RowDefinition Height="*" />
                                     </Grid.RowDefinitions>
-                                    <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                                    <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="{StaticResource Design.Padding.Horizontal12}">
                                         <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="16" />
@@ -1004,7 +1004,7 @@
                                         <ItemsControl ItemsSource="{Binding Files}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border MinHeight="34" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                                                    <Border MinHeight="34" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="{StaticResource Design.Padding.Horizontal12}">
                                                         <Grid>
                                                             <Grid.ColumnDefinitions>
                                                                 <ColumnDefinition Width="16" />
@@ -1014,10 +1014,10 @@
                                                                 <ColumnDefinition Width="90" />
                                                             </Grid.ColumnDefinitions>
                                                             <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center" />
-                                                            <TextBlock Grid.Column="2" Text="{Binding Name}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                            <TextBlock Grid.Column="2" Text="{Binding Name}" FontSize="{StaticResource Design.Font.Size.Body}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                                                            <TextBlock Grid.Column="3" Text="{Binding Ext}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
-                                                            <TextBlock Grid.Column="4" Text="{Binding SizeText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                                                            <TextBlock Grid.Column="3" Text="{Binding Ext}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="4" Text="{Binding SizeText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}"
                                                                        VerticalAlignment="Center" HorizontalAlignment="Right" />
                                                         </Grid>
                                                     </Border>
@@ -1033,10 +1033,10 @@
                         <DockPanel LastChildFill="True">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                 <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Batch.Cancel}" Click="OnBatchDialogCancelClick" />
-                                <Button Style="{StaticResource TPrimaryButton}" Content="{Binding GoText}" Margin="8,0,0,0"
+                                <Button Style="{StaticResource TPrimaryButton}" Content="{Binding GoText}" Margin="{StaticResource Design.Margin.InlineStart}"
                                         Command="{Binding DownloadCommand}" />
                             </StackPanel>
-                            <TextBlock Text="{Binding SummaryText}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                            <TextBlock Text="{Binding SummaryText}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                        VerticalAlignment="Center" />
                         </DockPanel>
                     </Border>
@@ -1058,18 +1058,18 @@
                     </Border>
                     <Border Grid.Row="1" Style="{StaticResource DialogBody}">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Pattern.Hint}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
-                            <Grid Margin="0,10,0,0">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Pattern.Hint}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" />
+                            <Grid Margin="{StaticResource Design.Margin.Top10}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="92" />
                                     <ColumnDefinition Width="12" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Pattern.Url}" FontSize="12" FontWeight="SemiBold"
+                                <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Pattern.Url}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
                                 <TextBox Grid.Column="2" Text="{Binding PatternUrl, UpdateSourceTrigger=PropertyChanged}" />
                             </Grid>
-                            <Grid Margin="0,12,0,0">
+                            <Grid Margin="{StaticResource Design.Margin.SectionTop}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="92" />
                                     <ColumnDefinition Width="12" />
@@ -1083,39 +1083,39 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Pattern.Replace}" FontSize="12" FontWeight="SemiBold"
+                                <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Pattern.Replace}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Dialogs.Batch.FromLabel}" FontSize="12"
+                                <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Dialogs.Batch.FromLabel}" FontSize="{StaticResource Design.Font.Size.Small}"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBox Grid.Column="3" Width="64" Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
-                                <TextBlock Grid.Column="4" Text="{DynamicResource Lng.Dialogs.Pattern.ToLower}" FontSize="12"
+                                <TextBlock Grid.Column="4" Text="{DynamicResource Lng.Dialogs.Pattern.ToLower}" FontSize="{StaticResource Design.Font.Size.Small}"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="8,0,8,0" />
                                 <TextBox Grid.Column="5" Width="64" Text="{Binding To, UpdateSourceTrigger=PropertyChanged}" />
-                                <TextBlock Grid.Column="6" Text="{DynamicResource Lng.Dialogs.Pattern.Digits}" FontSize="12"
+                                <TextBlock Grid.Column="6" Text="{DynamicResource Lng.Dialogs.Pattern.Digits}" FontSize="{StaticResource Design.Font.Size.Small}"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="8,0,8,0" />
                                 <TextBox Grid.Column="7" Width="56" Text="{Binding Digits, UpdateSourceTrigger=PropertyChanged}" />
                             </Grid>
-                            <TextBlock Text="{Binding PreviewTitle}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"
+                            <TextBlock Text="{Binding PreviewTitle}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"
                                        Margin="0,12,0,6" />
-                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8,12" MinHeight="140">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="8,12" MinHeight="140">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <ItemsControl ItemsSource="{Binding PreviewLines}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" Margin="4,3" />
+                                                <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="4,3" />
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
                                 </ScrollViewer>
                             </Border>
-                            <TextBlock Style="{StaticResource FieldError}" Text="{Binding ErrorText}" Margin="0,6,0,0" />
+                            <TextBlock Style="{StaticResource FieldError}" Text="{Binding ErrorText}" Margin="{StaticResource Design.Margin.Top6}" />
                         </StackPanel>
                     </Border>
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Batch.Cancel}" Click="OnPatternDialogCancelClick" />
-                            <Button Content="{DynamicResource Lng.Dialogs.Pattern.AddToQueue}" Margin="8,0,0,0" Command="{Binding AddToQueueCommand}" />
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{Binding CountButtonText}" Margin="8,0,0,0" Command="{Binding DownloadCommand}" />
+                            <Button Content="{DynamicResource Lng.Dialogs.Pattern.AddToQueue}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding AddToQueueCommand}" />
+                            <Button Style="{StaticResource TPrimaryButton}" Content="{Binding CountButtonText}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding DownloadCommand}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1136,20 +1136,20 @@
                     </Border>
                     <Border Grid.Row="1" Style="{StaticResource DialogBody}">
                         <StackPanel>
-                            <TextBlock x:Name="DuplicateLeadText" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
-                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,12">
+                            <TextBlock x:Name="DuplicateLeadText" FontSize="{StaticResource Design.Font.Size.Body}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Margin="{StaticResource Design.Margin.RowBottom}" />
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="10,12">
                                 <RadioButton x:Name="DuplicateResumeChoice" GroupName="DupChoice" IsChecked="True" VerticalContentAlignment="Center">
                                     <StackPanel Margin="6,0,0,0">
-                                        <TextBlock Text="{DynamicResource Lng.Dialogs.Duplicate.ResumeOld}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                        <TextBlock x:Name="DuplicateProgressText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                                        <TextBlock Text="{DynamicResource Lng.Dialogs.Duplicate.ResumeOld}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock x:Name="DuplicateProgressText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.CaptionTop}" />
                                     </StackPanel>
                                 </RadioButton>
                             </Border>
-                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,12" Margin="0,8,0,0">
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="10,12" Margin="{StaticResource Design.Margin.Top8}">
                                 <RadioButton x:Name="DuplicateNewChoice" GroupName="DupChoice" VerticalContentAlignment="Center">
                                     <StackPanel Margin="6,0,0,0">
-                                        <TextBlock Text="{DynamicResource Lng.Dialogs.Duplicate.NewFile}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                                        <TextBlock x:Name="DuplicateNewNameText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                                        <TextBlock Text="{DynamicResource Lng.Dialogs.Duplicate.NewFile}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        <TextBlock x:Name="DuplicateNewNameText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.CaptionTop}" />
                                     </StackPanel>
                                 </RadioButton>
                             </Border>
@@ -1158,7 +1158,7 @@
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Duplicate.Cancel}" Click="OnDuplicateCancelClick" />
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Duplicate.Continue}" Click="OnDuplicateContinueClick" Margin="8,0,0,0" />
+                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Duplicate.Continue}" Click="OnDuplicateContinueClick" Margin="{StaticResource Design.Margin.InlineStart}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1179,9 +1179,9 @@
                     </Border>
                     <Border Grid.Row="1" Style="{StaticResource DialogBody}">
                         <StackPanel>
-                            <TextBlock x:Name="DeleteMessageText" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                            <TextBlock x:Name="DeleteMessageText" FontSize="{StaticResource Design.Font.Size.Subtitle}" FontWeight="SemiBold" TextWrapping="Wrap"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Delete.KeepFileHint}" FontSize="12" TextWrapping="Wrap"
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Delete.KeepFileHint}" FontSize="{StaticResource Design.Font.Size.Small}" TextWrapping="Wrap"
                                        Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,12" />
                             <CheckBox x:Name="DeleteFileCheck" Content="{DynamicResource Lng.Dialogs.Delete.AlsoDelete}" />
                         </StackPanel>
@@ -1189,7 +1189,7 @@
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Delete.Cancel}" Click="OnDeleteCancelClick" />
-                            <Button Style="{StaticResource TDangerButton}" Content="{DynamicResource Lng.Dialogs.Delete.Confirm}" Click="OnDeleteConfirmClick" Margin="8,0,0,0" />
+                            <Button Style="{StaticResource TDangerButton}" Content="{DynamicResource Lng.Dialogs.Delete.Confirm}" Click="OnDeleteConfirmClick" Margin="{StaticResource Design.Margin.InlineStart}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1211,18 +1211,18 @@
                     <Border Grid.Row="1" Style="{StaticResource DialogBody}">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                                <Border Width="44" Height="44" CornerRadius="10" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center">
-                                    <Path Data="{StaticResource ZIcon.App}" Stroke="{DynamicResource OnAccentBrush}" StrokeThickness="1.7"
+                                <Border Width="44" Height="44" CornerRadius="{StaticResource Design.Radius.Pill}" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource ZIcon.App}" Stroke="{DynamicResource OnAccentBrush}" StrokeThickness="{StaticResource Design.Stroke.Icon}"
                                           Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="{DynamicResource Lng.App.Title}" FontSize="15" FontWeight="SemiBold"
+                                <StackPanel Margin="{StaticResource Design.Margin.LabelStart}" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.App.Title}" FontSize="{StaticResource Design.Font.Size.Subtitle}" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
-                                    <TextBlock x:Name="AboutVersionText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3,0,0" />
+                                    <TextBlock x:Name="AboutVersionText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,3,0,0" />
                                 </StackPanel>
                             </StackPanel>
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.About.Description}" FontSize="12" TextWrapping="Wrap"
-                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.About.Description}" FontSize="{StaticResource Design.Font.Size.Small}" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" Margin="{StaticResource Design.Margin.RowBottom}" />
                             <TextBlock x:Name="AboutLicenseText" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
                         </StackPanel>
                     </Border>
@@ -1249,26 +1249,26 @@
                     </Border>
                     <Border Grid.Row="1" Style="{StaticResource DialogBody}">
                         <StackPanel>
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.Description}" FontSize="12" TextWrapping="Wrap"
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.Description}" FontSize="{StaticResource Design.Font.Size.Small}" TextWrapping="Wrap"
                                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="8" Padding="14,12" Margin="0,0,0,10">
+                            <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="{StaticResource Design.Radius.Large}" Padding="{StaticResource Design.Padding.Card}" Margin="{StaticResource Design.Margin.RowBottom}">
                                 <StackPanel>
-                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.ClipboardTitle}" FontSize="12.5" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.ClipboardTitle}" FontSize="{StaticResource Design.Font.Size.Nav}" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="{StaticResource Design.Margin.Bottom4}" />
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.ClipboardDescription}" FontSize="11.5" TextWrapping="Wrap"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                 </StackPanel>
                             </Border>
-                            <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="8" Padding="14,12">
+                            <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="{StaticResource Design.Radius.Large}" Padding="{StaticResource Design.Padding.Card}">
                                 <StackPanel>
-                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.BrowserTitle}" FontSize="12.5" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.BrowserTitle}" FontSize="{StaticResource Design.Font.Size.Nav}" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="{StaticResource Design.Margin.Bottom4}" />
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.BrowserDescription}" FontSize="11.5" TextWrapping="Wrap"
                                                Foreground="{DynamicResource TextMutedBrush}" />
-                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.Supported}" FontSize="11" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0" />
-                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.InstallHint}" FontSize="11" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,0" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.Supported}" FontSize="{StaticResource Design.Font.Size.Caption}" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.Top6}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Extensions.InstallHint}" FontSize="{StaticResource Design.Font.Size.Caption}" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.Top6}" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>

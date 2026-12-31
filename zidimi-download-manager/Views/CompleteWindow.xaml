@@ -26,30 +26,30 @@
                     <ColumnDefinition Width="14" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" Width="32" Height="36" CornerRadius="4" VerticalAlignment="Top"
+                <Border Grid.Column="0" Width="32" Height="36" CornerRadius="{StaticResource Design.Radius.Small}" VerticalAlignment="Top"
                         BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1" Background="{DynamicResource SurfaceBrush}">
                     <TextBlock x:Name="ExtText" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"
-                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="{StaticResource Design.Margin.Bottom4}" />
                 </Border>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center">
                     <TextBlock x:Name="FileNameText" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                TextTrimming="CharacterEllipsis" />
-                    <TextBlock x:Name="SummaryText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                    <TextBlock x:Name="SummaryText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.CaptionTop}" />
                 </StackPanel>
             </Grid>
 
-            <TextBlock Text="{DynamicResource Lng.Dialogs.Complete.SavedAt}" FontSize="12" FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+            <TextBlock Text="{DynamicResource Lng.Dialogs.Complete.SavedAt}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="{StaticResource Design.Margin.Bottom4}" />
             <TextBox x:Name="PathBox" IsReadOnly="True" Margin="0,0,0,12" />
 
             <CheckBox x:Name="DontShowCheck" Content="{DynamicResource Lng.Dialogs.Complete.DontShowAgain}" />
         </StackPanel>
 
-        <Border Grid.Row="1" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+        <Border Grid.Row="1" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="{StaticResource Design.Padding.DialogFooter}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Complete.Close}" Click="OnCloseClick" />
-                <Button Content="{DynamicResource Lng.Dialogs.Complete.OpenFolder}" Margin="8,0,0,0" Click="OnOpenFolderClick" />
-                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Complete.OpenFile}" Margin="8,0,0,0" Click="OnOpenFileClick" />
+                <Button Content="{DynamicResource Lng.Dialogs.Complete.OpenFolder}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenFolderClick" />
+                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Complete.OpenFile}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenFileClick" />
             </StackPanel>
         </Border>
     </Grid>

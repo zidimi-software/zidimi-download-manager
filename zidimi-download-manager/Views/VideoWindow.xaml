@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Style="{StaticResource DialogBody}">
             <StackPanel>
-                <Grid Margin="0,0,0,8">
+                <Grid Margin="{StaticResource Design.Margin.Bottom8}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -23,44 +23,44 @@
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Video.FileName}" />
                     <TextBox Grid.Column="2" x:Name="NameBox" />
                 </Grid>
-                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="12,9" Margin="{StaticResource Design.Margin.Bottom8}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <RadioButton x:Name="Mp4High" GroupName="VideoFormat" IsChecked="True" Content="MP4 · 1080p" />
-                        <TextBlock Grid.Column="1" Text="214 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="214 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
-                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="12,9" Margin="{StaticResource Design.Margin.Bottom8}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <RadioButton x:Name="Mp4Medium" GroupName="VideoFormat" Content="MP4 · 720p" />
-                        <TextBlock Grid.Column="1" Text="118 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="118 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
-                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="12,9" Margin="{StaticResource Design.Margin.Bottom8}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <RadioButton x:Name="Mp4Low" GroupName="VideoFormat" Content="MP4 · 480p" />
-                        <TextBlock Grid.Column="1" Text="64 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="64 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
-                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="12,9" Margin="{StaticResource Design.Margin.Bottom8}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <RadioButton x:Name="AudioOnly" GroupName="VideoFormat" Content="{DynamicResource Lng.Dialogs.Video.AudioOnly}" />
-                        <TextBlock Grid.Column="1" Text="9 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="9 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
                 <CheckBox x:Name="SubtitlesCheck" Content="{DynamicResource Lng.Dialogs.Video.Subtitles}" />
@@ -69,8 +69,8 @@
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Video.Cancel}" Click="OnCancelClick" />
-                <Button Content="{DynamicResource Lng.Dialogs.FileInfo.Later}" Margin="8,0,0,0" Click="OnLaterClick" />
-                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Video.Download}" Margin="8,0,0,0" Click="OnDownloadClick" />
+                <Button Content="{DynamicResource Lng.Dialogs.FileInfo.Later}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnLaterClick" />
+                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Video.Download}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnDownloadClick" />
             </StackPanel>
         </Border>
     </Grid>

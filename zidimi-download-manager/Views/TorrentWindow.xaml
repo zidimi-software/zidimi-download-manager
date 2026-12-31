@@ -21,7 +21,7 @@
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <Grid Grid.Row="0" Margin="0,0,0,10">
+                <Grid Grid.Row="0" Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -33,7 +33,7 @@
                     <TextBox Grid.Column="2" x:Name="SourceBox" TextChanged="OnSourceChanged" />
                     <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Torrent.ChooseFile}" Click="OnChooseFileClick" />
                 </Grid>
-                <Grid Grid.Row="1" Margin="0,0,0,10">
+                <Grid Grid.Row="1" Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -45,7 +45,7 @@
                     <TextBox Grid.Column="2" x:Name="FolderBox" />
                     <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Torrent.Change}" Click="OnChangeFolderClick" />
                 </Grid>
-                <Border Grid.Row="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,0">
+                <Border Grid.Row="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="{StaticResource Design.Padding.Horizontal12}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="30" />
@@ -78,9 +78,9 @@
                                             <ColumnDefinition Width="110" />
                                         </Grid.ColumnDefinitions>
                                         <CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="{StaticResource Design.Font.Size.Nav}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                                         <ComboBox Grid.Column="3" Height="26" ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority, Mode=TwoWay}" />
                                     </Grid>
                                 </DataTemplate>
@@ -88,16 +88,16 @@
                         </ListBox>
                     </Grid>
                 </Border>
-                <CheckBox Grid.Row="3" x:Name="SerialCheck" Content="{DynamicResource Lng.Dialogs.Torrent.Serial}" Margin="0,10,0,0" />
-                <CheckBox Grid.Row="4" x:Name="StopSeedCheck" Content="{DynamicResource Lng.Dialogs.Torrent.StopSeed}" IsChecked="True" Margin="0,8,0,0" />
+                <CheckBox Grid.Row="3" x:Name="SerialCheck" Content="{DynamicResource Lng.Dialogs.Torrent.Serial}" Margin="{StaticResource Design.Margin.Top10}" />
+                <CheckBox Grid.Row="4" x:Name="StopSeedCheck" Content="{DynamicResource Lng.Dialogs.Torrent.StopSeed}" IsChecked="True" Margin="{StaticResource Design.Margin.Top8}" />
             </Grid>
         </Border>
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <DockPanel LastChildFill="False">
-                <TextBlock x:Name="SummaryText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                <TextBlock x:Name="SummaryText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.Cancel}" Click="OnCancelClick" />
-                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.Start}" Margin="8,0,0,0" Click="OnStartClick" />
+                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.Start}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnStartClick" />
                 </StackPanel>
             </DockPanel>
         </Border>

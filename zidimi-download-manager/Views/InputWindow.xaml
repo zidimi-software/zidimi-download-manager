@@ -12,14 +12,14 @@
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Style="{StaticResource DialogBody}">
             <StackPanel>
-                <TextBlock x:Name="PromptText" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                <TextBlock x:Name="PromptText" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="{StaticResource Design.Margin.Bottom6}" />
                 <TextBox x:Name="ValueBox" />
             </StackPanel>
         </Border>
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Properties.Cancel}" Click="OnCancelClick" />
-                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Properties.Save}" Margin="8,0,0,0" Click="OnOkClick" />
+                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Properties.Save}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOkClick" />
             </StackPanel>
         </Border>
     </Grid>

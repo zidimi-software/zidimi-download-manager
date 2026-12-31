@@ -8,7 +8,7 @@
         WindowStartupLocation="Manual" MouseLeftButtonDown="OnDragWindow">
     <!-- docs/ui_template/code/Mini.dc.html: mini status card + drop box for links -->
     <Border Margin="16" Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource ControlLineBrush}"
-            BorderThickness="1" CornerRadius="10">
+            BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Pill}">
         <Grid Margin="12">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -16,7 +16,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
             <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1" CornerRadius="8" Padding="12">
+                    BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="12">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -24,16 +24,16 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock x:Name="SpeedText" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                        <TextBlock Grid.Column="2" x:Name="FilesText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                        <TextBlock x:Name="SpeedText" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Grid.Column="2" x:Name="FilesText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" />
                     </Grid>
-                    <ProgressBar x:Name="MiniProgress" Height="6" Minimum="0" Maximum="100" Margin="0,8,0,0" />
+                    <ProgressBar x:Name="MiniProgress" Height="6" Minimum="0" Maximum="100" Margin="{StaticResource Design.Margin.Top8}" />
                 </StackPanel>
             </Border>
-            <Border Grid.Row="2" Margin="0,12,0,0" BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1.5"
-                    CornerRadius="8" Background="{DynamicResource SurfaceBrush}" AllowDrop="True"
+            <Border Grid.Row="2" Margin="{StaticResource Design.Margin.SectionTop}" BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1.5"
+                    CornerRadius="{StaticResource Design.Radius.Large}" Background="{DynamicResource SurfaceBrush}" AllowDrop="True"
                     DragOver="OnDropDragOver" Drop="OnDrop">
-                <TextBlock x:Name="DropHint" Text="{DynamicResource Lng.Dialogs.Mini.DropHint}" FontSize="13"
+                <TextBlock x:Name="DropHint" Text="{DynamicResource Lng.Dialogs.Mini.DropHint}" FontSize="{StaticResource Design.Font.Size.Body}"
                            Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Border>
         </Grid>

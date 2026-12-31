@@ -9,6 +9,7 @@
                 <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Themes/Dark.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Themes/Generic.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/Zidimi.DownloadManager;component/Themes/Icons.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Zidimi.DownloadManager;component/Themes/DesignTokens.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/Zidimi.DownloadManager;component/Themes/Template.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <z:ResourceGeometryConverter x:Key="ResourceGeometryConverter" />

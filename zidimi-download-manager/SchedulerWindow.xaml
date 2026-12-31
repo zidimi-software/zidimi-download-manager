@@ -36,14 +36,14 @@
                              Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemContainerStyle>
                             <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
-                                <Setter Property="Margin" Value="0,0,0,2" />
+                                <Setter Property="Margin" Value="{StaticResource Design.Margin.TightBottom}" />
                                 <Setter Property="Height" Value="30" />
                             </Style>
                         </ListBox.ItemContainerStyle>
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid Margin="10,0">
-                                    <TextBlock Text="{Binding Name}" FontSize="12.5" VerticalAlignment="Center"
+                                    <TextBlock Text="{Binding Name}" FontSize="{StaticResource Design.Font.Size.Nav}" VerticalAlignment="Center"
                                                Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
@@ -61,9 +61,9 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="{StaticResource Design.Margin.Top8}">
                         <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.New}" Command="{Binding NewCommand}" />
-                        <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.Delete}" Command="{Binding DeleteCommand}" Margin="8,0,0,0" />
+                        <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.Delete}" Command="{Binding DeleteCommand}" Margin="{StaticResource Design.Margin.InlineStart}" />
                     </StackPanel>
                 </Grid>
             </Border>
@@ -87,31 +87,31 @@
                 <Grid Grid.Row="1" Margin="20,16,20,16">
                     <!-- Schedule tab -->
                     <StackPanel x:Name="SchedulePanel" DataContext="{Binding SelectedSchedule}">
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
                             <RadioButton GroupName="SchedulerKind" Content="{DynamicResource Lng.Dialogs.Scheduler.OneTime}"
                                          IsChecked="{Binding OneTime, Mode=TwoWay}" />
                             <RadioButton GroupName="SchedulerKind" Content="{DynamicResource Lng.Dialogs.Scheduler.Recurring}"
-                                         IsChecked="{Binding Recurring, Mode=TwoWay}" Margin="16,0,0,0" />
+                                         IsChecked="{Binding Recurring, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowStart}" />
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
                             <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Enabled}" IsChecked="{Binding Enabled, Mode=TwoWay}" />
                             <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.StartAt}" IsChecked="True" Margin="16,0,8,0" />
                             <TextBox Width="110" Text="{Binding StartTime, UpdateSourceTrigger=PropertyChanged}" />
                             <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.StopAt}" IsChecked="True" Margin="16,0,8,0" />
                             <TextBox Width="110" Text="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
                             <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day1}" IsChecked="{Binding Day1, Mode=TwoWay}" />
-                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day2}" IsChecked="{Binding Day2, Mode=TwoWay}" Margin="12,0,0,0" />
-                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day3}" IsChecked="{Binding Day3, Mode=TwoWay}" Margin="12,0,0,0" />
-                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day4}" IsChecked="{Binding Day4, Mode=TwoWay}" Margin="12,0,0,0" />
-                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day5}" IsChecked="{Binding Day5, Mode=TwoWay}" Margin="12,0,0,0" />
-                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day6}" IsChecked="{Binding Day6, Mode=TwoWay}" Margin="12,0,0,0" />
-                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day7}" IsChecked="{Binding Day7, Mode=TwoWay}" Margin="12,0,0,0" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day2}" IsChecked="{Binding Day2, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day3}" IsChecked="{Binding Day3, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day4}" IsChecked="{Binding Day4, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day5}" IsChecked="{Binding Day5, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day6}" IsChecked="{Binding Day6, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day7}" IsChecked="{Binding Day7, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
                         </StackPanel>
-                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.AutoSort}" IsChecked="{Binding AutoSort, Mode=TwoWay}" Margin="0,0,0,10" />
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AfterAction}" FontSize="12" FontWeight="SemiBold"
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.AutoSort}" IsChecked="{Binding AutoSort, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AfterAction}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Width="130" />
                             <ComboBox Width="170" SelectedIndex="{Binding AfterActionIndex, Mode=TwoWay}">
                                 <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.None}" />
@@ -124,21 +124,21 @@
                                 <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.Sound}" />
                             </ComboBox>
                         </StackPanel>
-                        <TextBox Text="{Binding AfterCommand, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"
+                        <TextBox Text="{Binding AfterCommand, UpdateSourceTrigger=PropertyChanged}" Margin="{StaticResource Design.Margin.RowBottom}"
                                  ToolTip="{DynamicResource Lng.Dialogs.Scheduler.AfterCommandHint}" />
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.Retry}" Width="92" FontSize="12" FontWeight="SemiBold"
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.Retry}" Width="92" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
                             <TextBox Text="{Binding RetryCount, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.RetryUnit}" FontSize="12.5"
-                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.RetryUnit}" FontSize="{StaticResource Design.Font.Size.Nav}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.InlineStart}" />
                         </StackPanel>
-                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.OpenWhenDone}" IsChecked="{Binding OpenFileWhenDone, Mode=TwoWay}" Margin="0,0,0,10" />
-                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.DisconnectWhenDone}" IsChecked="{Binding DisconnectWhenDone, Mode=TwoWay}" Margin="0,0,0,10" />
-                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.ExitWhenDone}" IsChecked="{Binding ExitAppWhenDone, Mode=TwoWay}" Margin="0,0,0,10" />
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.OpenWhenDone}" IsChecked="{Binding OpenFileWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.DisconnectWhenDone}" IsChecked="{Binding DisconnectWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.ExitWhenDone}" IsChecked="{Binding ExitAppWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
                             <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.WhenDone}" IsChecked="{Binding ShutdownWhenDone, Mode=TwoWay}" VerticalAlignment="Center" />
-                            <ComboBox Width="150" Margin="12,0,0,0" SelectedIndex="{Binding ShutdownModeIndex, Mode=TwoWay}">
+                            <ComboBox Width="150" Margin="{StaticResource Design.Margin.LabelStart}" SelectedIndex="{Binding ShutdownModeIndex, Mode=TwoWay}">
                                 <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeSleep}" />
                                 <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeShutdown}" />
                                 <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeHibernate}" />
@@ -148,21 +148,21 @@
 
                     <!-- Files in queue tab -->
                     <StackPanel x:Name="FilesPanel" Visibility="Collapsed">
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AtOnce}" FontSize="12.5" VerticalAlignment="Center"
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AtOnce}" FontSize="{StaticResource Design.Font.Size.Nav}" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                             <ComboBox Width="70" Margin="8,0,8,0" ItemsSource="{Binding ConcurrentOptions}"
                                       SelectedItem="{Binding SelectedSchedule.MaxConcurrent, Mode=TwoWay}" />
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.FilesUnit}" FontSize="12.5" VerticalAlignment="Center"
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.FilesUnit}" FontSize="{StaticResource Design.Font.Size.Nav}" VerticalAlignment="Center"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                         </StackPanel>
-                        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="0,0,0,0" Height="260">
+                        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="0,0,0,0" Height="260">
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="30" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
-                                <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                                <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="{StaticResource Design.Padding.Horizontal12}">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="28" />
@@ -178,17 +178,17 @@
                                          Background="Transparent" BorderThickness="0">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate>
-                                            <Border MinHeight="34" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                                            <Border MinHeight="34" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="{StaticResource Design.Padding.Horizontal12}">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="28" />
                                                         <ColumnDefinition Width="*" />
                                                         <ColumnDefinition Width="Auto" />
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBlock Text="{Binding Index}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding FileName}" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                    <TextBlock Text="{Binding Index}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding FileName}" FontSize="{StaticResource Design.Font.Size.Nav}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                                                 </Grid>
                                             </Border>
                                         </DataTemplate>
@@ -196,10 +196,10 @@
                                 </ListBox>
                             </Grid>
                         </Border>
-                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.Top10}">
                             <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.MoveUp}" Command="{Binding MoveUpCommand}" />
-                            <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.MoveDown}" Command="{Binding MoveDownCommand}" Margin="8,0,0,0" />
-                            <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.RemoveFromQueue}" Command="{Binding RemoveFromQueueCommand}" Margin="8,0,0,0" />
+                            <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.MoveDown}" Command="{Binding MoveDownCommand}" Margin="{StaticResource Design.Margin.InlineStart}" />
+                            <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.RemoveFromQueue}" Command="{Binding RemoveFromQueueCommand}" Margin="{StaticResource Design.Margin.InlineStart}" />
                         </StackPanel>
                     </StackPanel>
                 </Grid>
@@ -207,13 +207,13 @@
         </Grid>
 
         <!-- Footer -->
-        <Border Grid.Row="1" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+        <Border Grid.Row="1" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="{StaticResource Design.Padding.DialogFooter}">
             <DockPanel LastChildFill="False">
-                <TextBlock Text="{Binding NextRunText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding NextRunText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Content="{DynamicResource Lng.Dialogs.Scheduler.StartNow}" Command="{Binding StartNowCommand}" />
-                    <Button Content="{DynamicResource Lng.Dialogs.Scheduler.Stop}" Command="{Binding StopCommand}" Margin="8,0,0,0" />
-                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.Apply}" Command="{Binding ApplyCommand}" Margin="8,0,0,0" />
+                    <Button Content="{DynamicResource Lng.Dialogs.Scheduler.Stop}" Command="{Binding StopCommand}" Margin="{StaticResource Design.Margin.InlineStart}" />
+                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.Apply}" Command="{Binding ApplyCommand}" Margin="{StaticResource Design.Margin.InlineStart}" />
                 </StackPanel>
             </DockPanel>
         </Border>

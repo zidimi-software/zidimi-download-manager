@@ -5,7 +5,7 @@
     <Border Background="{DynamicResource SurfaceBrush}"
             BorderBrush="{DynamicResource ControlLineBrush}"
             BorderThickness="1"
-            CornerRadius="8"
+            CornerRadius="{StaticResource Design.Radius.Large}"
             Padding="14"
             MaxWidth="380"
             SnapsToDevicePixels="True">
@@ -28,7 +28,7 @@
                       HorizontalAlignment="Left" />
                 <TextBlock Grid.Column="1"
                            Text="{Binding ToastTitle, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                           FontSize="13"
+                           FontSize="{StaticResource Design.Font.Size.Body}"
                            FontWeight="SemiBold"
                            Foreground="{DynamicResource TextPrimaryBrush}"
                            Margin="8,0,10,0"
@@ -54,9 +54,9 @@
                 </Button>
             </Grid>
             <TextBlock Text="{Binding ToastMessage, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                       FontSize="13"
+                       FontSize="{StaticResource Design.Font.Size.Body}"
                        Foreground="{DynamicResource TextPrimaryBrush}"
-                       Margin="0,8,0,0"
+                       Margin="{StaticResource Design.Margin.Top8}"
                        TextWrapping="Wrap" />
         </StackPanel>
     </Border>

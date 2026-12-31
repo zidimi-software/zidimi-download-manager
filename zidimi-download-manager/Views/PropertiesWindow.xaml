@@ -14,24 +14,24 @@
         </Grid.RowDefinitions>
         <Border Grid.Row="0" Style="{StaticResource DialogBody}">
             <StackPanel>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="32" />
                         <ColumnDefinition Width="12" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Border Width="32" Height="36" CornerRadius="4" VerticalAlignment="Top"
+                    <Border Width="32" Height="36" CornerRadius="{StaticResource Design.Radius.Small}" VerticalAlignment="Top"
                             BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1" Background="{DynamicResource SurfaceBrush}">
                         <TextBlock x:Name="ExtText" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"
-                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="{StaticResource Design.Margin.Bottom4}" />
                     </Border>
                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                        <TextBlock x:Name="NameText" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
-                        <TextBlock x:Name="SummaryText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                        <TextBlock x:Name="NameText" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock x:Name="SummaryText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.CaptionTop}" />
                     </StackPanel>
                 </Grid>
 
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -43,7 +43,7 @@
                     <TextBox Grid.Column="2" x:Name="UrlBox" />
                     <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Properties.Copy}" Click="OnCopyClick" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -52,7 +52,7 @@
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.SourcePage}" />
                     <TextBox Grid.Column="2" x:Name="SourceBox" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -64,7 +64,7 @@
                     <TextBox Grid.Column="2" x:Name="FolderBox" />
                     <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Properties.Open}" Click="OnOpenClick" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -73,7 +73,7 @@
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Account}" />
                     <TextBox Grid.Column="2" x:Name="UserBox" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -82,7 +82,7 @@
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Password}" />
                     <TextBox Grid.Column="2" x:Name="PassBox" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
                         <ColumnDefinition Width="12" />
@@ -98,7 +98,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="SHA-256" />
-                    <TextBlock Grid.Column="2" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
+                    <TextBlock Grid.Column="2" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center"
                                Text="{DynamicResource Lng.Dialogs.Properties.ShaHint}" />
                 </Grid>
             </StackPanel>
@@ -108,7 +108,7 @@
                 <Button Content="{DynamicResource Lng.Dialogs.Properties.ChangeUrl}" Click="OnChangeUrlClick" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Properties.Cancel}" Click="OnCancelClick" />
-                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Properties.Save}" Margin="8,0,0,0" Click="OnSaveClick" />
+                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Properties.Save}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnSaveClick" />
                 </StackPanel>
             </DockPanel>
         </Border>

@@ -25,21 +25,21 @@
         <Grid Grid.Row="1" Margin="20,16">
             <!-- Step 1: project -->
             <StackPanel x:Name="ProjectPanel">
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.ProjectName}" />
                     <TextBox Grid.Column="2" x:Name="ProjectNameBox" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.StartPage}" />
                     <TextBox Grid.Column="2" x:Name="StartUrlBox" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
@@ -51,7 +51,7 @@
                         <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplatePage}" />
                     </ComboBox>
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
@@ -62,7 +62,7 @@
 
             <!-- Step 2: filters -->
             <StackPanel x:Name="FilterPanel" Visibility="Collapsed">
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
@@ -73,21 +73,21 @@
                         <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.Depth5}" />
                     </ComboBox>
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.OnlyExt}" />
                     <TextBox Grid.Column="2" x:Name="ExtBox" Text="pdf docx pptx zip" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.Skip}" />
                     <TextBox Grid.Column="2" x:Name="SkipBox" Text="*logout* *login*" />
                 </Grid>
-                <Grid Margin="0,0,0,10">
+                <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
@@ -102,7 +102,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8">
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="220" />
@@ -129,28 +129,28 @@
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
                                                 <CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" Click="OnFileCheckClick" />
-                                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="{StaticResource Design.Font.Size.Nav}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                                                <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
-                            <TextBlock x:Name="ScanSummaryText" Grid.Row="1" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,8,0,8" />
+                            <TextBlock x:Name="ScanSummaryText" Grid.Row="1" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,8,0,8" />
                         </Grid>
                     </Grid>
                 </Border>
             </Grid>
         </Grid>
 
-        <Border Grid.Row="2" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+        <Border Grid.Row="2" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="{StaticResource Design.Padding.DialogFooter}">
             <DockPanel LastChildFill="False">
                 <Button Content="{DynamicResource Lng.Dialogs.Grabber.SaveProject}" Click="OnSaveProjectClick" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Grabber.Close}" Click="OnCloseClick" />
-                    <Button x:Name="BackButton" Content="{DynamicResource Lng.Dialogs.Grabber.Back}" Margin="8,0,0,0" Click="OnBackClick" IsEnabled="False" />
-                    <Button x:Name="NextButton" Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Grabber.Next}" Margin="8,0,0,0" Click="OnNextClick" />
+                    <Button x:Name="BackButton" Content="{DynamicResource Lng.Dialogs.Grabber.Back}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnBackClick" IsEnabled="False" />
+                    <Button x:Name="NextButton" Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Grabber.Next}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnNextClick" />
                 </StackPanel>
             </DockPanel>
         </Border>

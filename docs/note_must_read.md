@@ -25,6 +25,7 @@
 - `Themes/Light.xaml`: and `Themes/Dark.xaml`: colours.
 - Theme options: Dark, Light, Auto (when possible).
 - In the this project several dialogs/alerts are grouped or shared; analyse them carefully before changing one.
+- `Themes/DesignTokens.xaml`: contains datatype, style (key and value style) and varibles. Example:   <Thickness x:Key="Design.Margin.SectionBottom">0,0,0,28</Thickness>
 - Should use your eye and your script to support design UI effectively.
 
 ## Language & replies

@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Zidimi Download Manager",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0/jBH3bqoLfnJqRxZwFeCQP+baD4QrfwxIEZVfHtlz/i3ESzHa6GcRECCHUvPF10X+jjMv3DqEBrS8DOPTxKYWTTahhyl11W4Qz/xF6Md8itfC6ruF/kdEI4s8iOL7PrguYHlTR5eXl+Q5N+V1x4lEwgFgB1axl65kbvxHEV+CRWEL8y8Ulpvy6+Pj6HS4B8P9OngAZIw1XtSX8Z8qrBcN+hGpYfNLhbmSNV/RTi2beHJzhzsFZ0+w9baqqdBBD9vvJuqXEjqG76LrWo9FOqJhBSZqFl3XaOXpVYtivWsathohE1GwCwnLEK5naJvQOabz/Dg3sPJs75n34pLzTcjQIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging",
+    "storage",
+    "tabs",
+    "webRequest",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Zidimi Download Manager",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zidimi-download-manager@zidimi.app",
+      "strict_min_version": "128.0"
+    }
+  }
+}

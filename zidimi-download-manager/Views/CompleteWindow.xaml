@@ -1,0 +1,56 @@
+<z:ZidimiWindow x:Class="Zidimi.DownloadManager.Views.CompleteWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:z="http://schemas.zidimi.com/wpf"
+                Title="{DynamicResource Lng.Dialogs.Complete.Title}"
+                Width="480"
+                Height="270"
+                MinWidth="480"
+                MinHeight="270"
+                WindowStartupLocation="CenterOwner"
+                ShowInTaskbar="False"
+                Background="{DynamicResource WindowBackgroundBrush}">
+    <!-- Layout follows docs/ui_template/code/Complete.dc.html:
+         480x270, file row with 32x36 type tile, "saved at" path box,
+         "do not show again" checkbox, footer Close / Open folder / Open file. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="20,16,20,14">
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="32" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="32" Height="36" CornerRadius="4" VerticalAlignment="Top"
+                        BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1" Background="{DynamicResource SurfaceBrush}">
+                    <TextBlock x:Name="ExtText" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4" />
+                </Border>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock x:Name="FileNameText" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="SummaryText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="{DynamicResource Lng.Dialogs.Complete.SavedAt}" FontSize="12" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+            <TextBox x:Name="PathBox" IsReadOnly="True" Margin="0,0,0,12" />
+
+            <CheckBox x:Name="DontShowCheck" Content="{DynamicResource Lng.Dialogs.Complete.DontShowAgain}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Complete.Close}" Click="OnCloseClick" />
+                <Button Content="{DynamicResource Lng.Dialogs.Complete.OpenFolder}" Margin="8,0,0,0" Click="OnOpenFolderClick" />
+                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Complete.OpenFile}" Margin="8,0,0,0" Click="OnOpenFileClick" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</z:ZidimiWindow>

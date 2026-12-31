@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Zidimi</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="win">
+    <!-- ============ header ============ -->
+    <div class="row hd">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <rect width="16" height="16" rx="4" fill="#1F5BD0"></rect>
+        <path d="M8 3v6.5M5.2 7L8 9.8 10.8 7M4.5 12.5h7" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div class="sp">
+        <div class="brand">Zidimi</div>
+        <div id="pill" class="pill warn">…</div>
+      </div>
+      <button id="power" class="sw" aria-pressed="true" data-i18n-title="powerLabel" aria-label="Bật bắt tải"><i></i></button>
+      <button id="settings" class="btn g s" data-i18n-title="settingsTitle" aria-label="Cài đặt tiện ích">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
+          <circle cx="15" cy="7" r="2"></circle>
+          <circle cx="9" cy="17" r="2"></circle>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ============ connected view ============ -->
+    <main id="main">
+      <div class="tabs">
+        <button id="tabHere" class="tab" aria-pressed="true" data-i18n="tabHere">Trên trang này</button>
+        <button id="tabRecent" class="tab" aria-pressed="false" data-i18n="tabRecent">Gần đây</button>
+      </div>
+
+      <div id="herePane">
+        <div class="row chips">
+          <button class="btn s chip" data-kind="all" aria-pressed="true" data-i18n="chipAll">Tất cả</button>
+          <button class="btn s chip" data-kind="video" aria-pressed="false" data-i18n="typeVideo">Video</button>
+          <button class="btn s chip" data-kind="audio" aria-pressed="false" data-i18n="typeAudio">Âm thanh</button>
+          <button class="btn s chip" data-kind="file" aria-pressed="false" data-i18n="typeFile">Tệp</button>
+          <button id="clearMedia" class="btn g s" style="margin-left:auto" title="Xóa danh sách phát hiện">Clear</button>
+        </div>
+        <div id="media" class="list">
+          <div id="mediaempty" class="empty-state">
+            <div class="empty-title" data-i18n="emptyHead">Trang này chưa có tệp để tải</div>
+            <div class="mu" data-i18n="emptyNote">Với video, bấm phát rồi mở lại bảng này.</div>
+            <div class="row" style="justify-content:center;margin-top:6px">
+              <button id="scanPage" class="btn s" data-i18n="scanPage">Quét toàn trang</button>
+              <button id="pasteAddress" class="btn g s" data-i18n="pasteAddress">Dán địa chỉ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="recentPane" hidden>
+        <div class="list">
+          <p class="empty" data-i18n="recentEmpty">Chưa có gì gần đây.</p>
+        </div>
+      </div>
+
+      <div class="quick">
+        <input id="url" class="in sp" type="text" spellcheck="false" data-i18n-placeholder="urlPlaceholder" placeholder="Paste a link…" />
+        <button id="send" class="btn p" data-i18n="send">Download</button>
+      </div>
+      <p id="result" class="result" hidden></p>
+
+      <div class="foot">
+        <label class="row">
+          <input type="checkbox" id="siteOn" checked />
+          <span id="siteLabel" data-i18n="siteOn">Bắt tải trên trang này</span>
+        </label>
+        <span class="sp"></span>
+        <button id="getAll" class="btn s p" data-i18n="getAll">Tải tất cả</button>
+      </div>
+    </main>
+
+    <!-- ============ not connected view (ExtStates) ============ -->
+    <main id="setup" hidden>
+      <div class="body center">
+        <div class="setup-title" data-i18n="setupHead">Chưa thấy Zidimi trên máy</div>
+        <div class="mu" data-i18n="stateIntro">Mở ứng dụng, hoặc cài nếu máy chưa có. Trong lúc này trình duyệt vẫn tải như bình thường.</div>
+
+        <div class="row" style="margin-top:6px">
+          <button id="openApp" class="btn p" data-i18n="openApp">Mở ứng dụng</button>
+          <button id="retry" class="btn" data-i18n="retry">Thử lại</button>
+        </div>
+
+        <div class="setup-id">
+          <div class="mu" data-i18n="setupStep3">If the setup asks for this code, copy it here:</div>
+          <div class="idrow">
+            <code id="extid">…</code>
+            <button id="copyid" class="btn s" data-i18n="copy">Copy</button>
+          </div>
+        </div>
+        <p id="openResult" class="result fail" hidden></p>
+      </div>
+    </main>
+
+    <!-- ============ site turned off view (ExtStates) ============ -->
+    <main id="siteOff" hidden>
+      <div class="body center">
+        <div id="siteOffTitle" class="setup-title">Không bắt tải ở …</div>
+        <div class="mu" data-i18n="siteOffNote">Các trang khác vẫn hoạt động.</div>
+        <div class="row" style="margin-top:6px">
+          <button id="siteOnAgain" class="btn p" data-i18n="reEnableSite">Bật lại cho trang này</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

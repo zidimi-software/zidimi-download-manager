@@ -1,0 +1,769 @@
+[Meta]
+Code=en-US
+Name=English
+NativeName=English
+Version=2
+
+[App]
+Title=Zidimi Download Manager
+Subtitle=Fast, segmented downloads
+
+[Sidebar]
+Library=Library
+Status=Status
+Category=Category
+All=All
+Downloading=Downloading
+Failed=Failed
+Completed=Completed
+Deleted=Deleted
+Video=Video
+Music=Music
+Documents=Documents
+Programs=Programs
+Archives=Archives
+Images=Images
+Others=Others
+Extensions=Extensions
+Settings=Settings
+About=About
+AllDownloads=All downloads
+ArchivesShort=Archives & disks
+Undone=Incomplete
+Done=Completed
+
+Torrent=Torrent
+NightQueue=Night queue
+MainQueue=Main queue
+[Toolbar]
+Add=New download
+AddTooltip=Add a new download (Ctrl+N)
+PauseAll=Pause All
+PauseAllTooltip=Pause all active downloads
+ResumeAll=Resume All
+ResumeAllTooltip=Resume all paused downloads
+SpeedLimitTooltip=Toggle speed limiter
+Sort=Sort
+SortTooltip=Toggle sort direction
+Sort.Name=Name
+Sort.Size=Size
+Sort.Time=Date time
+Sort.Status=Status
+Sort.Speed=Speed
+Sort.Progress=Progress
+AddBatch=Add batch
+AddBatchTooltip=Download several links at once (Ctrl+B)
+DeleteDone=Delete Done
+DeleteDoneTooltip=Remove all completed downloads from the list
+Filter=Filter the list…
+FilterTooltip=Filter the download list
+SettingsTooltip=Open Zidimi options
+AddLink=Add link
+Resume=Resume
+Pause=Pause
+StopAll=Stop all
+Delete=Delete
+CleanDone=Clean completed
+Settings=Settings
+AddBatchShort=Batch
+SearchPlaceholder=Search files
+
+Scheduler=Scheduler
+SchedulerTooltip=Queue schedule
+RunQueue=Run queue
+RunQueueTooltip=Start the night queue
+StopQueue=Stop queue
+StopQueueTooltip=Stop the night queue
+ScanPage=Scan page
+ScanPageTooltip=Scan a web page for downloadable files
+[Status]
+Queued=Queued
+Downloading=Downloading
+Paused=Paused
+Completed=Completed
+Failed=Failed
+Deleted=Deleted
+PausedShort=Paused {0}%
+CompletedShort=Done
+FailedShort=Error
+
+[Item]
+SizeUnknown=?
+SpeedPerSecond={0}/s
+TimeLeft={0} left
+PausedAt=Paused
+Elapsed=Elapsed {0}
+Finished=Finished {0}
+Added=Added {0}
+Segments={0} segments
+CopyLink=Copy download link
+OpenFile=Open file
+OpenFolder=Open folder
+Retry=Retry download
+Resume=Resume
+Pause=Pause
+Delete=Remove
+Info=Details
+PauseResume=Pause / Resume
+TimeSeconds={0} seconds
+TimeMinutes={0} minutes
+TimeHours={0} h {1} min
+Today=Today
+Yesterday=Yesterday
+ResumableYes=Yes
+ResumableNo=No
+
+[Menu]
+File=File
+Download=Download
+View=View
+Tools=Tools
+Help=Help
+AddLink=Add link…
+AddBatch=Add batch…
+Exit=Exit
+DeleteSelected=Delete selected
+Find=Find in list…
+Settings=Settings…
+
+AddPattern=Add by pattern…
+PasteClipboard=Paste from clipboard
+ImportList=Import list…
+ExportList=Export list…
+Scheduler=Scheduler…
+Queue=Queue
+RunQueue=Run queue
+StopQueue=Stop queue
+Theme=Theme
+Language=Language
+ScanPage=Scan web page…
+RefreshLink=Refresh link…
+MoveToQueue=Move to queue
+MoveToCategory=Move to category
+Rename=Rename…
+Properties=Properties
+FileInfo=File info…
+MiniBox=Drop box
+AddVideo=Add video…
+AddTorrent=Add torrent…
+[Columns]
+Name=File name
+Size=Size
+Status=Status
+Speed=Speed
+Remaining=Time Left
+SeedsPeers=Seeds/Peers
+Added=Date added
+
+[Details]
+FileName=File name
+SaveTo=Save to
+Url=Address
+Resume=Resume
+Downloaded=Downloaded
+Of=of
+Speed=Speed
+Remaining=Remaining
+State=Status
+FileCount=File
+LogAdded=Added to list
+LogSegments=Split into {0} segments
+LogFailed=Error: {0}
+LogCompleted=Download completed
+LogPaused=Paused
+LogReceiving=Receiving data
+OpenWindow=Open progress window
+SelectHint=Select a file to view details
+TabGeneral=General
+TabProgress=Progress
+TabFiles=Files
+TabLog=Log
+
+[Dialogs.Add]
+Title=Add link
+Url=File address
+UrlPlaceholder=https://example.com/file.zip
+Folder=Save to
+Browse=Choose…
+Advanced=Show advanced options
+UserAgent=Custom User-Agent
+UserAgentHint=Browser identity sent with the request
+Authentication=Authentication
+Username=User name
+Password=Password
+Token=Token
+TokenHint=Sent as a Bearer token
+Start=Download
+Cancel=Cancel
+Error.UrlInvalid=Please enter a valid HTTP(S) URL.
+Error.FolderInvalid=Please choose an existing save folder.
+
+FileName=File name
+Segments=Connections
+Queue=Queue
+QueueNow=Download now
+QueueNight=Night
+Recommended=recommended
+Probing=Checking server…
+ResumeSupported=server supports resume
+ResumeUnsupported=resume support unknown
+ProbeFailed=server check failed
+FreeSpace=Drive {0}: {1} free
+SaveLater=Later
+[Dialogs.Settings]
+Title=Settings
+Save=Save Changes
+Cancel=Cancel
+Apply=Apply
+Ok=OK
+
+Nav.General=General
+Nav.Downloads=Downloads
+Nav.Categories=File Types
+Nav.Connection=Connection
+Nav.Bandwidth=Bandwidth
+Nav.Proxy=Proxy
+Nav.Automation=Automation
+Nav.Appearance=Appearance
+
+Page.General.Desc=Startup preferences, system tray integration, sounds, and clipboard monitoring.
+Page.Downloads.Desc=Default download location, file naming conflicts, and download behaviors.
+Page.Categories.Desc=Automatically organize files into category subfolders (Video, Music, Documents...).
+Page.Connection.Desc=Multi-connection segments, network timeout, retry attempts, and User-Agent.
+Page.Bandwidth.Desc=Global bandwidth limits and scheduled speed throttling during peak hours.
+Page.Proxy.Desc=HTTP and SOCKS5 proxy server configuration for downloads.
+Page.Automation.Desc=Actions on completion (shutdown, sleep), startup auto-resume, and antivirus scan.
+Page.Appearance.Desc=Choose color theme, interface language, and window title speed display.
+
+Section.System=System & Startup
+StartWithWindows=Start with Windows
+StartWithWindows.Hint=Automatically launch Zidimi when you log in to Windows
+CloseToTray=Minimize to system tray on close
+CloseToTray.Hint=Downloads keep running in the background
+StartMinimizedToTray=Start minimized to tray
+StartMinimizedToTray.Hint=Launch silently into the taskbar tray
+ConfirmExitWhenDownloading=Confirm before exit if downloading
+ConfirmExitWhenDownloading.Hint=Show a confirmation warning if active downloads are still running
+
+Section.Notifications=Notifications & Sound
+NotifyOnComplete=Show notification when download completes
+NotifyOnComplete.Hint=Display a desktop notification when a download finishes
+PlaySoundOnComplete=Play sound on download complete
+PlaySoundOnComplete.Hint=Play a short chime when a download finishes
+
+Section.Clipboard=Clipboard Monitoring
+MonitorClipboard=Monitor clipboard
+MonitorClipboard.Hint=Ask to download copied links
+AutoOpenAddDialogOnClipboard=Auto-open dialog on copy
+AutoOpenAddDialogOnClipboard.Hint=Immediately show the new download dialog when a valid URL is copied
+
+Section.DownloadLocation=Default Download Folder
+DownloadFolder=Default download folder
+DownloadFolder.Hint=Files are saved here unless a task specifies another folder
+
+Section.Conflict=File Conflict Resolution
+ConflictAction=When a file already exists
+ConflictAction.Rename=Auto-number
+ConflictAction.Overwrite=Overwrite
+ConflictAction.Skip=Skip
+
+Section.DownloadBehavior=Download Behavior
+AutoStartDownloads=Auto-start downloads immediately
+AutoStartDownloads.Hint=Begin downloading as soon as a link is added
+DeletePartialOnRemove=Clean up partial files on delete
+DeletePartialOnRemove.Hint=Delete .zidimi-part files when a task is removed
+
+Section.CategoryOrganization=Category Organization (IDM Style)
+OrganizeByCategoryFolders=Organize downloads into category folders
+OrganizeByCategoryFolders.Hint=Save Video to Video folder, Music to Music...
+Categories.Video=Video
+Categories.Music=Music
+Categories.Documents=Documents
+Categories.Programs=Programs
+Categories.Archives=Compressed
+Categories.Images=Images
+ClipboardExtensions=File extensions captured automatically
+ClipboardExtensions.Hint=Separated by spaces or commas
+
+Section.Concurrency=Connections & Segmentation
+MaxConcurrent=Simultaneous files
+MaxConcurrent.Hint=The rest wait in queue (1 - 16)
+Segments=Connections per file
+Segments.Hint=Parallel HTTP range connections per file (1 - 32)
+MinSegmentSize=Minimum segment size (MB)
+MinSegmentSize.Hint=Smallest segment chunk size
+
+Section.Network=Network & Retries
+NetworkTimeout=Network timeout (seconds)
+NetworkTimeout.Hint=Connection timeout per request (5 - 120 s)
+MaxRetries=Retry on error
+MaxRetries.Hint=Maximum retry attempts (1 - 20)
+RetryInterval=Interval between retries (seconds)
+RetryInterval.Hint=Pause between reconnection attempts
+PreallocateDiskSpace=Pre-allocate disk space
+PreallocateDiskSpace.Hint=Pre-allocate file size to reduce fragmentation
+
+Section.UserAgent=Browser Identity (User-Agent)
+UserAgentPreset=User-Agent preset
+UserAgentPreset.Hint=Pick a browser identity or enter a custom string
+CustomUserAgent=Custom User-Agent
+CustomUserAgent.Hint=User-Agent header sent with HTTP requests
+
+Section.BandwidthLimit=Global Bandwidth Limit
+EnableSpeedLimit=Enable speed limit
+SpeedLimit=Maximum speed limit (KiB/s)
+SpeedLimit.Hint=0 means unlimited (KB/s)
+SpeedLimit.Unlimited=Unlimited
+SpeedLimit.Note=0 means unlimited (KB/s)
+
+Section.Schedule=Bandwidth Schedule
+EnableScheduledSpeedLimit=Enable scheduled speed limit
+EnableScheduledSpeedLimit.Hint=Throttle speed only within the window below
+ScheduleTime=Active time window
+ScheduleTime.Hint=HH:mm format (e.g. 08:00 - 18:00)
+ScheduledSpeedLimit=Speed limit during window (KiB/s)
+
+Section.Proxy=Proxy Configuration
+ProxyType=Proxy type
+ProxyType.Direct=None
+ProxyType.System=System
+ProxyType.Http=HTTP
+ProxyType.Socks5=SOCKS5
+ProxyHost=Server
+ProxyPort=Port
+ProxyUsername=Username
+ProxyPassword=Password
+BypassProxyForLocal=Bypass proxy for local addresses
+
+Section.CompletionAction=Action When All Downloads Finish
+ActionOnAllCompleted=When all downloads finish
+ActionOnAllCompleted.None=Do nothing
+ActionOnAllCompleted.Shutdown=Shut down
+ActionOnAllCompleted.Sleep=Sleep
+ActionOnAllCompleted.Hibernate=Hibernate
+ActionOnAllCompleted.ExitApp=Exit app
+AutoResumeOnStartup=Auto-resume unfinished downloads on startup
+AutoResumeOnStartup.Hint=Resume pending and partial downloads when launching Zidimi
+
+Section.Antivirus=Post-Download Antivirus Scan
+EnableAntivirusScan=Scan after download
+AntivirusProgramPath=Antivirus executable path (.exe)
+AntivirusArguments=Command line arguments ({file} placeholder)
+
+Section.Theme=Theme & Appearance
+Theme=Appearance
+Theme.Hint=Automatically follows Windows light/dark mode
+Theme.Light=Light
+Theme.Dark=Dark
+Theme.Auto=System
+Language=Language
+Language.Hint=Applied immediately, no restart needed
+ShowSpeedInTitle=Show speed in window title
+ShowSpeedInTitle.Hint=Display current speed in the title bar
+
+Nav.FileTypes=File types
+Nav.SaveLocations=Save locations
+Nav.Advanced=Advanced
+Change=Change…
+RestoreDefaults=Restore defaults
+ConflictAction.Hint=Applies to new files
+EnableSpeedLimit.Hint=The limit applies to the combined speed of every active download.
+ProxyHost.Hint=Proxy server address
+ProxyUsername.Hint=Leave empty if not required
+EnableAntivirusScan.Hint=Zidimi Antivirus or Windows Security
+Nav.SiteLogins=Site logins
+Nav.Browser=Browser
+Nav.BitTorrent=BitTorrent
+Nav.Notifications=Notifications
+SiteLogins.Desc=Credentials used automatically when downloading from sites that require a login.
+SiteLogins.Pattern=Site or path
+SiteLogins.Username=Username
+SiteLogins.Password=Password
+SiteLogins.Add=Add…
+Browser.ExtensionFolder=Browser extension
+Browser.ExtensionHint=Extension folder to load into Chrome, Edge or Firefox
+Browser.Open=Open folder
+Browser.Supported=Works with Chrome, Edge, Firefox and Chromium-based browsers.
+BitTorrent.Enabled=Open .torrent files and magnets
+BitTorrent.UploadLimit=Upload limit (KB/s)
+BitTorrent.UploadLimit.Hint=0 means unlimited
+BitTorrent.SeedRatio=Seed ratio
+BitTorrent.SeedRatio.Hint=Stop seeding when this ratio is reached
+BitTorrent.Encryption=Connection encryption
+BitTorrent.Encryption.Hint=When the peer supports it
+BitTorrent.Dht=DHT and peer exchange
+BitTorrent.Dht.Hint=Find more peers when the tracker is weak
+BitTorrent.ListenPort=Listen port
+BitTorrent.ListenPort.Hint=Must be open on the firewall
+Notifications.Complete=Show a notification when a download completes
+Notifications.Complete.Hint=Show a window with open file buttons
+Notifications.Error=Notify on download error
+Notifications.Error.Hint=Notification in the bottom-right corner
+Notifications.Sound=Sound
+Notifications.Sound.Hint=A short chime when done
+Notifications.Keep=Keep notifications until exit
+Browser.RegisterNativeHost=Register native host
+Browser.RegisterNativeHostHint=Install the host for Chrome, Edge, Chromium, Brave, Vivaldi, Opera and Firefox in one click.
+Browser.RegisterNativeHostButton=Install for browsers
+Browser.RegisterNativeHostSuccess=Native host installed for Chrome, Edge, Chromium, Brave, Vivaldi, Opera and Firefox ({0}).
+Browser.RegisterNativeHostError=Could not install native host: {0}
+[Dialogs.About]
+Title=About
+Description=Fast, modern download manager with HTTP segmentation, resume support, and UI built on Zidimi SDK.
+Version=Version
+License=Apache License 2.0
+BuiltWith=Built on Zidimi SDK
+Close=Close
+
+[Dialogs.Extensions]
+Title=Extensions & Integration
+Description=Receive downloads from your browser or clipboard.
+ClipboardTitle=Clipboard Monitoring
+ClipboardDescription=When you copy a download link, Zidimi can propose to start downloading. Enable in Settings.
+BrowserTitle=Browser Integration
+BrowserDescription=Install the Zidimi browser extension or use "Download with Zidimi" to pass links.
+Supported=Works with Chrome, Edge, Firefox, and Chromium-based browsers.
+InstallHint=Setup: run host\install.ps1 in the application directory, then load the extension folder into your browser (chrome://extensions → Load unpacked).
+Close=Close
+
+[Dialogs.Info]
+Title=Download Details
+Url=URL
+File=File
+Folder=Folder
+Size=Size
+Downloaded=Downloaded
+Progress=Progress
+Speed=Speed
+Status=Status
+Category=Category
+Added=Date time
+Finished=Finished
+ActiveTime=Active time
+Segments=Segments
+Resumable=Resumable
+Error=Error
+Close=Close
+
+[Dialogs.Details]
+General=General
+Connections=Connections / segments
+Server=Server / HTTP
+CopyUrl=Copy URL
+SpeedEta=Speed / ETA
+Host=Host
+RangeSupport=Byte-range support
+ETag=ETag
+LastModified=Last modified
+UserAgent=User-Agent
+ConfiguredSegments=Actual segments used
+UserAgentDefault=Application / settings default (not stored per download)
+RangeSupported=Supported
+RangeUnsupported=Not confirmed / unsupported
+NotStarted=Not available until the server probe finishes
+SegmentSummary={0} HTTP range segment(s) planned
+SingleStream=The server does not advertise byte-range support; this download uses a single stream.
+SegmentHint=Each row represents a byte range tracked by the download engine. Segments are fetched in parallel when the server supports HTTP Range.
+SegmentTitle=Segment {0}
+SegmentWaiting=Waiting for data
+SegmentReceiving=Receiving data
+SegmentCompleted=Completed
+UnknownRange=Unknown range / streaming response
+ClipboardFailed=The URL could not be copied. Please try again.
+Integrity=Integrity / checksums
+ChecksumsDescription=When a download completes, Zidimi can calculate MD5 and SHA-256 checksums for files up to 150 MB.
+MD5=MD5
+SHA256=SHA-256
+Hashing=Calculating checksums…
+HashReady=Checksums calculated.
+HashUnavailable=Could not calculate checksums because the file is unavailable or unreadable.
+HashSizeLimit=Checksum calculation is limited to files up to 150 MB to avoid unexpected disk and CPU usage.
+
+[Dialogs.Delete]
+Title=Remove download
+Message=Remove "{0}" from the download list?
+AlsoDelete=Also delete the file from disk
+Confirm=Remove
+Cancel=Cancel
+Heading=Remove from list
+KeepFileHint=The file disappears from the download list. Files on disk are kept.
+
+AlsoDeleteSize=Also delete the file from disk ({0})
+[Messages]
+DownloadCompleted={0} finished downloading
+DownloadFailed={0} failed: {1}
+LinkCopied=Download link copied
+OpenFailed=Could not open: {0}
+Deleted=Removed from download list
+ListSaved=Download list saved
+ReceivedFromBrowser=Received from browser
+RunningInBackground=Zidimi is running in the background
+BatchAdded={0} downloads have been added to the list
+DeleteCompleted=Removed {0} completed downloads
+DeleteCompletedNone=There are no completed downloads to remove
+
+[Dialogs.Batch]
+Title=Batch download
+LinksTab=List of links
+LinksHint=One address per line — http(s) only. Up to 200 links.
+Links=Links
+Paste=Paste from clipboard
+PatternTab=Address with a pattern (*)
+PatternUrl=URL with a wildcard (*)
+PatternUrlPlaceholder=http://example.com/files/file-(*).zip
+PatternHint=The * is replaced by numbers from the range below
+PatternLetters=Letters (a-z) instead of numbers
+FromLabel=From
+ToLabel=To
+WidthLabel=Wildcard size
+WidthHint=Wildcard size 3 makes 001, 002 … 010
+PreviewLabel=Preview
+PreviewMore=… {0} more
+Folder=Save all to
+Browse=Browse…
+Cancel=Cancel
+Add=Add
+Error.Url=Enter at least one valid http(s) address.
+Error.Invalid=The pattern is invalid — the URL needs one *, a valid From/To range and at most 200 downloads.
+Error.Folder=Choose an existing folder.
+
+ScanPage=Scan page
+OnlyShow=Show only
+NameFilterTooltip=Name contains…
+SelectAll=Select all
+DeselectAll=Deselect all
+TypeColumn=Type
+DownloadCount=Download {0} files
+SelectedSummary={0} files selected
+SelectedSummarySize={0} files selected · {1}
+Filter.All=All file types
+NoFiles=No files were found on this page.
+Error.Scan=Could not scan this page. Check the address and the network connection.
+[Empty]
+Title=No downloads yet
+Subtitle=Click + to add your first download
+TitleShort=No files yet
+SubtitleLong=Copy a file address and press Ctrl+V, drag a link into the window, or install the extension so your browser sends links here.
+InstallExtension=Install browser extension
+
+[StatusBar]
+Active={0} downloading
+Idle=Idle
+
+ActiveFiles={0} files downloading
+IdleFiles=No active downloads
+DiskFree=Drive {0}: {1} free
+Bandwidth=Bandwidth
+High=High
+Medium=Medium
+Low=Low
+QueueRunning=Night queue: running
+[Dialogs.Pattern]
+Title=Download many files by pattern
+Hint=Use * where the number changes in the address.
+Url=Address
+Replace=Replace * with
+ToLower=to
+Digits=Digits
+PreviewTitle=Preview · {0} files
+AddToQueue=Add to queue
+DownloadCount=Download {0} files
+[Dialogs.Detail]
+TabStatus=Download status
+TabSpeed=Speed limit
+TabDone=When finished
+Address=Address
+State=Status
+Size=Size
+Downloaded=Downloaded
+Speed=Speed
+Remaining=Remaining
+Resumable=Resumable
+SpeedLimit=Limit speed for this file
+Max=Maximum
+KbPerSec=KB/s
+RememberLimit=Remember the limit after pause and resume
+ShowComplete=Show the completion window
+Scan=Scan with Zidimi Antivirus
+ExitApp=Exit the app when finished
+Shutdown=Shut down when finished
+ShutdownKind=Shutdown type
+ModeShutdown=Shut down
+ModeSleep=Sleep
+ModeHibernate=Hibernate
+SegmentsTitle=Segment positions and progress
+SegNumber=No.
+SegDownloaded=Downloaded
+SegInfo=Info
+HideDetails=Hide details
+CancelDownload=Cancel
+[Dialogs.Scheduler]
+Title=Scheduler
+New=New
+Delete=Delete
+TabSchedule=Schedule
+TabFiles=Files in queue
+OneTime=Run once
+Recurring=Recurring sync
+Enabled=Schedule enabled
+StartAt=Start at
+StopAt=Stop at
+Retry=Retry
+RetryUnit=times per failed file
+OpenWhenDone=Open the file when finished
+DisconnectWhenDone=Disconnect the network when finished
+ExitWhenDone=Exit the app when finished
+WhenDone=When finished
+AtOnce=Download at once
+FilesUnit=files
+MoveUp=Move up
+MoveDown=Move down
+RemoveFromQueue=Remove from queue
+NextRun=Next run: today {0}
+StartNow=Start now
+Stop=Stop
+Apply=Apply
+NewQueueName=Queue {0}
+AutoSort=Auto sort (smallest file first)
+AfterAction=When queue finishes
+AfterAction.None=Do nothing
+AfterAction.Sleep=Sleep
+AfterAction.Hibernate=Hibernate
+AfterAction.Shutdown=Shut down
+AfterAction.Lock=Lock screen
+AfterAction.ExitApp=Exit app
+AfterAction.RunCommand=Run command
+AfterAction.Sound=Sound
+AfterCommandHint=Command to run when Run command is selected
+DefaultQueueName=Queue
+Day1=Mon
+Day2=Tue
+Day3=Wed
+Day4=Thu
+Day5=Fri
+Day6=Sat
+Day7=Sun
+[Tray]
+Open=Open Zidimi Download Manager
+Add=Add link…
+PauseAll=Pause all
+ResumeAll=Resume all
+SpeedLimit=Speed limit
+Settings=Settings
+Exit=Exit
+[Dialogs.Duplicate]
+Heading=File is already in the list
+Lead=You downloaded
+Tail=before. Choose how to handle it:
+ResumeOld=Resume the old file
+Progress={0}% done
+NewFile=Download as a new file
+NewNameHint=Name it {0}
+Cancel=Cancel
+Continue=Continue
+[Dialogs.Complete]
+Title=Download complete
+SavedAt=Saved at
+DontShowAgain=Do not show this window again
+Close=Close
+OpenFolder=Open folder
+OpenFile=Open file
+Summary={0} · downloaded in {1}
+
+[Dialogs.RefreshLink]
+Title=Refresh download address
+Message=has an expired link. Downloaded data ({0}%) is kept.
+Step1=1. Open the download page again in the browser.
+Step2=2. Click the download button for that file again.
+Step3=3. Zidimi gets the new address and resumes.
+Waiting=Waiting for the browser to send the address…
+InvalidClipboard=No valid address in the clipboard.
+Cancel=Cancel
+PasteManual=Paste address manually
+OpenPage=Open download page
+
+[Dialogs.Properties]
+Title=File properties
+Url=Address
+Copy=Copy
+SourcePage=Source page
+SaveAt=Save to
+Open=Open
+Account=Account
+Password=Password
+Note=Note
+ShaHint=Can be checked after download
+ChangeUrl=Change download address…
+Cancel=Cancel
+Save=Save
+
+[Dialogs.FileInfo]
+Title=Download file info
+Category=Category
+AddCategory=Add category…
+SaveAs=Save as
+AlwaysSave=Always save this type to this folder
+ViewArchive=View in archive
+Cancel=Cancel
+Later=Download later
+Start=Start download
+ResumeYes=Server supports resume
+ResumeNo=Server does not support resume
+
+[Dialogs.Video]
+Title=Download video from web page
+FileName=File name
+AudioOnly=Audio only · M4A
+Subtitles=Also download Vietnamese subtitles
+Cancel=Cancel
+Download=Download
+
+[Dialogs.Torrent]
+Title=Add torrent or magnet link
+Source=Source
+ChooseFile=Choose file…
+Change=Change…
+FilesHeader=Files in torrent
+Priority=Priority
+Serial=Download one by one to preview
+StopSeed=Stop seeding at ratio {0}
+Summary={0} / {1} files selected
+PriorityHigh=High
+PriorityNormal=Normal
+PriorityLow=Low
+
+[Dialogs.Grabber]
+Title=Scan web page
+TabProject=1. Project
+TabFilter=2. Filters
+TabResults=3. Results
+ProjectName=Project name
+StartPage=Start page
+Template=Scan template
+TemplateDocs=Documents on page
+TemplateImages=All images
+TemplateVideos=All videos
+TemplatePage=Whole page for offline view
+SaveTo=Save to
+Depth=Link depth
+Depth1=1 level
+Depth2=2 levels
+Depth5=5 levels
+OnlyExt=Only extensions
+Skip=Skip
+MinSize=Minimum size
+SameDomain=Scan same domain only
+ScanSummary=Scanned {0} pages · found {1} files
+SaveProject=Save project
+Close=Close
+Back=Back
+Next=Next
+StartScan=Start scan
+DownloadCount=Download {0} files
+DefaultFolder=Page scan
+
+[Dialogs.Mini]
+DropHint=Drop links here
+
+[Dialogs.Rename]
+Prompt=New file name

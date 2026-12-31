@@ -1,0 +1,234 @@
+<z:ZidimiWindow x:Class="Zidimi.DownloadManager.Views.DownloadDetailsWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:z="http://schemas.zidimi.com/wpf"
+                Title="Download"
+                Width="600"
+                Height="580"
+                MinWidth="600"
+                MinHeight="520"
+                WindowStartupLocation="CenterOwner"
+                ShowInTaskbar="False"
+                Background="{DynamicResource WindowBackgroundBrush}">
+    <!-- Layout follows docs/ui_template/code/Detail.dc.html:
+         600x580; 38px tabs (Trạng thái tải / Giới hạn tốc độ / Khi tải xong);
+         body 16/20 with 96px label rows; bottom progress bar 14px + 10px per-segment
+         bars + segment table; 57px chrome footer with Hide details / Pause / Cancel. -->
+    <z:ZidimiWindow.Resources>
+        <Style x:Key="DetailLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="DetailValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="DetailCheck" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+        <Style x:Key="SegmentBar" TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
+            <Setter Property="Height" Value="10" />
+            <Setter Property="Margin" Value="1,0" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+    </z:ZidimiWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="38" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Tabs -->
+        <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,0">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="StatusTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
+                             Content="{DynamicResource Lng.Dialogs.Detail.TabStatus}" IsChecked="True" Click="OnTabClick" Tag="status" />
+                <RadioButton x:Name="SpeedTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
+                             Content="{DynamicResource Lng.Dialogs.Detail.TabSpeed}" Click="OnTabClick" Tag="speed" />
+                <RadioButton x:Name="DoneTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
+                             Content="{DynamicResource Lng.Dialogs.Detail.TabDone}" Click="OnTabClick" Tag="done" />
+            </StackPanel>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" Margin="20,12,20,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <!-- Tab 1: download status -->
+                <StackPanel x:Name="StatusPanel" VerticalAlignment="Top">
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Address}" Style="{StaticResource DetailLabel}" />
+                        <TextBlock x:Name="UrlValueText" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="12,0,0,0" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.State}" Style="{StaticResource DetailLabel}" />
+                        <TextBlock x:Name="StateValueText" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="12,0,0,0" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Size}" Style="{StaticResource DetailLabel}" />
+                        <TextBlock x:Name="SizeValueText" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="12,0,0,0" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Downloaded}" Style="{StaticResource DetailLabel}" />
+                        <TextBlock x:Name="DownloadedValueText" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="12,0,0,0" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Speed}" Style="{StaticResource DetailLabel}" />
+                        <TextBlock x:Name="SpeedValueText" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="12,0,0,0" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Remaining}" Style="{StaticResource DetailLabel}" />
+                        <TextBlock x:Name="RemainingValueText" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="12,0,0,0" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="96" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Resumable}" Style="{StaticResource DetailLabel}" />
+                        <TextBlock x:Name="ResumableValueText" Grid.Column="1" Style="{StaticResource DetailValue}" Margin="12,0,0,0" />
+                    </Grid>
+                </StackPanel>
+
+                <!-- Tab 2: per-file speed limit -->
+                <StackPanel x:Name="SpeedPanel" VerticalAlignment="Top" Visibility="Collapsed">
+                    <CheckBox x:Name="SpeedLimitCheck" Style="{StaticResource DetailCheck}"
+                              Content="{DynamicResource Lng.Dialogs.Detail.SpeedLimit}" Margin="0,0,0,10"
+                              Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="92" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Max}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                        <TextBox x:Name="SpeedLimitBox" Grid.Column="1" TextChanged="OnSpeedLimitTextChanged" />
+                        <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Dialogs.Detail.KbPerSec}" FontSize="12.5"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                    </Grid>
+                    <CheckBox x:Name="RememberLimitCheck" Style="{StaticResource DetailCheck}"
+                              Content="{DynamicResource Lng.Dialogs.Detail.RememberLimit}"
+                              Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+                </StackPanel>
+
+                <!-- Tab 3: when finished -->
+                <StackPanel x:Name="DonePanel" VerticalAlignment="Top" Visibility="Collapsed">
+                    <CheckBox x:Name="ShowCompleteCheck" Style="{StaticResource DetailCheck}"
+                              Content="{DynamicResource Lng.Dialogs.Detail.ShowComplete}" Margin="0,0,0,10"
+                              Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+                    <CheckBox x:Name="ScanCheck" Style="{StaticResource DetailCheck}"
+                              Content="{DynamicResource Lng.Dialogs.Detail.Scan}" Margin="0,0,0,10"
+                              Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+                    <CheckBox x:Name="ExitAppCheck" Style="{StaticResource DetailCheck}"
+                              Content="{DynamicResource Lng.Dialogs.Detail.ExitApp}" Margin="0,0,0,10"
+                              Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+                    <CheckBox x:Name="ShutdownCheck" Style="{StaticResource DetailCheck}"
+                              Content="{DynamicResource Lng.Dialogs.Detail.Shutdown}" Margin="0,0,0,10"
+                              Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="92" />
+                            <ColumnDefinition Width="200" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.ShutdownKind}" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                        <ComboBox x:Name="ShutdownKindBox" Grid.Column="1" SelectionChanged="OnShutdownKindChanged">
+                            <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeShutdown}" />
+                            <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeSleep}" />
+                            <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeHibernate}" />
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+            <!-- Bottom: overall progress, per-segment bars and segment table -->
+            <StackPanel Grid.Row="1">
+                <ProgressBar x:Name="OverallProgressBar" Height="14" Minimum="0" Maximum="100" />
+                <TextBlock Margin="0,8,0,6" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"
+                           Text="{DynamicResource Lng.Dialogs.Detail.SegmentsTitle}" />
+                <ItemsControl x:Name="SegmentBars">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ProgressBar Style="{StaticResource SegmentBar}" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid Margin="0,6,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="44" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.SegNumber}" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Lng.Dialogs.Detail.SegDownloaded}" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Dialogs.Detail.SegInfo}" FontSize="11.5" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <ScrollViewer Grid.Row="1" MaxHeight="98" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="SegmentList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border MinHeight="24" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="44" />
+                                                <ColumnDefinition Width="90" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding IndexText}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="{Binding DownloadedText}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" Text="{Binding StateText}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" MinHeight="57" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,1,0,0" Padding="20,12">
+            <DockPanel LastChildFill="False">
+                <Button DockPanel.Dock="Left" Style="{StaticResource TGhostButton}"
+                        Content="{DynamicResource Lng.Dialogs.Detail.HideDetails}" Click="OnHideClick" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="PauseResumeButton" Click="OnPauseResumeClick" />
+                    <Button x:Name="CancelButton" Margin="8,0,0,0" Click="OnCancelClick"
+                            Content="{DynamicResource Lng.Dialogs.Detail.CancelDownload}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</z:ZidimiWindow>

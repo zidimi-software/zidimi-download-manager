@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thêm torrent</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}a{color:#1A4CB0;text-decoration:none}a:hover{color:#16429B}
+.win{display:flex;flex-direction:column;background:#FFFFFF;color:#171B22;font:13px/1.45 'Be Vietnam Pro','Segoe UI',sans-serif;border:1px solid #C9CED8;border-radius:10px;overflow:hidden}
+.tb{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding-left:12px;background:#F6F7F9;font-size:12px;font-weight:600}
+.wb{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#3A4150}.wb:hover{background:#EEF0F4}
+.btn{height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:1px solid #C9CED8;border-radius:6px;background:#FFFFFF;color:#171B22;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer}
+.btn:hover{background:#F2F4F8;color:#171B22}.btn.p{background:#1F5BD0;border-color:#1F5BD0;color:#FFFFFF;font-weight:600}.btn.p:hover{background:#1A4FB8;color:#FFFFFF}
+.btn.d{background:#B3261E;border-color:#B3261E;color:#FFFFFF;font-weight:600}.btn.d:hover{background:#991F18;color:#FFFFFF}
+.btn.g{border-color:transparent;background:transparent;color:#3A4150}.btn.g:hover{background:#EEF0F4}
+.btn.s{height:26px;padding:0 10px;font-size:12px}.btn[disabled]{opacity:.4;cursor:default}
+.in{height:32px;padding:0 10px;border:1px solid #868E9C;border-radius:6px;background:#FFFFFF;color:#171B22;font:inherit;min-width:0}
+.in:focus{outline:2px solid #1F5BD0;outline-offset:-1px;border-color:#1F5BD0}
+select.in{appearance:none;padding-right:30px;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B6372' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:#1F5BD0;flex:none}
+.sw{width:36px;height:20px;flex:none;padding:2px;border:0;border-radius:10px;background:#868E9C;display:flex;justify-content:flex-start;cursor:pointer}
+.sw i{width:16px;height:16px;border-radius:8px;background:#FFFFFF}.sw[aria-pressed="true"]{background:#1F5BD0;justify-content:flex-end}
+.lb{font-size:12px;font-weight:600;color:#3A4150}.mu{color:#5B6372;font-size:12px}
+.row{display:flex;align-items:center;gap:8px}.col{display:flex;flex-direction:column;gap:6px}.sp{flex:1}
+.body{flex:1;min-height:0;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.foot{flex:none;display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid #E0E3E9;background:#F6F7F9}
+.th{height:30px;font-size:11.5px;font-weight:600;color:#5B6372;border-bottom:1px solid #E0E3E9}
+.tr{min-height:34px;border-bottom:1px solid #ECEEF2}
+.box{border:1px solid #E0E3E9;border-radius:8px}
+.tabs{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid #E0E3E9;flex:none}
+.tab{height:38px;padding:0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:#5B6372;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-pressed="true"]{color:#1A4CB0;border-bottom-color:#1F5BD0}
+.bar{height:6px;border-radius:3px;background:#E4E7ED;overflow:hidden}.bar i{display:block;height:6px;background:#1F5BD0}
+.ft{width:32px;height:36px;flex:none;border:1px solid #C9CED8;border-radius:4px;background:#FFFFFF;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:9px;font-weight:700;color:#3A4150}
+.menu{display:flex;flex-direction:column;padding:4px;background:#FFFFFF;border:1px solid #C9CED8;border-radius:8px;box-shadow:0 8px 24px rgba(23,27,34,.14)}
+.mi{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#171B22;font:inherit;text-align:left;cursor:pointer}.mi:hover{background:#EEF0F4}
+hr{border:0;border-top:1px solid #E0E3E9;margin:4px 0;width:100%}
+.mono{font-family:Consolas,monospace;font-size:12px}
+:focus-visible{outline:2px solid #1F5BD0;outline-offset:1px}
+
+</style>
+</helmet>
+<div class="win" style="width:640px;height:470px"><div class="tb"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#1F5BD0"></rect><path d="M8 3v6.5M5.2 7L8 9.8 10.8 7M4.5 12.5h7" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Thêm torrent hoặc liên kết magnet</span><span class="sp"></span><button class="wb" aria-label="Đóng"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"></path></svg></button></div><div class="body"><div class="row" style="gap:12px"><span class="lb" style="width:92px;flex:none">Nguồn</span><input aria-label="Nguồn" class="in sp" value="D:\Tải xuống\debian-12-netinst.torrent"><button class="btn ">Chọn tệp…</button></div><div class="row" style="gap:12px"><span class="lb" style="width:92px;flex:none">Lưu vào</span><input aria-label="Lưu vào" class="in sp" value="D:\Tải xuống\Torrent"><button class="btn ">Đổi…</button></div><div class="box" style="padding:0 12px;flex:1"><div class="row th" style="gap:10px"><span style="width:16px"></span><span class="sp">Tệp trong torrent</span><span style="width:70px">Cỡ</span><span style="width:110px">Ưu tiên</span></div><label class="row tr" style="gap:10px"><input type="checkbox" checked=""><span class="sp">debian-12-amd64-netinst.iso</span><span class="mu" style="width:70px">631 MB</span><select aria-label="Ưu tiên debian-12-amd64-netinst.iso" class="in" style="width:110px;height:26px"><option>Cao</option><option>Cao</option><option>Thấp</option></select></label><label class="row tr" style="gap:10px"><input type="checkbox" checked=""><span class="sp">SHA256SUMS</span><span class="mu" style="width:70px">1 KB</span><select aria-label="Ưu tiên SHA256SUMS" class="in" style="width:110px;height:26px"><option>Bình thường</option><option>Cao</option><option>Thấp</option></select></label><label class="row tr" style="gap:10px"><input type="checkbox"><span class="sp">SHA256SUMS.sign</span><span class="mu" style="width:70px">1 KB</span><select aria-label="Ưu tiên SHA256SUMS.sign" class="in" style="width:110px;height:26px"><option>Bình thường</option><option>Cao</option><option>Thấp</option></select></label></div><label class="row"><input type="checkbox">Tải lần lượt để xem trước được</label><label class="row"><input type="checkbox" checked="">Ngừng chia sẻ khi đạt tỉ lệ 1,0</label></div><div class="foot"><span class="mu">Chọn 2 / 3 tệp · 631 MB</span><span class="sp"></span><button class="btn g">Huỷ</button><button class="btn p">Bắt đầu tải</button></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":640,"height":470}}'>
+class Component extends DCLogic {
+
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

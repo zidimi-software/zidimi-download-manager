@@ -1,0 +1,26 @@
+<z:ZidimiWindow x:Class="Zidimi.DownloadManager.Views.InputWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:z="http://schemas.zidimi.com/wpf"
+                Width="380" Height="180" ResizeMode="NoResize"
+                WindowStartupLocation="CenterOwner"
+                Background="{DynamicResource WindowBackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Style="{StaticResource DialogBody}">
+            <StackPanel>
+                <TextBlock x:Name="PromptText" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                <TextBox x:Name="ValueBox" />
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Properties.Cancel}" Click="OnCancelClick" />
+                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Properties.Save}" Margin="8,0,0,0" Click="OnOkClick" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</z:ZidimiWindow>

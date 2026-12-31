@@ -1,0 +1,1177 @@
+<z:ZidimiWindow x:Class="Zidimi.DownloadManager.SettingsWindow"
+                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:z="http://schemas.zidimi.com/wpf"
+                     xmlns:vm="clr-namespace:Zidimi.DownloadManager.ViewModels"
+                     xmlns:models="clr-namespace:Zidimi.DownloadManager.Models"
+                     Title="{DynamicResource Lng.Dialogs.Settings.Title}"
+                     Width="920"
+                     Height="600"
+                     MinWidth="900"
+                     MinHeight="560"
+                     WindowStartupLocation="CenterOwner"
+                     Background="{DynamicResource WindowBackgroundBrush}">
+    <!-- Layout follows docs/ui_template/code/Settings.dc.html:
+         920x600, 180px chrome sidebar with 8px padding and 30px nav items,
+         content scrolling area with 24px side padding, 52px setting rows separated by
+         1px line.row, 57px chrome footer with Restore defaults (left) and Cancel/Apply/OK (right). -->
+    <Grid>
+        <Grid.Resources>
+            <Style x:Key="SettingsNavItem" TargetType="RadioButton">
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Padding" Value="8,0" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="Root" Background="{TemplateBinding Background}" CornerRadius="4">
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch" Margin="{TemplateBinding Padding}" TextElement.Foreground="{TemplateBinding Foreground}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Root" Property="Background" Value="{DynamicResource HoverBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Root" Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SettingsPagePanel" TargetType="StackPanel">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Style>
+
+            <Style x:Key="SettingsPageTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                <Setter Property="Margin" Value="0,12,0,4" />
+            </Style>
+
+            <!-- Setting row: min-height 52, padding 8 0, 1px bottom separator -->
+            <Style x:Key="SettingsRow" TargetType="Border">
+                <Setter Property="MinHeight" Value="52" />
+                <Setter Property="Padding" Value="0,8" />
+                <Setter Property="BorderBrush" Value="{DynamicResource RowLineBrush}" />
+                <Setter Property="BorderThickness" Value="0,0,0,1" />
+            </Style>
+
+            <Style x:Key="SettingsRowTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            </Style>
+
+            <Style x:Key="SettingsRowHint" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="0,2,0,0" />
+            </Style>
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="180" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Category navigation -->
+            <Border Grid.Column="0" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0" Padding="8">
+                <StackPanel>
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.General}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.General}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.FileTypes}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.FileTypes}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.SaveLocations}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.SaveLocations}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.Downloads}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.Downloads}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.Connection}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.Connection}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.Proxy}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.Proxy}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.SiteLogins}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.SiteLogins}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.Browser}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.Browser}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.BitTorrent}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.BitTorrent}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.Notifications}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.Notifications}, Mode=TwoWay}" Margin="0,0,0,2" />
+                    <RadioButton GroupName="SettingsNav"
+                                 Style="{StaticResource SettingsNavItem}"
+                                 Content="{DynamicResource Lng.Dialogs.Settings.Nav.Advanced}"
+                                 IsChecked="{Binding SelectedCategory, Converter={StaticResource EnumEqualsConverter}, ConverterParameter={x:Static vm:SettingsCategory.Advanced}, Mode=TwoWay}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Settings pages -->
+            <ScrollViewer x:Name="SettingsContentScrollViewer" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,0,24,12">
+                <Grid>
+                    <!-- Page: General -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.General}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.General}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Theme}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Theme.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="16,0,0,0" SelectedValuePath="Tag" SelectedValue="{Binding ThemeMode, Mode=TwoWay}">
+                                    <ComboBoxItem Tag="{x:Static models:ThemeMode.Auto}" Content="{DynamicResource Lng.Dialogs.Settings.Theme.Auto}" />
+                                    <ComboBoxItem Tag="{x:Static models:ThemeMode.Light}" Content="{DynamicResource Lng.Dialogs.Settings.Theme.Light}" />
+                                    <ComboBoxItem Tag="{x:Static models:ThemeMode.Dark}" Content="{DynamicResource Lng.Dialogs.Settings.Theme.Dark}" />
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Language}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Language.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="16,0,0,0" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding NativeName}" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.StartWithWindows}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.StartWithWindows.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.CloseToTray}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.CloseToTray.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding CloseToTray, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.StartMinimizedToTray}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.StartMinimizedToTray.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding StartMinimizedToTray, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ConfirmExitWhenDownloading}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ConfirmExitWhenDownloading.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding ConfirmExitWhenDownloading, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.NotifyOnComplete}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.NotifyOnComplete.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding NotifyOnComplete, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PlaySoundOnComplete}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PlaySoundOnComplete.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding PlaySoundOnComplete, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MonitorClipboard}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MonitorClipboard.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding MonitorClipboard, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AutoOpenAddDialogOnClipboard}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AutoOpenAddDialogOnClipboard.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding AutoOpenAddDialogOnClipboard, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ShowSpeedInTitle}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ShowSpeedInTitle.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding ShowSpeedInTitle, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: FileTypes -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.FileTypes}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.FileTypes}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ClipboardExtensions}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ClipboardExtensions.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <TextBox Height="58" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" Padding="10,6" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Text="{Binding ClipboardExtensions, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                    </StackPanel>
+
+                    <!-- Page: SaveLocations -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.SaveLocations}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.SaveLocations}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.OrganizeByCategoryFolders}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.OrganizeByCategoryFolders.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding OrganizeByCategoryFolders, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.DownloadFolder}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{Binding DownloadFolder}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseFolderCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Categories.Video}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{Binding VideoFolderDisplay}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseVideoFolderCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Categories.Music}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{Binding MusicFolderDisplay}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseMusicFolderCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Categories.Documents}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{Binding DocumentsFolderDisplay}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseDocumentsFolderCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Categories.Programs}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{Binding ProgramsFolderDisplay}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseProgramsFolderCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Categories.Archives}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{Binding ArchivesFolderDisplay}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseArchivesFolderCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Categories.Images}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{Binding ImagesFolderDisplay}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseImagesFolderCommand}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: Downloads -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.Downloads}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.Downloads}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ConflictAction}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="16,0,0,0" SelectedValuePath="Tag" SelectedValue="{Binding ConflictAction, Mode=TwoWay}">
+                                    <ComboBoxItem Tag="{x:Static models:FileConflictAction.AutoRename}" Content="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Rename}" />
+                                    <ComboBoxItem Tag="{x:Static models:FileConflictAction.Overwrite}" Content="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Overwrite}" />
+                                    <ComboBoxItem Tag="{x:Static models:FileConflictAction.Skip}" Content="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Skip}" />
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AutoStartDownloads}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AutoStartDownloads.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding AutoStartDownloads, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.DeletePartialOnRemove}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.DeletePartialOnRemove.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding DeletePartialOnRemove, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PreallocateDiskSpace}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PreallocateDiskSpace.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding PreallocateDiskSpace, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ActionOnAllCompleted}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="16,0,0,0" SelectedValuePath="Tag" SelectedValue="{Binding ActionOnAllCompleted, Mode=TwoWay}">
+                                    <ComboBoxItem Tag="{x:Static models:CompletionAction.None}" Content="{DynamicResource Lng.Dialogs.Settings.ActionOnAllCompleted.None}" />
+                                    <ComboBoxItem Tag="{x:Static models:CompletionAction.Shutdown}" Content="{DynamicResource Lng.Dialogs.Settings.ActionOnAllCompleted.Shutdown}" />
+                                    <ComboBoxItem Tag="{x:Static models:CompletionAction.Sleep}" Content="{DynamicResource Lng.Dialogs.Settings.ActionOnAllCompleted.Sleep}" />
+                                    <ComboBoxItem Tag="{x:Static models:CompletionAction.Hibernate}" Content="{DynamicResource Lng.Dialogs.Settings.ActionOnAllCompleted.Hibernate}" />
+                                    <ComboBoxItem Tag="{x:Static models:CompletionAction.ExitApp}" Content="{DynamicResource Lng.Dialogs.Settings.ActionOnAllCompleted.ExitApp}" />
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AutoResumeOnStartup}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AutoResumeOnStartup.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding AutoResumeOnStartup, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: Connection -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.Connection}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.Connection}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Segments}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Segments.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding Segments}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MaxConcurrent}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MaxConcurrent.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding MaxConcurrent}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MinSegmentSize}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MinSegmentSize.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding MinSegmentSizeMB}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.NetworkTimeout}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.NetworkTimeout.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding NetworkTimeoutSeconds}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MaxRetries}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MaxRetries.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding MaxRetries}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.RetryInterval}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.RetryInterval.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding RetryIntervalSeconds}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.UserAgentPreset}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.UserAgentPreset.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="16,0,0,0" ItemsSource="{Binding UserAgentPresets}" SelectedItem="{Binding SelectedUserAgentPreset, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.CustomUserAgent}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.CustomUserAgent.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="300" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding CustomUserAgent}" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.EnableSpeedLimit}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.EnableSpeedLimit.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding EnableSpeedLimit, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.SpeedLimit}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.SpeedLimit.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding SpeedLimitKBps}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.EnableScheduledSpeedLimit}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.EnableScheduledSpeedLimit.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding EnableScheduledSpeedLimit, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ScheduleTime}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ScheduleTime.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                                    <TextBox Width="80" Text="{Binding ScheduleStartTime, Mode=TwoWay}" />
+                                    <TextBlock Text="—" VerticalAlignment="Center" Margin="6,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBox Width="80" Text="{Binding ScheduleEndTime, Mode=TwoWay}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ScheduledSpeedLimit}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.SpeedLimit.Note}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding ScheduledSpeedLimitKBps}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: Proxy -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.Proxy}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.Proxy}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyType}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <ComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="16,0,0,0" SelectedValuePath="Tag" SelectedValue="{Binding ProxyType, Mode=TwoWay}">
+                                    <ComboBoxItem Tag="{x:Static models:ProxyType.Direct}" Content="{DynamicResource Lng.Dialogs.Settings.ProxyType.Direct}" />
+                                    <ComboBoxItem Tag="{x:Static models:ProxyType.System}" Content="{DynamicResource Lng.Dialogs.Settings.ProxyType.System}" />
+                                    <ComboBoxItem Tag="{x:Static models:ProxyType.Http}" Content="{DynamicResource Lng.Dialogs.Settings.ProxyType.Http}" />
+                                    <ComboBoxItem Tag="{x:Static models:ProxyType.Socks5}" Content="{DynamicResource Lng.Dialogs.Settings.ProxyType.Socks5}" />
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyHost}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyHost.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="240" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding ProxyHost}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyPort}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding ProxyPort}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyUsername}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyUsername.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="240" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding ProxyUsername}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyPassword}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <PasswordBox x:Name="ProxyPasswordBox" Grid.Column="1" Width="240" VerticalAlignment="Center" Margin="16,0,0,0" PasswordChanged="OnProxyPasswordChanged" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BypassProxyForLocal}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding BypassProxyForLocal, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: Site logins -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.SiteLogins}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.SiteLogins}" Style="{StaticResource SettingsPageTitle}" />
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.SiteLogins.Desc}" Style="{StaticResource SettingsRowHint}" Margin="0,0,0,8" />
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="40" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Settings.SiteLogins.Pattern}" Style="{StaticResource SettingsRowHint}" />
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Lng.Dialogs.Settings.SiteLogins.Username}" Style="{StaticResource SettingsRowHint}" Margin="8,0,0,0" />
+                            <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Dialogs.Settings.SiteLogins.Password}" Style="{StaticResource SettingsRowHint}" Margin="8,0,0,0" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding SiteLogins}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource SettingsRow}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="40" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Grid.Column="0" Text="{Binding Pattern, UpdateSourceTrigger=PropertyChanged}" />
+                                            <TextBox Grid.Column="1" Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" Margin="8,0,0,0" />
+                                            <TextBox Grid.Column="2" Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}" Margin="8,0,0,0" />
+                                            <Button Grid.Column="3" Style="{StaticResource TGhostButton}" Height="26" Padding="0" Margin="8,0,0,0"
+                                                    Content="✕" Command="{Binding DataContext.RemoveSiteLoginCommand, RelativeSource={RelativeSource AncestorType={x:Type z:ZidimiWindow}}}"
+                                                    CommandParameter="{Binding}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Style="{StaticResource TSmallButton}" HorizontalAlignment="Left" Margin="0,12,0,0"
+                                Content="{DynamicResource Lng.Dialogs.Settings.SiteLogins.Add}"
+                                Command="{Binding AddSiteLoginCommand}" />
+                    </StackPanel>
+
+                    <!-- Page: Browser -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.Browser}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.Browser}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Browser.RegisterNativeHost}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Browser.RegisterNativeHostHint}" Style="{StaticResource SettingsRowHint}" />
+                                    <TextBlock Text="{Binding NativeHostStatus}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0"
+                                        Content="{DynamicResource Lng.Dialogs.Settings.Browser.RegisterNativeHostButton}"
+                                        Command="{Binding InstallNativeHostCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Browser.ExtensionFolder}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Browser.ExtensionHint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0"
+                                        Content="{DynamicResource Lng.Dialogs.Settings.Browser.Open}"
+                                        Command="{Binding OpenExtensionFolderCommand}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ClipboardExtensions}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ClipboardExtensions.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="300" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding ClipboardExtensions}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Browser.Supported}" Style="{StaticResource SettingsRowHint}" VerticalAlignment="Center" />
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: BitTorrent -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.BitTorrent}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.BitTorrent}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.Enabled}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding TorrentEnabled, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.UploadLimit}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.UploadLimit.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding TorrentUploadLimitKBps}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.SeedRatio}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.SeedRatio.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding TorrentSeedRatio}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.Encryption}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.Encryption.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding TorrentEncryption, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.Dht}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.Dht.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding TorrentDht, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.ListenPort}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.ListenPort.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding TorrentListenPort}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: Notifications -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.Notifications}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.Notifications}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.Complete}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.Complete.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding NotifyOnComplete, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.Error}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.Error.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding NotifyOnError, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.Sound}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.Sound.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding PlaySoundOnComplete, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.Keep}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding NotifyUntilExit, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Page: Advanced -->
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel" BasedOn="{StaticResource SettingsPagePanel}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedCategory}" Value="{x:Static vm:SettingsCategory.Advanced}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Nav.Advanced}" Style="{StaticResource SettingsPageTitle}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.EnableAntivirusScan}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.EnableAntivirusScan.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <ToggleButton Grid.Column="1" Style="{StaticResource TToggleSwitch}" VerticalAlignment="Center" Margin="16,0,0,0" IsChecked="{Binding EnableAntivirusScan, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AntivirusProgramPath}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                                    <TextBox Width="300" Text="{Binding AntivirusProgramPath, Mode=TwoWay}" />
+                                    <Button Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseAntivirusCommand}" Margin="8,0,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AntivirusArguments}" Style="{StaticResource SettingsRowTitle}" />
+                                </StackPanel>
+                                <TextBox Grid.Column="1" Width="300" VerticalAlignment="Center" Margin="16,0,0,0" Text="{Binding AntivirusArguments}" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="1" Height="57" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+            <Grid>
+                <Button Style="{StaticResource TGhostButton}" HorizontalAlignment="Left" Content="{DynamicResource Lng.Dialogs.Settings.RestoreDefaults}" Command="{Binding ResetDefaultsCommand}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Settings.Cancel}" Click="OnSettingsCancelClick" />
+                    <Button Content="{DynamicResource Lng.Dialogs.Settings.Apply}" Command="{Binding ApplyCommand}" Margin="8,0,0,0" />
+                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Settings.Ok}" Click="OnSettingsSaveClick" Margin="8,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</z:ZidimiWindow>

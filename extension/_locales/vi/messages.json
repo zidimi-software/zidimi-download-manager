@@ -1,0 +1,350 @@
+{
+  "extDescription": {
+    "message": "Gửi liên kết tải từ trình duyệt sang Zidimi Download Manager."
+  },
+  "menuRoot": {
+    "message": "Zidimi"
+  },
+  "menuLink": {
+    "message": "Tải liên kết này"
+  },
+  "menuMedia": {
+    "message": "Tải tệp phương tiện này"
+  },
+  "menuPage": {
+    "message": "Gửi trang này tới Zidimi"
+  },
+  "menuAllLinks": {
+    "message": "Tải mọi liên kết trên trang…"
+  },
+  "menuSelected": {
+    "message": "Tải các liên kết đã chọn"
+  },
+  "menuDisableSite": {
+    "message": "Tắt cho trang này"
+  },
+  "pillReady": {
+    "message": "Sẵn sàng"
+  },
+  "pillSetup": {
+    "message": "Cần thiết lập"
+  },
+  "settingsTitle": {
+    "message": "Cài đặt"
+  },
+  "connSection": {
+    "message": "Kết nối"
+  },
+  "connSub": {
+    "message": "Nếu chưa kết nối, hãy nhấn biểu tượng Zidimi cạnh thanh địa chỉ để xem các bước thiết lập."
+  },
+  "connectionOk": {
+    "message": "Zidimi đã sẵn sàng trên máy tính này"
+  },
+  "connectionFail": {
+    "message": "Chưa kết nối được"
+  },
+  "checkAgain": {
+    "message": "Kiểm tra lại"
+  },
+  "checking": {
+    "message": "Đang kiểm tra…"
+  },
+  "downloadSection": {
+    "message": "Tải xuống"
+  },
+  "menusSection": {
+    "message": "Menu chuột phải"
+  },
+  "menusLabel": {
+    "message": "Hiện \"Tải bằng Zidimi\" trong menu chuột phải"
+  },
+  "menusHint": {
+    "message": "Tắt nếu bạn thích menu gọn gàng — vẫn dùng được nút trên thanh công cụ."
+  },
+  "urlPlaceholder": {
+    "message": "Dán liên kết vào đây…"
+  },
+  "send": {
+    "message": "Tải xuống"
+  },
+  "sending": {
+    "message": "Đang gửi…"
+  },
+  "sentOk": {
+    "message": "Đã gửi sang Zidimi — lượt tải đã bắt đầu."
+  },
+  "sentFail": {
+    "message": "Không gửi được liên kết này."
+  },
+  "invalidUrl": {
+    "message": "Nội dung này không giống một liên kết. Hãy dán địa chỉ http(s) đầy đủ."
+  },
+  "mediaTitle": {
+    "message": "Phát hiện trên trang này"
+  },
+  "mediaEmpty": {
+    "message": "Chưa có gì. Hãy phát một video hoặc mở tệp để thấy nó xuất hiện."
+  },
+  "mediaSent": {
+    "message": "Đã gửi sang Zidimi"
+  },
+  "mediaFail": {
+    "message": "Không gửi được — Zidimi đã mở chưa?"
+  },
+  "typeVideo": {
+    "message": "Video"
+  },
+  "typeAudio": {
+    "message": "Nhạc"
+  },
+  "typeStream": {
+    "message": "Video trực tuyến"
+  },
+  "typeFile": {
+    "message": "Tệp tin"
+  },
+  "setupTitle": {
+    "message": "Kết nối Zidimi với trình duyệt của bạn"
+  },
+  "setupIntro": {
+    "message": "Ba bước nhanh, chỉ làm một lần. Sau đó mọi lượt tải sẽ tự trôi vào Zidimi."
+  },
+  "setupStep1": {
+    "message": "Cài Zidimi Download Manager trên máy tính này."
+  },
+  "setupStep2": {
+    "message": "Mở trang \"Extensions\" (Tiện ích) trong Zidimi và làm theo hướng dẫn một lần duy nhất (app tự chạy install.ps1 giúp bạn)."
+  },
+  "setupStep3": {
+    "message": "Nếu phần thiết lập yêu cầu mã này, hãy sao chép nó:"
+  },
+  "retry": {
+    "message": "Kiểm tra lại"
+  },
+  "copy": {
+    "message": "Sao chép"
+  },
+  "copied": {
+    "message": "Đã sao chép"
+  },
+  "optionsHeading": {
+    "message": "Zidimi Download Manager — Cài đặt"
+  },
+  "interceptLabel": {
+    "message": "Tự động chuyển lượt tải của trình duyệt sang Zidimi"
+  },
+  "interceptHint": {
+    "message": "Zidimi được chạy ngầm khi cần. Thứ gì app không xử lý được sẽ trả lại cho trình duyệt tải như bình thường."
+  },
+  "minSizeLabel": {
+    "message": "Bỏ qua tệp nhỏ hơn"
+  },
+  "minSizeUnit": {
+    "message": "KB"
+  },
+  "minSizeHint": {
+    "message": "Tệp nhỏ hơn mức này để trình duyệt tự tải."
+  },
+  "saved": {
+    "message": "Đã lưu cài đặt."
+  },
+  "tabHere": {
+    "message": "Trên trang này"
+  },
+  "tabRecent": {
+    "message": "Gần đây"
+  },
+  "chipAll": {
+    "message": "Tất cả"
+  },
+  "getAll": {
+    "message": "Tải tất cả"
+  },
+  "recentEmpty": {
+    "message": "Chưa có gì gần đây."
+  },
+  "siteOn": {
+    "message": "Bắt tải trên"
+  },
+  "setupHead": {
+    "message": "Chưa thấy Zidimi trên máy"
+  },
+  "optionsTab": {
+    "message": "Tuỳ chọn Zidimi"
+  },
+  "tabCommon": {
+    "message": "Chung"
+  },
+  "tabLinks": {
+    "message": "Liên kết"
+  },
+  "tabVideo": {
+    "message": "Video"
+  },
+  "tabSkip": {
+    "message": "Trang bỏ qua"
+  },
+  "sizeAny": {
+    "message": "Mọi cỡ"
+  },
+  "size1MB": {
+    "message": "1 MB"
+  },
+  "size10MB": {
+    "message": "10 MB"
+  },
+  "askLabel": {
+    "message": "Hỏi trước khi tải"
+  },
+  "askHint": {
+    "message": "Hiện cửa sổ thông tin tệp"
+  },
+  "badgeLabel": {
+    "message": "Số tệp phát hiện trên biểu tượng"
+  },
+  "badgeHint": {
+    "message": "Huy hiệu nhỏ cạnh biểu tượng"
+  },
+  "themeLabel": {
+    "message": "Giao diện"
+  },
+  "themeHint": {
+    "message": "Áp dụng cho popup và trang này"
+  },
+  "themeAuto": {
+    "message": "Theo trình duyệt"
+  },
+  "themeLight": {
+    "message": "Sáng"
+  },
+  "themeDark": {
+    "message": "Tối"
+  },
+  "extsLabel": {
+    "message": "Đuôi tệp được bắt"
+  },
+  "extsHint": {
+    "message": "Đồng bộ với ứng dụng"
+  },
+  "magnetLabel": {
+    "message": "Bắt liên kết magnet và torrent"
+  },
+  "skipKeyLabel": {
+    "message": "Giữ phím để trình duyệt tự tải"
+  },
+  "skipKeyHint": {
+    "message": "Giữ khi bấm vào liên kết"
+  },
+  "cookieLabel": {
+    "message": "Gửi kèm cookie và trang nguồn"
+  },
+  "cookieHint": {
+    "message": "Cần cho các trang phải đăng nhập"
+  },
+  "vbtnLabel": {
+    "message": "Hiện nút tải trên video"
+  },
+  "vbtnHint": {
+    "message": "Nút nổi ở góc trên khung phát"
+  },
+  "vposLabel": {
+    "message": "Vị trí nút"
+  },
+  "vposRight": {
+    "message": "Góc trên phải"
+  },
+  "vposLeft": {
+    "message": "Góc trên trái"
+  },
+  "qualityLabel": {
+    "message": "Chất lượng ưu tiên"
+  },
+  "qualityHint": {
+    "message": "Được chọn sẵn trong danh sách"
+  },
+  "qualityBest": {
+    "message": "Cao nhất"
+  },
+  "subLabel": {
+    "message": "Tải kèm phụ đề"
+  },
+  "subHint": {
+    "message": "Khi trang có sẵn"
+  },
+  "drmHint": {
+    "message": "Nội dung có khoá bảo vệ bản quyền (DRM) không tải được."
+  },
+  "skipHint": {
+    "message": "Zidimi không bắt tải trên các trang dưới đây."
+  },
+  "skipPlaceholder": {
+    "message": "vd: nganhang.example"
+  },
+  "add": {
+    "message": "Thêm"
+  },
+  "remove": {
+    "message": "Bỏ"
+  },
+  "powerLabel": {
+    "message": "Bật bắt tải"
+  },
+  "stateIntro": {
+    "message": "Mở ứng dụng, hoặc cài nếu máy chưa có. Trong lúc này trình duyệt vẫn tải như bình thường."
+  },
+  "openApp": {
+    "message": "Mở ứng dụng"
+  },
+  "siteOffStatus": {
+    "message": "Đang tạm tắt trên trang này"
+  },
+  "siteOffTitle": {
+    "message": "Không bắt tải ở {site}"
+  },
+  "siteOffNote": {
+    "message": "Các trang khác vẫn hoạt động."
+  },
+  "reEnableSite": {
+    "message": "Bật lại cho trang này"
+  },
+  "emptyHead": {
+    "message": "Trang này chưa có tệp để tải"
+  },
+  "emptyNote": {
+    "message": "Với video, bấm phát rồi mở lại bảng này."
+  },
+  "scanPage": {
+    "message": "Quét toàn trang"
+  },
+  "pasteAddress": {
+    "message": "Dán địa chỉ"
+  },
+  "siteLabelFormat": {
+    "message": "Bắt tải trên {site}"
+  },
+  "scanning": {
+    "message": "Đang quét…"
+  },
+  "scanNone": {
+    "message": "Không tìm thấy liên kết nào trên trang này."
+  },
+  "scanSent": {
+    "message": "Đã gửi {n} liên kết sang Zidimi."
+  },
+  "videoButton": {
+    "message": "Tải video này"
+  },
+  "hideButton": {
+    "message": "Ẩn nút"
+  },
+  "videoMenuEmpty": {
+    "message": "Không tìm thấy nguồn video."
+  },
+  "videoAudio": {
+    "message": "Âm thanh"
+  },
+  "openAppFail": {
+    "message": "Không mở được Zidimi. Hãy mở ứng dụng từ menu Start rồi thử lại."
+  }
+}

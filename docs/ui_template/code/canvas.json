@@ -1,0 +1,307 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 640,
+      "title": "Cửa sổ chính",
+      "is_interactive": true
+    },
+    {
+      "file": "Empty.dc.html",
+      "x": 1040,
+      "y": 0,
+      "w": 960,
+      "h": 640,
+      "title": "Danh sách trống"
+    },
+    {
+      "file": "Menus.dc.html",
+      "x": 2080,
+      "y": 0,
+      "w": 1640,
+      "h": 520,
+      "title": "Menu và chuột phải"
+    },
+    {
+      "file": "AddUrl.dc.html",
+      "x": 0,
+      "y": 1000,
+      "w": 560,
+      "h": 490,
+      "title": "Thêm liên kết"
+    },
+    {
+      "file": "FileInfo.dc.html",
+      "x": 640,
+      "y": 1000,
+      "w": 560,
+      "h": 400,
+      "title": "Thông tin tệp"
+    },
+    {
+      "file": "Video.dc.html",
+      "x": 1280,
+      "y": 1000,
+      "w": 520,
+      "h": 420,
+      "title": "Tải video"
+    },
+    {
+      "file": "Torrent.dc.html",
+      "x": 1880,
+      "y": 1000,
+      "w": 640,
+      "h": 470,
+      "title": "Thêm torrent"
+    },
+    {
+      "file": "BatchPattern.dc.html",
+      "x": 2600,
+      "y": 1000,
+      "w": 560,
+      "h": 420,
+      "title": "Tải theo mẫu"
+    },
+    {
+      "file": "Batch.dc.html",
+      "x": 3240,
+      "y": 1000,
+      "w": 920,
+      "h": 600,
+      "title": "Tải hàng loạt",
+      "is_interactive": true
+    },
+    {
+      "file": "Detail.dc.html",
+      "x": 0,
+      "y": 1740,
+      "w": 600,
+      "h": 580,
+      "title": "Tiến trình tải",
+      "is_interactive": true
+    },
+    {
+      "file": "Properties.dc.html",
+      "x": 680,
+      "y": 1740,
+      "w": 560,
+      "h": 460,
+      "title": "Thuộc tính"
+    },
+    {
+      "file": "RefreshLink.dc.html",
+      "x": 1320,
+      "y": 1740,
+      "w": 500,
+      "h": 300,
+      "title": "Lấy lại liên kết"
+    },
+    {
+      "file": "Scheduler.dc.html",
+      "x": 1900,
+      "y": 1740,
+      "w": 920,
+      "h": 600,
+      "title": "Lịch tải",
+      "is_interactive": true
+    },
+    {
+      "file": "Grabber.dc.html",
+      "x": 2900,
+      "y": 1740,
+      "w": 920,
+      "h": 600,
+      "title": "Quét trang",
+      "is_interactive": true
+    },
+    {
+      "file": "Settings.dc.html",
+      "x": 0,
+      "y": 2480,
+      "w": 920,
+      "h": 600,
+      "title": "Cài đặt",
+      "is_interactive": true
+    },
+    {
+      "file": "Complete.dc.html",
+      "x": 1000,
+      "y": 2480,
+      "w": 480,
+      "h": 270,
+      "title": "Tải xong"
+    },
+    {
+      "file": "DialogDelete.dc.html",
+      "x": 1560,
+      "y": 2480,
+      "w": 440,
+      "h": 230,
+      "title": "Xoá"
+    },
+    {
+      "file": "DialogDuplicate.dc.html",
+      "x": 2080,
+      "y": 2480,
+      "w": 480,
+      "h": 310,
+      "title": "Trùng tệp"
+    },
+    {
+      "file": "BrowserPopup.dc.html",
+      "x": 0,
+      "y": 7560,
+      "w": 380,
+      "h": 520,
+      "title": "Popup tiện ích",
+      "is_interactive": true
+    },
+    {
+      "file": "Toast.dc.html",
+      "x": 440,
+      "y": 3220,
+      "w": 380,
+      "h": 280,
+      "title": "Toast"
+    },
+    {
+      "file": "TrayMenu.dc.html",
+      "x": 900,
+      "y": 3220,
+      "w": 260,
+      "h": 320,
+      "title": "Menu khay"
+    },
+    {
+      "file": "Mini.dc.html",
+      "x": 1240,
+      "y": 3220,
+      "w": 260,
+      "h": 170,
+      "title": "Ô thả liên kết"
+    },
+    {
+      "file": "Rules.dc.html",
+      "x": 0,
+      "y": 3720,
+      "w": 1100,
+      "h": 3500,
+      "title": "Quy tắc thiết kế",
+      "expand": "fill"
+    },
+    {
+      "file": "Library.dc.html",
+      "x": 1180,
+      "y": 3720,
+      "w": 960,
+      "h": 1700,
+      "title": "Thư viện control",
+      "expand": "fill"
+    },
+    {
+      "file": "ExtStates.dc.html",
+      "x": 460,
+      "y": 7560,
+      "w": 1168,
+      "h": 370,
+      "title": "Các trạng thái popup"
+    },
+    {
+      "file": "ExtOptions.dc.html",
+      "x": 1708,
+      "y": 7560,
+      "w": 920,
+      "h": 640,
+      "title": "Tuỳ chọn tiện ích",
+      "is_interactive": true
+    },
+    {
+      "file": "ExtVideoButton.dc.html",
+      "x": 2708,
+      "y": 7560,
+      "w": 760,
+      "h": 520,
+      "title": "Nút tải trên video",
+      "is_interactive": true
+    },
+    {
+      "file": "ExtContextMenu.dc.html",
+      "x": 3548,
+      "y": 7560,
+      "w": 600,
+      "h": 420,
+      "title": "Chuột phải và biểu tượng"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "n1",
+      "x": 0,
+      "y": -240,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Cửa sổ chính và menu",
+      "kind": "title1"
+    },
+    {
+      "id": "n2",
+      "x": 0,
+      "y": 760,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Thêm tệp",
+      "kind": "title1"
+    },
+    {
+      "id": "n3",
+      "x": 0,
+      "y": 1500,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Tiến trình, lịch và quét trang",
+      "kind": "title1"
+    },
+    {
+      "id": "n4",
+      "x": 0,
+      "y": 2240,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Cài đặt và hộp thoại",
+      "kind": "title1"
+    },
+    {
+      "id": "n5",
+      "x": 0,
+      "y": 2980,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Trình duyệt và khay hệ thống",
+      "kind": "title1"
+    },
+    {
+      "id": "n6",
+      "x": 0,
+      "y": 3480,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Quy tắc và thư viện",
+      "kind": "title1"
+    },
+    {
+      "id": "n7",
+      "x": 0,
+      "y": 7320,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Phần mở rộng trình duyệt",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

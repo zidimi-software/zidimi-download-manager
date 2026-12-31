@@ -1,0 +1,350 @@
+{
+  "extDescription": {
+    "message": "Send download links from your browser to Zidimi Download Manager."
+  },
+  "menuRoot": {
+    "message": "Zidimi"
+  },
+  "menuLink": {
+    "message": "Download this link"
+  },
+  "menuMedia": {
+    "message": "Download this media file"
+  },
+  "menuPage": {
+    "message": "Send this page to Zidimi"
+  },
+  "menuAllLinks": {
+    "message": "Download every link on the page…"
+  },
+  "menuSelected": {
+    "message": "Download selected links"
+  },
+  "menuDisableSite": {
+    "message": "Turn off for this site"
+  },
+  "pillReady": {
+    "message": "Ready"
+  },
+  "pillSetup": {
+    "message": "Needs setup"
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "connSection": {
+    "message": "Connection"
+  },
+  "connSub": {
+    "message": "If it's not connected, click the Zidimi icon next to the address bar for setup steps."
+  },
+  "connectionOk": {
+    "message": "Zidimi is ready on this computer"
+  },
+  "connectionFail": {
+    "message": "Not connected yet"
+  },
+  "checkAgain": {
+    "message": "Check again"
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "downloadSection": {
+    "message": "Downloads"
+  },
+  "menusSection": {
+    "message": "Right-click menu"
+  },
+  "menusLabel": {
+    "message": "Show \"Download with Zidimi\" in right-click menus"
+  },
+  "menusHint": {
+    "message": "Turn this off if you prefer a tidy menu — you can still use the toolbar icon."
+  },
+  "urlPlaceholder": {
+    "message": "Paste a link…"
+  },
+  "send": {
+    "message": "Download"
+  },
+  "sending": {
+    "message": "Sending…"
+  },
+  "sentOk": {
+    "message": "Sent to Zidimi — your download has started."
+  },
+  "sentFail": {
+    "message": "Couldn't send that link."
+  },
+  "invalidUrl": {
+    "message": "That doesn't look like a link. Please paste a full http(s) address."
+  },
+  "mediaTitle": {
+    "message": "Found on this page"
+  },
+  "mediaEmpty": {
+    "message": "Nothing here yet. Play a video or open a file to see it appear."
+  },
+  "mediaSent": {
+    "message": "Sent to Zidimi"
+  },
+  "mediaFail": {
+    "message": "Couldn't send — is Zidimi open?"
+  },
+  "typeVideo": {
+    "message": "Video"
+  },
+  "typeAudio": {
+    "message": "Music"
+  },
+  "typeStream": {
+    "message": "Streaming video"
+  },
+  "typeFile": {
+    "message": "File"
+  },
+  "setupTitle": {
+    "message": "Let's connect Zidimi to your browser"
+  },
+  "setupIntro": {
+    "message": "Three quick steps, done once. After that, downloads flow into Zidimi automatically."
+  },
+  "setupStep1": {
+    "message": "Install Zidimi Download Manager on this computer."
+  },
+  "setupStep2": {
+    "message": "Open Zidimi's \"Extensions\" page and follow the one-time setup (it runs install.ps1 for you)."
+  },
+  "setupStep3": {
+    "message": "If the setup asks for this code, copy it here:"
+  },
+  "retry": {
+    "message": "Check again"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "optionsHeading": {
+    "message": "Zidimi Download Manager — Settings"
+  },
+  "interceptLabel": {
+    "message": "Send browser downloads to Zidimi automatically"
+  },
+  "interceptHint": {
+    "message": "Zidimi starts quietly when needed. Anything it can't handle goes back to normal browser downloads."
+  },
+  "minSizeLabel": {
+    "message": "Ignore files smaller than"
+  },
+  "minSizeUnit": {
+    "message": "KB"
+  },
+  "minSizeHint": {
+    "message": "Smaller downloads stay with the browser."
+  },
+  "saved": {
+    "message": "Settings saved."
+  },
+  "tabHere": {
+    "message": "On this page"
+  },
+  "tabRecent": {
+    "message": "Recent"
+  },
+  "chipAll": {
+    "message": "All"
+  },
+  "getAll": {
+    "message": "Download all"
+  },
+  "recentEmpty": {
+    "message": "Nothing here yet."
+  },
+  "siteOn": {
+    "message": "Download on"
+  },
+  "setupHead": {
+    "message": "Zidimi is not running on this computer"
+  },
+  "optionsTab": {
+    "message": "Zidimi Options"
+  },
+  "tabCommon": {
+    "message": "General"
+  },
+  "tabLinks": {
+    "message": "Links"
+  },
+  "tabVideo": {
+    "message": "Video"
+  },
+  "tabSkip": {
+    "message": "Skipped sites"
+  },
+  "sizeAny": {
+    "message": "Any size"
+  },
+  "size1MB": {
+    "message": "1 MB"
+  },
+  "size10MB": {
+    "message": "10 MB"
+  },
+  "askLabel": {
+    "message": "Ask before downloading"
+  },
+  "askHint": {
+    "message": "Show the file info window"
+  },
+  "badgeLabel": {
+    "message": "Detected file count on the icon"
+  },
+  "badgeHint": {
+    "message": "Small badge next to the icon"
+  },
+  "themeLabel": {
+    "message": "Theme"
+  },
+  "themeHint": {
+    "message": "Applies to the popup and this page"
+  },
+  "themeAuto": {
+    "message": "Follow browser"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "extsLabel": {
+    "message": "File extensions to catch"
+  },
+  "extsHint": {
+    "message": "Synced with the app"
+  },
+  "magnetLabel": {
+    "message": "Catch magnet and torrent links"
+  },
+  "skipKeyLabel": {
+    "message": "Hold a key to let the browser download"
+  },
+  "skipKeyHint": {
+    "message": "Hold while clicking a link"
+  },
+  "cookieLabel": {
+    "message": "Send cookies and source page"
+  },
+  "cookieHint": {
+    "message": "Needed for sites that require sign-in"
+  },
+  "vbtnLabel": {
+    "message": "Show download button on videos"
+  },
+  "vbtnHint": {
+    "message": "Floating button in the top corner of the player"
+  },
+  "vposLabel": {
+    "message": "Button position"
+  },
+  "vposRight": {
+    "message": "Top right"
+  },
+  "vposLeft": {
+    "message": "Top left"
+  },
+  "qualityLabel": {
+    "message": "Preferred quality"
+  },
+  "qualityHint": {
+    "message": "Pre-selected in the list"
+  },
+  "qualityBest": {
+    "message": "Highest"
+  },
+  "subLabel": {
+    "message": "Download subtitles"
+  },
+  "subHint": {
+    "message": "When the page has them"
+  },
+  "drmHint": {
+    "message": "Content with DRM protection cannot be downloaded."
+  },
+  "skipHint": {
+    "message": "Zidimi does not catch downloads on these sites."
+  },
+  "skipPlaceholder": {
+    "message": "e.g. bank.example"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "powerLabel": {
+    "message": "Catch downloads"
+  },
+  "stateIntro": {
+    "message": "Open the app, or install it if this computer doesn't have it yet. Your browser keeps downloading normally in the meantime."
+  },
+  "openApp": {
+    "message": "Open app"
+  },
+  "siteOffStatus": {
+    "message": "Paused on this site"
+  },
+  "siteOffTitle": {
+    "message": "Not catching downloads on {site}"
+  },
+  "siteOffNote": {
+    "message": "Other sites keep working."
+  },
+  "reEnableSite": {
+    "message": "Turn back on for this site"
+  },
+  "emptyHead": {
+    "message": "No files to download on this page yet"
+  },
+  "emptyNote": {
+    "message": "For video, press play, then open this panel again."
+  },
+  "scanPage": {
+    "message": "Scan whole page"
+  },
+  "pasteAddress": {
+    "message": "Paste address"
+  },
+  "siteLabelFormat": {
+    "message": "Download on {site}"
+  },
+  "scanning": {
+    "message": "Scanning…"
+  },
+  "scanNone": {
+    "message": "No links found on this page."
+  },
+  "scanSent": {
+    "message": "Sent {n} links to Zidimi."
+  },
+  "videoButton": {
+    "message": "Download this video"
+  },
+  "hideButton": {
+    "message": "Hide button"
+  },
+  "videoMenuEmpty": {
+    "message": "No video source found."
+  },
+  "videoAudio": {
+    "message": "Audio"
+  },
+  "openAppFail": {
+    "message": "Couldn't open Zidimi. Start it from the Start menu, then try again."
+  }
+}

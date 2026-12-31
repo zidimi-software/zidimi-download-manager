@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Zidimi Download Manager</title>
+  <!-- docs/ui_template/code/ExtOptions.dc.html -->
+  <style>
+    body { margin: 0; background: #EEF0F4; }
+    * { box-sizing: border-box; }
+    a { color: #1A4CB0; text-decoration: none; }
+    a:hover { color: #16429B; }
+
+    .win {
+      display: flex;
+      flex-direction: column;
+      width: 920px;
+      min-height: 640px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      color: #171B22;
+      font: 13px/1.45 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+      border: 1px solid #C9CED8;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .btn {
+      height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 0 14px; border: 1px solid #C9CED8; border-radius: 6px; background: #FFFFFF;
+      color: #171B22; font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer;
+    }
+    .btn:hover { background: #F2F4F8; color: #171B22; }
+    .btn.p { background: #1F5BD0; border-color: #1F5BD0; color: #FFFFFF; font-weight: 600; }
+    .btn.p:hover { background: #1A4FB8; color: #FFFFFF; }
+    .btn.g { border-color: transparent; background: transparent; color: #3A4150; }
+    .btn.g:hover { background: #EEF0F4; }
+    .btn.s { height: 26px; padding: 0 10px; font-size: 12px; }
+    .btn[disabled] { opacity: .4; cursor: default; }
+
+    .in {
+      height: 32px; padding: 0 10px; border: 1px solid #868E9C; border-radius: 6px;
+      background: #FFFFFF; color: #171B22; font: inherit; min-width: 0;
+    }
+    .in:focus { outline: 2px solid #1F5BD0; outline-offset: -1px; border-color: #1F5BD0; }
+    select.in {
+      appearance: none; padding-right: 30px; background: #FFFFFF
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B6372' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+        no-repeat right 10px center;
+    }
+
+    input[type=checkbox], input[type=radio] {
+      width: 16px; height: 16px; margin: 0; accent-color: #1F5BD0; flex: none;
+    }
+
+    .sw {
+      width: 36px; height: 20px; flex: none; padding: 2px; border: 0; border-radius: 10px;
+      background: #868E9C; display: flex; justify-content: flex-start; cursor: pointer;
+    }
+    .sw i { width: 16px; height: 16px; border-radius: 8px; background: #FFFFFF; }
+    .sw[aria-pressed="true"] { background: #1F5BD0; justify-content: flex-end; }
+
+    /* real checkbox rendered as the template switch */
+    .swinput { position: absolute; opacity: 0; width: 0; height: 0; }
+    .swinput + .sw { justify-content: flex-start; }
+    .swinput:checked + .sw { background: #1F5BD0; justify-content: flex-end; }
+    .swinput:focus-visible + .sw { outline: 2px solid #1F5BD0; outline-offset: 1px; }
+    .swinput:disabled + .sw { opacity: .4; cursor: default; }
+
+    .mu { color: #5B6372; font-size: 12px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    .sp { flex: 1; }
+    .box { border: 1px solid #E0E3E9; border-radius: 8px; }
+    .tr { min-height: 34px; border-bottom: 1px solid #ECEEF2; }
+    .mono { font-family: Consolas, monospace; font-size: 12px; }
+    :focus-visible { outline: 2px solid #1F5BD0; outline-offset: 1px; }
+
+    .content { flex: 1; display: flex; min-height: 0; }
+    .side {
+      width: 190px; flex: none; padding: 12px 8px; background: #F6F7F9;
+      border-right: 1px solid #E0E3E9; display: flex; flex-direction: column; gap: 2px;
+    }
+    .nv {
+      height: 32px; width: 100%; flex: none; display: flex; align-items: center; gap: 6px;
+      padding: 0 8px; border: 0; border-radius: 4px; background: transparent; color: #3A4150;
+      font: inherit; font-size: 12.5px; text-align: left; cursor: pointer;
+    }
+    .nv:hover { background: #EBEDF2; }
+    .nv[aria-pressed="true"] { background: #E1E9FB; color: #1A4CB0; font-weight: 600; }
+
+    .pane { flex: 1; min-width: 0; overflow: auto; padding: 4px 32px 16px; }
+    .pane[hidden] { display: none; }
+    .pane-title { font-size: 15px; font-weight: 600; padding: 12px 0 4px; }
+    .setting {
+      display: flex; align-items: center; gap: 16px; min-height: 52px;
+      border-bottom: 1px solid #ECEEF2; padding: 8px 0;
+    }
+    .setting > div:first-child { flex: 1; }
+    .setting .name { font-weight: 500; }
+    .dot { width: 8px; height: 8px; border-radius: 4px; background: #868E9C; display: inline-block; margin-right: 6px; }
+    .dot.ok { background: #17774A; }
+    .dot.fail { background: #B3261E; }
+    .stext.ok { color: #17774A; }
+    .stext.fail { color: #B3261E; }
+    .saved { height: 18px; padding: 6px 32px; font-size: 12px; color: #17774A; }
+  </style>
+</head>
+<body>
+  <div class="win">
+    <div class="content">
+      <div class="side">
+        <button class="nv" data-tab="g" aria-pressed="true" data-i18n="tabCommon">Chung</button>
+        <button class="nv" data-tab="l" aria-pressed="false" data-i18n="tabLinks">Liên kết</button>
+        <button class="nv" data-tab="v" aria-pressed="false" data-i18n="tabVideo">Video</button>
+        <button class="nv" data-tab="s" aria-pressed="false" data-i18n="tabSkip">Trang bỏ qua</button>
+      </div>
+
+      <div class="pane" id="pane" style="flex:1;min-width:0;overflow:auto;padding:4px 32px 16px">
+        <!-- ============ Chung ============ -->
+        <div data-pane="g">
+          <div class="pane-title" data-i18n="tabCommon">Chung</div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="interceptLabel">Send browser downloads to Zidimi automatically</div>
+              <div class="mu" data-i18n="interceptHint">Zidimi starts quietly when needed. Anything it can't handle goes back to normal browser downloads.</div>
+            </div>
+            <input type="checkbox" id="intercept" class="swinput" />
+            <label class="sw" for="intercept" aria-label="Bắt tải"><i></i></label>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="minSizeLabel">Ignore files smaller than</div>
+              <div class="mu" data-i18n="minSizeHint">Smaller downloads stay with the browser.</div>
+            </div>
+            <select id="minSize" class="in" style="width:200px" aria-label="Cỡ tối thiểu">
+              <option value="0" data-i18n="sizeAny">Mọi cỡ</option>
+              <option value="1024" data-i18n="size1MB">1 MB</option>
+              <option value="10240" data-i18n="size10MB">10 MB</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="askLabel">Hỏi trước khi tải</div>
+              <div class="mu" data-i18n="askHint">Hiện cửa sổ thông tin tệp</div>
+            </div>
+            <button class="sw" aria-pressed="false" aria-label="Hỏi trước"><i></i></button>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="badgeLabel">Số tệp phát hiện trên biểu tượng</div>
+              <div class="mu" data-i18n="badgeHint">Huy hiệu nhỏ cạnh biểu tượng</div>
+            </div>
+            <button class="sw" aria-pressed="true" aria-label="Huy hiệu"><i></i></button>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="themeLabel">Giao diện</div>
+              <div class="mu" data-i18n="themeHint">Áp dụng cho popup và trang này</div>
+            </div>
+            <select class="in" style="width:200px" aria-label="Giao diện">
+              <option data-i18n="themeAuto">Theo trình duyệt</option>
+              <option data-i18n="themeLight">Sáng</option>
+              <option data-i18n="themeDark">Tối</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="connSection">Kết nối ứng dụng</div>
+              <div class="mu">
+                <span id="dot" class="dot"></span><span id="conntext" class="stext">…</span>
+              </div>
+            </div>
+            <button id="check" class="btn" data-i18n="checkAgain">Check again</button>
+          </div>
+        </div>
+
+        <!-- ============ Liên kết ============ -->
+        <div data-pane="l" hidden>
+          <div class="pane-title" data-i18n="tabLinks">Liên kết</div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="extsLabel">Đuôi tệp được bắt</div>
+              <div class="mu" data-i18n="extsHint">Đồng bộ với ứng dụng</div>
+            </div>
+            <input class="in mono" value="zip rar 7z iso exe msi pdf" style="width:260px" aria-label="Đuôi tệp" />
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="magnetLabel">Bắt liên kết magnet và torrent</div>
+              <div class="mu"></div>
+            </div>
+            <button class="sw" aria-pressed="true" aria-label="Magnet"><i></i></button>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="skipKeyLabel">Giữ phím để trình duyệt tự tải</div>
+              <div class="mu" data-i18n="skipKeyHint">Giữ khi bấm vào liên kết</div>
+            </div>
+            <select class="in" style="width:200px" aria-label="Phím bỏ qua">
+              <option>Alt</option>
+              <option>Ctrl</option>
+              <option>Shift</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="menusLabel">Show "Download with Zidimi" in right-click menus</div>
+              <div class="mu" data-i18n="menusHint">Turn this off if you prefer a tidy menu — you can still use the toolbar icon.</div>
+            </div>
+            <input type="checkbox" id="menus" class="swinput" />
+            <label class="sw" for="menus" aria-label="Menu chuột phải"><i></i></label>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="cookieLabel">Gửi kèm cookie và trang nguồn</div>
+              <div class="mu" data-i18n="cookieHint">Cần cho các trang phải đăng nhập</div>
+            </div>
+            <button class="sw" aria-pressed="true" aria-label="Cookie"><i></i></button>
+          </div>
+        </div>
+
+        <!-- ============ Video ============ -->
+        <div data-pane="v" hidden>
+          <div class="pane-title" data-i18n="tabVideo">Video</div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="vbtnLabel">Hiện nút tải trên video</div>
+              <div class="mu" data-i18n="vbtnHint">Nút nổi ở góc trên khung phát</div>
+            </div>
+            <input type="checkbox" id="vbtn" class="swinput" />
+            <label class="sw" for="vbtn" aria-label="Nút video"><i></i></label>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="vposLabel">Vị trí nút</div>
+              <div class="mu"></div>
+            </div>
+            <select id="vpos" class="in" style="width:200px" aria-label="Vị trí">
+              <option value="right" data-i18n="vposRight">Góc trên phải</option>
+              <option value="left" data-i18n="vposLeft">Góc trên trái</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="qualityLabel">Chất lượng ưu tiên</div>
+              <div class="mu" data-i18n="qualityHint">Được chọn sẵn trong danh sách</div>
+            </div>
+            <select class="in" style="width:200px" aria-label="Chất lượng">
+              <option>1080p</option>
+              <option data-i18n="qualityBest">Cao nhất</option>
+              <option>720p</option>
+            </select>
+          </div>
+
+          <div class="setting">
+            <div>
+              <div class="name" data-i18n="subLabel">Tải kèm phụ đề</div>
+              <div class="mu" data-i18n="subHint">Khi trang có sẵn</div>
+            </div>
+            <button class="sw" aria-pressed="false" aria-label="Phụ đề"><i></i></button>
+          </div>
+
+          <div class="mu" style="padding:12px 0" data-i18n="drmHint">Nội dung có khoá bảo vệ bản quyền (DRM) không tải được.</div>
+        </div>
+
+        <!-- ============ Trang bỏ qua ============ -->
+        <div data-pane="s" hidden>
+          <div class="pane-title" data-i18n="tabSkip">Trang bỏ qua</div>
+          <div class="mu" style="padding:10px 0" data-i18n="skipHint">Zidimi không bắt tải trên các trang dưới đây.</div>
+          <div class="row">
+            <input id="skipInput" class="in sp" data-i18n-placeholder="skipPlaceholder" placeholder="vd: nganhang.example" aria-label="Thêm trang" />
+            <button id="skipAdd" class="btn" data-i18n="add">Thêm</button>
+          </div>
+          <div class="box" id="skipList" style="margin-top:10px;padding:0 12px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="saved" id="saved"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

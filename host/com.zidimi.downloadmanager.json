@@ -1,0 +1,12 @@
+{
+  "name": "com.zidimi.downloadmanager",
+  "description": "Zidimi Download Manager native messaging host",
+  "path": "ZIDIMI_EXE_PATH",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://hfjjnimlaokjifogddhgoeocjahdgjjm/"
+  ],
+  "allowed_extensions": [
+    "zidimi-download-manager@zidimi.app"
+  ]
+}

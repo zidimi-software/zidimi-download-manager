@@ -1,0 +1,77 @@
+<z:ZidimiWindow x:Class="Zidimi.DownloadManager.Views.VideoWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:z="http://schemas.zidimi.com/wpf"
+                Title="{DynamicResource Lng.Dialogs.Video.Title}"
+                Width="520" Height="420" ResizeMode="NoResize"
+                WindowStartupLocation="CenterOwner"
+                Background="{DynamicResource WindowBackgroundBrush}">
+    <!-- docs/ui_template/code/Video.dc.html -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Style="{StaticResource DialogBody}">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="92" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Video.FileName}" />
+                    <TextBox Grid.Column="2" x:Name="NameBox" />
+                </Grid>
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <RadioButton x:Name="Mp4High" GroupName="VideoFormat" IsChecked="True" Content="MP4 · 1080p" />
+                        <TextBlock Grid.Column="1" Text="214 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <RadioButton x:Name="Mp4Medium" GroupName="VideoFormat" Content="MP4 · 720p" />
+                        <TextBlock Grid.Column="1" Text="118 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <RadioButton x:Name="Mp4Low" GroupName="VideoFormat" Content="MP4 · 480p" />
+                        <TextBlock Grid.Column="1" Text="64 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="0,0,0,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <RadioButton x:Name="AudioOnly" GroupName="VideoFormat" Content="{DynamicResource Lng.Dialogs.Video.AudioOnly}" />
+                        <TextBlock Grid.Column="1" Text="9 MB" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+                <CheckBox x:Name="SubtitlesCheck" Content="{DynamicResource Lng.Dialogs.Video.Subtitles}" />
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Video.Cancel}" Click="OnCancelClick" />
+                <Button Content="{DynamicResource Lng.Dialogs.FileInfo.Later}" Margin="8,0,0,0" Click="OnLaterClick" />
+                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Video.Download}" Margin="8,0,0,0" Click="OnDownloadClick" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</z:ZidimiWindow>

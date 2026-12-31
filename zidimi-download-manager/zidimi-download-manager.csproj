@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Zidimi.DownloadManager</RootNamespace>
+    <AssemblyName>Zidimi.DownloadManager</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <LangVersion>14.0</LangVersion>
+    <Product>Zidimi Download Manager</Product>
+    <IsPackable>false</IsPackable>
+    <ApplicationIcon>zidimi-download.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="zidimi-download.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Zidimi.Core">
+      <HintPath>..\..\zidimi-sdk\src\Zidimi.UI.Wpf\bin\Debug\net10.0-windows\Zidimi.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Zidimi.UI.Wpf">
+      <HintPath>..\..\zidimi-sdk\src\Zidimi.UI.Wpf\bin\Debug\net10.0-windows\Zidimi.UI.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Zidimi.Windows">
+      <HintPath>..\..\zidimi-sdk\src\Zidimi.UI.Wpf\bin\Debug\net10.0-windows\Zidimi.Windows.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Languages\*.lng">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoTorrent" Version="3.0.2" />
+  </ItemGroup>
+
+</Project>

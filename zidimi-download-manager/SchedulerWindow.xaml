@@ -1,0 +1,221 @@
+<z:ZidimiWindow x:Class="Zidimi.DownloadManager.SchedulerWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:z="http://schemas.zidimi.com/wpf"
+                Title="{DynamicResource Lng.Dialogs.Scheduler.Title}"
+                Width="920"
+                Height="600"
+                MinWidth="900"
+                MinHeight="560"
+                WindowStartupLocation="CenterOwner"
+                Background="{DynamicResource WindowBackgroundBrush}">
+    <!-- Layout follows docs/ui_template/code/Scheduler.dc.html:
+         920x600, 200px chrome queue sidebar, tab strip, schedule/files tabs,
+         57px chrome footer with next run + Start now / Stop / Apply. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="57" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Queue list -->
+            <Border Grid.Column="0" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="0,0,1,0" Padding="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ListBox Grid.Row="0" ItemsSource="{Binding Schedules}" SelectedItem="{Binding SelectedSchedule, Mode=TwoWay}"
+                             Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                <Setter Property="Margin" Value="0,0,0,2" />
+                                <Setter Property="Height" Value="30" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="10,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="12.5" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                        <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+                                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.New}" Command="{Binding NewCommand}" />
+                        <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.Delete}" Command="{Binding DeleteCommand}" Margin="8,0,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Schedule editor -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="38" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,0">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="ScheduleTab" Style="{StaticResource TTab}" GroupName="SchedulerTabs" IsChecked="True"
+                                     Content="{DynamicResource Lng.Dialogs.Scheduler.TabSchedule}" Click="OnTabClick" Tag="schedule" />
+                        <RadioButton x:Name="FilesTab" Style="{StaticResource TTab}" GroupName="SchedulerTabs"
+                                     Content="{DynamicResource Lng.Dialogs.Scheduler.TabFiles}" Click="OnTabClick" Tag="files" />
+                    </StackPanel>
+                </Border>
+
+                <Grid Grid.Row="1" Margin="20,16,20,16">
+                    <!-- Schedule tab -->
+                    <StackPanel x:Name="SchedulePanel" DataContext="{Binding SelectedSchedule}">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <RadioButton GroupName="SchedulerKind" Content="{DynamicResource Lng.Dialogs.Scheduler.OneTime}"
+                                         IsChecked="{Binding OneTime, Mode=TwoWay}" />
+                            <RadioButton GroupName="SchedulerKind" Content="{DynamicResource Lng.Dialogs.Scheduler.Recurring}"
+                                         IsChecked="{Binding Recurring, Mode=TwoWay}" Margin="16,0,0,0" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Enabled}" IsChecked="{Binding Enabled, Mode=TwoWay}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.StartAt}" IsChecked="True" Margin="16,0,8,0" />
+                            <TextBox Width="110" Text="{Binding StartTime, UpdateSourceTrigger=PropertyChanged}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.StopAt}" IsChecked="True" Margin="16,0,8,0" />
+                            <TextBox Width="110" Text="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day1}" IsChecked="{Binding Day1, Mode=TwoWay}" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day2}" IsChecked="{Binding Day2, Mode=TwoWay}" Margin="12,0,0,0" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day3}" IsChecked="{Binding Day3, Mode=TwoWay}" Margin="12,0,0,0" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day4}" IsChecked="{Binding Day4, Mode=TwoWay}" Margin="12,0,0,0" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day5}" IsChecked="{Binding Day5, Mode=TwoWay}" Margin="12,0,0,0" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day6}" IsChecked="{Binding Day6, Mode=TwoWay}" Margin="12,0,0,0" />
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day7}" IsChecked="{Binding Day7, Mode=TwoWay}" Margin="12,0,0,0" />
+                        </StackPanel>
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.AutoSort}" IsChecked="{Binding AutoSort, Mode=TwoWay}" Margin="0,0,0,10" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AfterAction}" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Width="130" />
+                            <ComboBox Width="170" SelectedIndex="{Binding AfterActionIndex, Mode=TwoWay}">
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.None}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.Sleep}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.Hibernate}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.Shutdown}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.Lock}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.ExitApp}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.RunCommand}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.Sound}" />
+                            </ComboBox>
+                        </StackPanel>
+                        <TextBox Text="{Binding AfterCommand, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10"
+                                 ToolTip="{DynamicResource Lng.Dialogs.Scheduler.AfterCommandHint}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.Retry}" Width="92" FontSize="12" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <TextBox Text="{Binding RetryCount, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.RetryUnit}" FontSize="12.5"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.OpenWhenDone}" IsChecked="{Binding OpenFileWhenDone, Mode=TwoWay}" Margin="0,0,0,10" />
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.DisconnectWhenDone}" IsChecked="{Binding DisconnectWhenDone, Mode=TwoWay}" Margin="0,0,0,10" />
+                        <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.ExitWhenDone}" IsChecked="{Binding ExitAppWhenDone, Mode=TwoWay}" Margin="0,0,0,10" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <CheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.WhenDone}" IsChecked="{Binding ShutdownWhenDone, Mode=TwoWay}" VerticalAlignment="Center" />
+                            <ComboBox Width="150" Margin="12,0,0,0" SelectedIndex="{Binding ShutdownModeIndex, Mode=TwoWay}">
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeSleep}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeShutdown}" />
+                                <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeHibernate}" />
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Files in queue tab -->
+                    <StackPanel x:Name="FilesPanel" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AtOnce}" FontSize="12.5" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <ComboBox Width="70" Margin="8,0,8,0" ItemsSource="{Binding ConcurrentOptions}"
+                                      SelectedItem="{Binding SelectedSchedule.MaxConcurrent, Mode=TwoWay}" />
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.FilesUnit}" FontSize="12.5" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </StackPanel>
+                        <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="0,0,0,0" Height="260">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="30" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="28" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="#" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{DynamicResource Lng.Columns.Name}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Columns.Size}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                                <ListBox Grid.Row="1" ItemsSource="{Binding QueueFiles}" SelectedItem="{Binding SelectedFile, Mode=TwoWay}"
+                                         Background="Transparent" BorderThickness="0">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border MinHeight="34" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="28" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Index}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding FileName}" FontSize="12.5" Foreground="{DynamicResource TextPrimaryBrush}"
+                                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.MoveUp}" Command="{Binding MoveUpCommand}" />
+                            <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.MoveDown}" Command="{Binding MoveDownCommand}" Margin="8,0,0,0" />
+                            <Button Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.RemoveFromQueue}" Command="{Binding RemoveFromQueueCommand}" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="1" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,12">
+            <DockPanel LastChildFill="False">
+                <TextBlock Text="{Binding NextRunText}" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Content="{DynamicResource Lng.Dialogs.Scheduler.StartNow}" Command="{Binding StartNowCommand}" />
+                    <Button Content="{DynamicResource Lng.Dialogs.Scheduler.Stop}" Command="{Binding StopCommand}" Margin="8,0,0,0" />
+                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Scheduler.Apply}" Command="{Binding ApplyCommand}" Margin="8,0,0,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+</z:ZidimiWindow>

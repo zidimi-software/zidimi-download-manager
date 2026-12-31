@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Popup tiện ích</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}*{box-sizing:border-box}a{color:#1A4CB0;text-decoration:none}a:hover{color:#16429B}
+.win{display:flex;flex-direction:column;background:#FFFFFF;color:#171B22;font:13px/1.45 'Be Vietnam Pro','Segoe UI',sans-serif;border:1px solid #C9CED8;border-radius:10px;overflow:hidden}
+.tb{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding-left:12px;background:#F6F7F9;font-size:12px;font-weight:600}
+.wb{width:44px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#3A4150}.wb:hover{background:#EEF0F4}
+.btn{height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border:1px solid #C9CED8;border-radius:6px;background:#FFFFFF;color:#171B22;font:inherit;font-weight:500;white-space:nowrap;cursor:pointer}
+.btn:hover{background:#F2F4F8;color:#171B22}.btn.p{background:#1F5BD0;border-color:#1F5BD0;color:#FFFFFF;font-weight:600}.btn.p:hover{background:#1A4FB8;color:#FFFFFF}
+.btn.d{background:#B3261E;border-color:#B3261E;color:#FFFFFF;font-weight:600}.btn.d:hover{background:#991F18;color:#FFFFFF}
+.btn.g{border-color:transparent;background:transparent;color:#3A4150}.btn.g:hover{background:#EEF0F4}
+.btn.s{height:26px;padding:0 10px;font-size:12px}.btn[disabled]{opacity:.4;cursor:default}
+.in{height:32px;padding:0 10px;border:1px solid #868E9C;border-radius:6px;background:#FFFFFF;color:#171B22;font:inherit;min-width:0}
+.in:focus{outline:2px solid #1F5BD0;outline-offset:-1px;border-color:#1F5BD0}
+select.in{appearance:none;padding-right:30px;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235B6372' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:#1F5BD0;flex:none}
+.sw{width:36px;height:20px;flex:none;padding:2px;border:0;border-radius:10px;background:#868E9C;display:flex;justify-content:flex-start;cursor:pointer}
+.sw i{width:16px;height:16px;border-radius:8px;background:#FFFFFF}.sw[aria-pressed="true"]{background:#1F5BD0;justify-content:flex-end}
+.lb{font-size:12px;font-weight:600;color:#3A4150}.mu{color:#5B6372;font-size:12px}
+.row{display:flex;align-items:center;gap:8px}.col{display:flex;flex-direction:column;gap:6px}.sp{flex:1}
+.body{flex:1;min-height:0;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.foot{flex:none;display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid #E0E3E9;background:#F6F7F9}
+.th{height:30px;font-size:11.5px;font-weight:600;color:#5B6372;border-bottom:1px solid #E0E3E9}
+.tr{min-height:34px;border-bottom:1px solid #ECEEF2}
+.box{border:1px solid #E0E3E9;border-radius:8px}
+.tabs{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid #E0E3E9;flex:none}
+.tab{height:38px;padding:0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:#5B6372;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-pressed="true"]{color:#1A4CB0;border-bottom-color:#1F5BD0}
+.bar{height:6px;border-radius:3px;background:#E4E7ED;overflow:hidden}.bar i{display:block;height:6px;background:#1F5BD0}
+.ft{width:32px;height:36px;flex:none;border:1px solid #C9CED8;border-radius:4px;background:#FFFFFF;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:9px;font-weight:700;color:#3A4150}
+.menu{display:flex;flex-direction:column;padding:4px;background:#FFFFFF;border:1px solid #C9CED8;border-radius:8px;box-shadow:0 8px 24px rgba(23,27,34,.14)}
+.mi{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#171B22;font:inherit;text-align:left;cursor:pointer}.mi:hover{background:#EEF0F4}
+hr{border:0;border-top:1px solid #E0E3E9;margin:4px 0;width:100%}
+.mono{font-family:Consolas,monospace;font-size:12px}
+:focus-visible{outline:2px solid #1F5BD0;outline-offset:1px}
+.tl{min-width:58px;height:48px;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid transparent;border-radius:6px;background:transparent;color:#3A4150;font:500 11px/1.3 'Be Vietnam Pro','Segoe UI',sans-serif;white-space:nowrap;cursor:pointer}
+.tl:hover{background:#EEF0F4;color:#171B22}.tl[disabled]{opacity:.4;background:transparent;cursor:default}
+.sep{width:1px;height:32px;background:#E0E3E9;margin:0 4px}
+.mb{height:28px;flex:none;display:flex;align-items:center;padding:0 6px;background:#F6F7F9;border-bottom:1px solid #E0E3E9;font-size:12px}.mb button,.mb a{height:22px;padding:0 9px;border:0;border-radius:4px;background:transparent;color:#171B22;font:inherit;display:flex;align-items:center;cursor:pointer}.mb a:hover,.mb button:hover{background:#E6E9F0}
+.nv{height:26px;width:100%;flex:none;display:flex;align-items:center;gap:6px;padding:0 8px;border:0;border-radius:4px;background:transparent;color:#3A4150;font:inherit;font-size:12.5px;text-align:left;cursor:pointer}.nv:hover{background:#EBEDF2}.nv[aria-pressed="true"]{background:#E1E9FB;color:#1A4CB0;font-weight:600}
+.g6{display:grid;grid-template-columns:minmax(0,1fr) 66px 118px 70px 62px 76px;column-gap:10px;align-items:center;padding:0 12px}
+.r{height:34px;flex:none;border:0;border-bottom:1px solid #ECEEF2;background:#FFFFFF;color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer}.r:hover{background:#F6F8FB}.r[aria-pressed="true"]{background:#E8EFFC}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rt{text-align:right;white-space:nowrap}
+.pt{height:28px;padding:0 10px;border:0;border-bottom:2px solid transparent;background:transparent;color:#5B6372;font:inherit;font-size:12px;font-weight:600;cursor:pointer}.pt[aria-pressed="true"]{color:#1A4CB0;border-bottom-color:#1F5BD0}
+.tm{height:20px;padding:0 8px;border:1px solid #C9CED8;border-left-width:0;background:#FFFFFF;color:#3A4150;font:inherit;cursor:pointer}.tm:first-of-type{border-left-width:1px;border-radius:4px 0 0 4px}.tm:last-of-type{border-radius:0 4px 4px 0}.tm[aria-pressed="true"]{background:#1F5BD0;border-color:#1F5BD0;color:#FFFFFF}
+.chip[aria-pressed="true"]{background:#E8EFFC;border-color:#1F5BD0;color:#1A4CB0;font-weight:600}
+</style>
+</helmet>
+<div class="win" style="width:380px;height:520px;border-radius:8px"><div class="row" style="padding:10px 14px;gap:10px;border-bottom:1px solid #E0E3E9;flex:none"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#1F5BD0"></rect><path d="M8 3v6.5M5.2 7L8 9.8 10.8 7M4.5 12.5h7" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="sp"><div style="font-weight:600">Zidimi</div><div style="font-size:11.5px;color:#17774A">{{ status }}</div></div><button class="sw" aria-label="Bật bắt tải" aria-pressed="{{ on }}" onClick="{{ t_on }}"><i></i></button><a href="ExtOptions.dc.html" class="btn g s" aria-label="Cài đặt tiện ích"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></a></div><div class="tabs" style="padding:0 8px"><button class="tab" aria-pressed="{{ here }}" onClick="{{ goHere }}">Trên trang này</button><button class="tab" aria-pressed="{{ recent }}" onClick="{{ goRecent }}">Gần đây</button></div><sc-if value="{{ here }}" hint-placeholder-val="{{ true }}"><div class="row" style="gap:6px;padding:8px 14px 4px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button class="btn s chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.label }}</button></sc-for></div></sc-if>
+<div style="flex:1;min-height:0;overflow:auto;padding:0 14px"><sc-for list="{{ items }}" as="f" hint-placeholder-count="5"><div class="row" style="gap:10px;padding:8px 0;border-bottom:1px solid #ECEEF2"><span class="ft">{{ f.ext }}</span><div style="flex:1;min-width:0"><div style="font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.name }}</div><div class="mu">{{ f.info }}</div></div><button class="btn s">{{ f.action }}</button></div></sc-for></div>
+<div class="foot" style="padding:10px 14px"><label class="row"><input type="checkbox" checked="{{ siteOn }}" onChange="{{ t_site }}">Bắt tải trên example.edu</label><span class="sp"></span><sc-if value="{{ here }}" hint-placeholder-val="{{ true }}"><button class="btn s p">Tải tất cả</button></sc-if></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":380,"height":520}}'>
+class Component extends DCLogic {
+state={on:true,site:true,tab:0,f:"Tất cả"};
+renderVals() {
+const s=this.state,set=o=>this.setState(o);
+const all=[['MP4','bai-giang-tuan-3.mp4','1080p · 412 MB','Video'],['MP4','bai-giang-tuan-3.mp4','720p · 226 MB','Video'],['M4A','bai-giang-tuan-3.m4a','Âm thanh · 38 MB','Âm thanh'],['PDF','slide-tuan-3.pdf','2,8 MB','Tệp'],['ZIP','ma-nguon-mau.zip','1,2 MB','Tệp']];
+const old=[['PDF','de-cuong-mon-hoc.pdf','Đã xong · 09:14','Mở'],['ISO','ubuntu-24.04.1-desktop-amd64.iso','Đang tải · 64%','Xem'],['EXE','dotnet-sdk-8.0-win-x64.exe','Đang tải · 87%','Xem']];
+const items=s.tab===0?all.filter(a=>s.f==='Tất cả'||a[3]===s.f).map(a=>({ext:a[0],name:a[1],info:a[2],action:'Tải'})):old.map(a=>({ext:a[0],name:a[1],info:a[2],action:a[3]}));
+return {items,on:s.on,t_on:()=>set({on:!s.on}),siteOn:s.site,t_site:()=>set({site:!s.site}),here:s.tab===0,recent:s.tab===1,goHere:()=>set({tab:0}),goRecent:()=>set({tab:1}),
+chips:['Tất cả','Video','Âm thanh','Tệp'].map(l=>({label:l,on:s.f===l,pick:()=>set({f:l})})),
+status:s.on&&s.site?'Đã kết nối với ứng dụng':'Đang tạm tắt, trình duyệt tự tải'};
+}
+}
+</script>
+</body>
+</html>

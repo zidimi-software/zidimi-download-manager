@@ -1,0 +1,23 @@
+<Application x:Class="Zidimi.DownloadManager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:z="http://schemas.zidimi.com/wpf"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:localConv="clr-namespace:Zidimi.DownloadManager.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Themes/Dark.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Themes/Generic.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Zidimi.DownloadManager;component/Themes/Icons.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Zidimi.DownloadManager;component/Themes/Template.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <z:ResourceGeometryConverter x:Key="ResourceGeometryConverter" />
+            <localConv:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+            <localConv:CountToVisibilityConverter x:Key="CountToVisibilityConverter" />
+            <localConv:EnumEqualsConverter x:Key="EnumEqualsConverter" />
+            <localConv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <localConv:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <localConv:GridSizeConverter x:Key="GridSizeConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

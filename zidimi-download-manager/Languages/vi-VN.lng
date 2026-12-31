@@ -1,0 +1,769 @@
+[Meta]
+Code=vi-VN
+Name=Vietnamese
+NativeName=Tiếng Việt
+Version=2
+
+[App]
+Title=Zidimi Download Manager
+Subtitle=Tải xuống phân đoạn, tốc độ cao
+
+[Sidebar]
+Library=Thư viện
+Status=Trạng thái
+Category=Phân loại
+All=Tất cả
+Downloading=Đang tải
+Failed=Lỗi
+Completed=Hoàn tất
+Deleted=Đã xoá
+Video=Video
+Music=Nhạc
+Documents=Tài liệu
+Programs=Phần mềm
+Archives=Nén
+Images=Ảnh
+Others=Khác
+Extensions=Tiện ích
+Settings=Cài đặt
+About=Giới thiệu
+AllDownloads=Tất cả tải xuống
+ArchivesShort=Nén & đĩa
+Undone=Chưa xong
+Done=Đã xong
+
+Torrent=Torrent
+NightQueue=Hàng đợi ban đêm
+MainQueue=Hàng đợi chính
+[Toolbar]
+Add=Thêm tải xuống
+AddTooltip=Thêm tải xuống mới (Ctrl+N)
+PauseAll=Tạm dừng tất cả
+PauseAllTooltip=Tạm dừng tất cả các tác vụ đang tải
+ResumeAll=Tiếp tục tất cả
+ResumeAllTooltip=Tiếp tục tất cả các tác vụ
+SpeedLimitTooltip=Bật/tắt giới hạn tốc độ
+Sort=Sắp xếp
+SortTooltip=Đổi chiều sắp xếp
+Sort.Name=Tên
+Sort.Size=Kích thước
+Sort.Time=Ngày giờ
+Sort.Status=Trạng thái
+Sort.Speed=Tốc độ
+Sort.Progress=Tiến độ
+AddBatch=Thêm hàng loạt
+AddBatchTooltip=Tải nhiều liên kết cùng lúc (Ctrl+B)
+DeleteDone=Xoá đã xong
+DeleteDoneTooltip=Loại bỏ các lượt tải đã hoàn tất khỏi danh sách
+Filter=Lọc danh sách…
+FilterTooltip=Lọc danh sách tải xuống
+SettingsTooltip=Mở tùy chọn Zidimi
+AddLink=Thêm link
+Resume=Tiếp tục
+Pause=Tạm dừng
+StopAll=Dừng hết
+Delete=Xoá
+CleanDone=Dọn đã xong
+Settings=Cài đặt
+AddBatchShort=Hàng loạt
+SearchPlaceholder=Tìm tệp
+
+Scheduler=Lịch tải
+SchedulerTooltip=Lịch chạy hàng đợi
+RunQueue=Chạy đợi
+RunQueueTooltip=Bắt đầu hàng đợi ban đêm
+StopQueue=Dừng đợi
+StopQueueTooltip=Dừng hàng đợi ban đêm
+ScanPage=Quét trang
+ScanPageTooltip=Quét trang web để tìm tệp tải xuống
+[Status]
+Queued=Đang chờ
+Downloading=Đang tải
+Paused=Tạm dừng
+Completed=Hoàn tất
+Failed=Lỗi
+Deleted=Đã xoá
+PausedShort=Dừng {0}%
+CompletedShort=Xong
+FailedShort=Lỗi
+
+[Item]
+SizeUnknown=?
+SpeedPerSecond={0}/s
+TimeLeft=còn {0}
+PausedAt=Tạm dừng
+Elapsed=Đã tải {0}
+Finished=Xong lúc {0}
+Added=Đã thêm {0}
+Segments={0} luồng
+CopyLink=Sao chép liên kết
+OpenFile=Mở tệp
+OpenFolder=Mở thư mục
+Retry=Tải lại
+Resume=Tiếp tục
+Pause=Tạm dừng
+Delete=Xoá
+Info=Chi tiết
+PauseResume=Tạm dừng / Tiếp tục
+TimeSeconds={0} giây
+TimeMinutes={0} phút
+TimeHours={0} giờ {1} phút
+Today=Hôm nay
+Yesterday=Hôm qua
+ResumableYes=Được
+ResumableNo=Không
+
+[Menu]
+File=Tệp
+Download=Tải xuống
+View=Hiển thị
+Tools=Công cụ
+Help=Trợ giúp
+AddLink=Thêm liên kết…
+AddBatch=Thêm hàng loạt…
+Exit=Thoát
+DeleteSelected=Xoá mục đang chọn
+Find=Tìm trong danh sách…
+Settings=Cài đặt…
+
+AddPattern=Thêm theo mẫu…
+PasteClipboard=Dán từ bộ nhớ tạm
+ImportList=Nhập danh sách…
+ExportList=Xuất danh sách…
+Scheduler=Lịch tải…
+Queue=Hàng đợi
+RunQueue=Chạy hàng đợi
+StopQueue=Dừng hàng đợi
+Theme=Giao diện
+Language=Ngôn ngữ
+ScanPage=Quét trang web…
+RefreshLink=Lấy lại liên kết…
+MoveToQueue=Chuyển vào hàng đợi
+MoveToCategory=Chuyển sang loại
+Rename=Đổi tên…
+Properties=Thuộc tính
+FileInfo=Thông tin tệp…
+MiniBox=Ô thả liên kết
+AddVideo=Thêm video…
+AddTorrent=Thêm torrent…
+[Columns]
+Name=Tên tệp
+Size=Cỡ
+Status=Trạng thái
+Speed=Tốc độ
+Remaining=Thời gian còn lại
+SeedsPeers=Seeds/Peers
+Added=Ngày thêm
+
+[Details]
+FileName=Tên tệp
+SaveTo=Lưu vào
+Url=Địa chỉ
+Resume=Tải tiếp
+Downloaded=Đã tải
+Of=của
+Speed=Tốc độ
+Remaining=Còn lại
+State=Trạng thái
+FileCount=Tệp
+LogAdded=Đã thêm vào danh sách
+LogSegments=Chia tệp thành {0} đoạn
+LogFailed=Lỗi: {0}
+LogCompleted=Đã tải xong
+LogPaused=Đã tạm dừng
+LogReceiving=Đang nhận dữ liệu
+OpenWindow=Mở cửa sổ tiến trình
+SelectHint=Chọn một tệp để xem chi tiết
+TabGeneral=Chung
+TabProgress=Tiến trình
+TabFiles=Tệp
+TabLog=Nhật ký
+
+[Dialogs.Add]
+Title=Thêm liên kết
+Url=Địa chỉ tệp
+UrlPlaceholder=https://example.com/file.zip
+Folder=Lưu vào
+Browse=Chọn…
+Advanced=Hiện tùy chọn nâng cao
+UserAgent=User-Agent tùy chỉnh
+UserAgentHint=Danh tính trình duyệt gửi kèm yêu cầu
+Authentication=Xác thực
+Username=Tên người dùng
+Password=Mật khẩu
+Token=Token
+TokenHint=Gửi dưới dạng Bearer token
+Start=Tải xuống
+Cancel=Huỷ
+Error.UrlInvalid=Vui lòng nhập URL HTTP(S) hợp lệ.
+Error.FolderInvalid=Vui lòng chọn thư mục lưu tồn tại.
+
+FileName=Tên tệp
+Segments=Số luồng
+Queue=Hàng đợi
+QueueNow=Tải ngay
+QueueNight=Ban đêm
+Recommended=khuyên dùng
+Probing=Đang kiểm tra máy chủ…
+ResumeSupported=máy chủ hỗ trợ tải tiếp
+ResumeUnsupported=không rõ hỗ trợ tải tiếp
+ProbeFailed=chưa kiểm tra được máy chủ
+FreeSpace=Ổ {0}: còn trống {1}
+SaveLater=Để sau
+[Dialogs.Settings]
+Title=Cài đặt
+Save=Lưu thay đổi
+Cancel=Huỷ
+Apply=Áp dụng
+Ok=OK
+
+Nav.General=Chung
+Nav.Downloads=Tải xuống
+Nav.Categories=Phân loại tệp
+Nav.Connection=Kết nối
+Nav.Bandwidth=Băng thông
+Nav.Proxy=Proxy
+Nav.Automation=Tự động hoá
+Nav.Appearance=Giao diện
+
+Page.General.Desc=Tùy chọn khởi động, tích hợp khay hệ thống, âm thanh và clipboard.
+Page.Downloads.Desc=Thư mục mặc định, xử lý trùng tệp và hành vi tải xuống.
+Page.Categories.Desc=Tự động lưu vào thư mục riêng theo loại tệp (Video, Nhạc, Tài liệu, Nén...).
+Page.Connection.Desc=Số kết nối song song, thời gian chờ, số lần thử lại và User-Agent.
+Page.Bandwidth.Desc=Giới hạn tốc độ tải toàn cục và lịch trình điều tiết băng thông theo giờ.
+Page.Proxy.Desc=Thiết lập máy chủ Proxy HTTP hoặc SOCKS5 cho kết nối mạng.
+Page.Automation.Desc=Tự động tắt máy/ngủ khi tải xong, tiếp tục khi mở app và quét virus.
+Page.Appearance.Desc=Lựa chọn chủ đề hiển thị, ngôn ngữ và thanh tiêu đề.
+
+Section.System=Hệ thống & Khởi động
+StartWithWindows=Khởi động cùng Windows
+StartWithWindows.Hint=Tự động chạy Zidimi khi bạn bật máy tính
+CloseToTray=Thu nhỏ về khay hệ thống khi đóng
+CloseToTray.Hint=Các tệp vẫn tiếp tục tải
+StartMinimizedToTray=Khởi động thu nhỏ về khay
+StartMinimizedToTray.Hint=Khởi động ngầm ở khay hệ thống
+ConfirmExitWhenDownloading=Xác nhận khi thoát nếu đang tải
+ConfirmExitWhenDownloading.Hint=Cảnh báo trước khi tắt nếu vẫn còn tệp đang tải dở
+
+Section.Notifications=Thông báo & Âm thanh
+NotifyOnComplete=Hiện thông báo khi tải xong
+NotifyOnComplete.Hint=Hiển thị thông báo nổi khi một tệp tải hoàn tất
+PlaySoundOnComplete=Phát âm thanh khi tải xong
+PlaySoundOnComplete.Hint=Một tiếng ngắn khi tải xong
+
+Section.Clipboard=Theo dõi Clipboard
+MonitorClipboard=Theo dõi bộ nhớ tạm
+MonitorClipboard.Hint=Sao chép liên kết là hỏi tải ngay
+AutoOpenAddDialogOnClipboard=Tự động mở hộp thoại khi sao chép
+AutoOpenAddDialogOnClipboard.Hint=Hiện ngay cửa sổ tải xuống khi sao chép liên kết hợp lệ
+
+Section.DownloadLocation=Thư mục tải mặc định
+DownloadFolder=Thư mục tải mặc định
+DownloadFolder.Hint=Tệp được lưu vào đây trừ khi tác vụ chỉ định thư mục khác
+
+Section.Conflict=Xử lý khi trùng tên tệp
+ConflictAction=Khi trùng tên
+ConflictAction.Rename=Đánh số
+ConflictAction.Overwrite=Ghi đè
+ConflictAction.Skip=Bỏ qua
+
+Section.DownloadBehavior=Hành vi tải xuống
+AutoStartDownloads=Tự động bắt đầu tải ngay
+AutoStartDownloads.Hint=Bắt đầu tải ngay khi thêm liên kết
+DeletePartialOnRemove=Dọn tệp tạm khi xoá tác vụ
+DeletePartialOnRemove.Hint=Xoá tệp dở dang (.zidimi-part) khi xoá tác vụ
+
+Section.CategoryOrganization=Tổ chức thư mục phân loại (IDM Style)
+OrganizeByCategoryFolders=Tự động lưu vào thư mục phân loại riêng
+OrganizeByCategoryFolders.Hint=Lưu Video vào thư mục Video, Nhạc vào Music...
+Categories.Video=Video
+Categories.Music=Nhạc
+Categories.Documents=Tài liệu
+Categories.Programs=Chương trình
+Categories.Archives=Tệp nén
+Categories.Images=Hình ảnh
+ClipboardExtensions=Đuôi tệp tự bắt từ trình duyệt
+ClipboardExtensions.Hint=Cách nhau bằng dấu cách hoặc dấu phẩy
+
+Section.Concurrency=Số kết nối & Phân đoạn
+MaxConcurrent=Số tệp tải cùng lúc
+MaxConcurrent.Hint=Phần còn lại chờ (1 - 16)
+Segments=Số luồng mỗi tệp
+Segments.Hint=Số kết nối song song cho mỗi tệp (1 - 32)
+MinSegmentSize=Dung lượng phân đoạn tối thiểu (MB)
+MinSegmentSize.Hint=Kích thước tối thiểu của một luồng tải
+
+Section.Network=Độ ổn định mạng & Thử lại
+NetworkTimeout=Thời gian chờ kết nối (giây)
+NetworkTimeout.Hint=Mỗi yêu cầu mạng (5 - 120 giây)
+MaxRetries=Thử lại khi lỗi
+MaxRetries.Hint=Số lần tự động thử lại (1 - 20)
+RetryInterval=Thời gian giữa hai lần thử (giây)
+RetryInterval.Hint=Khoảng chờ giữa các lần thử lại
+PreallocateDiskSpace=Cấp phát trước dung lượng tệp
+PreallocateDiskSpace.Hint=Tạo trước kích thước tệp giúp tăng tốc độ ghi
+
+Section.UserAgent=Định danh trình duyệt (User-Agent)
+UserAgentPreset=Mẫu User-Agent
+UserAgentPreset.Hint=Chọn danh tính trình duyệt hoặc tự nhập tùy chỉnh
+CustomUserAgent=User-Agent tùy chỉnh
+CustomUserAgent.Hint=Chuỗi User-Agent gửi kèm HTTP request
+
+Section.BandwidthLimit=Giới hạn tốc độ toàn cục
+EnableSpeedLimit=Bật giới hạn tốc độ tải
+SpeedLimit=Tốc độ giới hạn tối đa (KiB/s)
+SpeedLimit.Hint=0 nghĩa là không giới hạn (KB/s)
+SpeedLimit.Unlimited=Không giới hạn
+SpeedLimit.Note=0 nghĩa là không giới hạn (KB/s)
+
+Section.Schedule=Lịch trình giới hạn băng thông theo giờ
+EnableScheduledSpeedLimit=Bật giới hạn theo khung giờ
+EnableScheduledSpeedLimit.Hint=Chỉ giới hạn tốc độ trong khung giờ bên dưới
+ScheduleTime=Khung giờ áp dụng
+ScheduleTime.Hint=Định dạng HH:mm (ví dụ 08:00 - 18:00)
+ScheduledSpeedLimit=Tốc độ giới hạn trong khung giờ (KiB/s)
+
+Section.Proxy=Cấu hình Proxy
+ProxyType=Kiểu proxy
+ProxyType.Direct=Không dùng
+ProxyType.System=Theo hệ thống
+ProxyType.Http=HTTP
+ProxyType.Socks5=SOCKS5
+ProxyHost=Máy chủ
+ProxyPort=Cổng
+ProxyUsername=Tài khoản
+ProxyPassword=Mật khẩu
+BypassProxyForLocal=Bỏ qua proxy cho địa chỉ nội bộ
+
+Section.CompletionAction=Hành động khi hoàn tất tất cả tải xuống
+ActionOnAllCompleted=Khi tất cả tải xong
+ActionOnAllCompleted.None=Không làm gì
+ActionOnAllCompleted.Shutdown=Tắt máy
+ActionOnAllCompleted.Sleep=Ngủ
+ActionOnAllCompleted.Hibernate=Ngủ sâu
+ActionOnAllCompleted.ExitApp=Thoát ứng dụng
+AutoResumeOnStartup=Tự động tiếp tục tải dở khi mở ứng dụng
+AutoResumeOnStartup.Hint=Tiếp tục các tệp đang chờ hoặc dở dang khi khởi động
+
+Section.Antivirus=Quét bảo mật sau khi tải
+EnableAntivirusScan=Quét virus sau khi tải
+AntivirusProgramPath=Đường dẫn chương trình diệt virus (.exe)
+AntivirusArguments=Tham số dòng lệnh (dùng {file} đại diện cho tệp)
+
+Section.Theme=Chủ đề & Giao diện
+Theme=Giao diện
+Theme.Hint=Theo hệ thống sẽ tự đổi sáng, tối theo Windows
+Theme.Light=Sáng
+Theme.Dark=Tối
+Theme.Auto=Theo hệ thống
+Language=Ngôn ngữ
+Language.Hint=Áp dụng ngay, không cần mở lại
+ShowSpeedInTitle=Hiển thị tốc độ trên thanh tiêu đề
+ShowSpeedInTitle.Hint=Hiện tốc độ tức thời trên tiêu đề cửa sổ
+
+Nav.FileTypes=Loại tệp
+Nav.SaveLocations=Nơi lưu
+Nav.Advanced=Nâng cao
+Change=Đổi…
+RestoreDefaults=Khôi phục mặc định
+ConflictAction.Hint=Áp dụng cho tệp mới
+EnableSpeedLimit.Hint=Giới hạn tốc độ áp dụng cho tổng băng thông của tất cả các tải đang chạy.
+ProxyHost.Hint=Địa chỉ máy chủ proxy
+ProxyUsername.Hint=Để trống nếu không cần
+EnableAntivirusScan.Hint=Zidimi Antivirus hoặc Windows Security
+Nav.SiteLogins=Đăng nhập trang
+Nav.Browser=Trình duyệt
+Nav.BitTorrent=BitTorrent
+Nav.Notifications=Thông báo
+SiteLogins.Desc=Tài khoản dùng tự động khi tải từ các trang yêu cầu đăng nhập.
+SiteLogins.Pattern=Trang hoặc đường dẫn
+SiteLogins.Username=Tên đăng nhập
+SiteLogins.Password=Mật khẩu
+SiteLogins.Add=Thêm…
+Browser.ExtensionFolder=Tiện ích trình duyệt
+Browser.ExtensionHint=Thư mục tiện ích để nạp vào Chrome, Edge hoặc Firefox
+Browser.Open=Mở thư mục
+Browser.Supported=Hoạt động với Chrome, Edge, Firefox và các trình duyệt nền Chromium.
+BitTorrent.Enabled=Mở tệp .torrent và magnet
+BitTorrent.UploadLimit=Giới hạn tải lên (KB/s)
+BitTorrent.UploadLimit.Hint=0 là không giới hạn
+BitTorrent.SeedRatio=Tỉ lệ chia sẻ
+BitTorrent.SeedRatio.Hint=Đạt mức này thì ngừng gửi
+BitTorrent.Encryption=Mã hoá kết nối
+BitTorrent.Encryption.Hint=Khi máy đối diện hỗ trợ
+BitTorrent.Dht=DHT và trao đổi nguồn
+BitTorrent.Dht.Hint=Tìm thêm nguồn khi tracker yếu
+BitTorrent.ListenPort=Cổng nghe
+BitTorrent.ListenPort.Hint=Cần mở trên tường lửa
+Notifications.Complete=Hiện thông báo khi tải xong
+Notifications.Complete.Hint=Hiện cửa sổ với nút mở tệp
+Notifications.Error=Thông báo khi tải lỗi
+Notifications.Error.Hint=Thông báo góc phải màn hình
+Notifications.Sound=Âm thanh
+Notifications.Sound.Hint=Một tiếng ngắn khi xong
+Notifications.Keep=Giữ thông báo lại đến khi thoát
+Browser.RegisterNativeHost=Đăng ký native host
+Browser.RegisterNativeHostHint=Cài host cho Chrome, Edge, Chromium, Brave, Vivaldi, Opera và Firefox bằng một cú nhấp.
+Browser.RegisterNativeHostButton=Cài cho trình duyệt
+Browser.RegisterNativeHostSuccess=Đã cài native host cho Chrome, Edge, Chromium, Brave, Vivaldi, Opera và Firefox ({0}).
+Browser.RegisterNativeHostError=Không cài được native host: {0}
+[Dialogs.About]
+Title=Giới thiệu
+Description=Trình quản lý tải xuống nhanh, hiện đại với tải phân đoạn HTTP đa luồng, hỗ trợ tiếp tục và giao diện xây dựng trên Zidimi SDK.
+Version=Phiên bản
+License=Apache License 2.0
+BuiltWith=Xây dựng trên Zidimi SDK
+Close=Đóng
+
+[Dialogs.Extensions]
+Title=Tiện ích & tích hợp
+Description=Nhận tải xuống từ trình duyệt hoặc clipboard.
+ClipboardTitle=Theo dõi clipboard
+ClipboardDescription=Khi bạn sao chép một liên kết tải, Zidimi có thể đề xuất bắt đầu tải. Bật trong Cài đặt.
+BrowserTitle=Tích hợp trình duyệt
+BrowserDescription=Cài tiện ích Zidimi cho trình duyệt hoặc dùng tùy chọn "Tải bằng download manager" để chuyển liên kết sang.
+Supported=Hoạt động với Chrome, Edge, Firefox và các trình duyệt nền Chromium.
+InstallHint=Thiết lập: chạy host\install.ps1 trong thư mục ứng dụng, rồi nạp tiện ích trong thư mục extension vào trình duyệt (chrome://extensions → Load unpacked).
+Close=Đóng
+
+[Dialogs.Info]
+Title=Chi tiết tải xuống
+Url=Liên kết
+File=Tệp
+Folder=Thư mục
+Size=Kích thước
+Downloaded=Đã tải
+Progress=Tiến độ
+Speed=Tốc độ
+Status=Trạng thái
+Category=Phân loại
+Added=Ngày giờ
+Finished=Hoàn tất
+ActiveTime=Thời gian tải
+Segments=Số luồng
+Resumable=Có thể tiếp tục
+Error=Lỗi
+Close=Đóng
+
+[Dialogs.Details]
+General=Tổng quan
+Connections=Kết nối / phân đoạn
+Server=Máy chủ / HTTP
+CopyUrl=Sao chép liên kết
+SpeedEta=Tốc độ / Thời gian còn lại
+Host=Máy chủ
+RangeSupport=Hỗ trợ byte-range
+ETag=ETag
+LastModified=Sửa đổi lần cuối
+UserAgent=User-Agent
+ConfiguredSegments=Số phân đoạn thực tế
+UserAgentDefault=Giá trị mặc định trong ứng dụng/cài đặt (không lưu riêng theo tác vụ)
+RangeSupported=Có hỗ trợ
+RangeUnsupported=Chưa xác nhận / không hỗ trợ
+NotStarted=Chưa có dữ liệu cho đến khi kiểm tra máy chủ hoàn tất
+SegmentSummary=Đã lập kế hoạch {0} phân đoạn HTTP Range
+SingleStream=Máy chủ không thông báo hỗ trợ byte-range; tác vụ dùng một luồng tải.
+SegmentHint=Mỗi dòng là một byte range mà engine đang theo dõi. Các phân đoạn được tải song song khi máy chủ hỗ trợ HTTP Range.
+SegmentTitle=Phân đoạn {0}
+SegmentWaiting=Đang chờ dữ liệu
+SegmentReceiving=Đang nhận dữ liệu
+SegmentCompleted=Hoàn tất
+UnknownRange=Không rõ vùng dữ liệu / luồng streaming
+ClipboardFailed=Không thể sao chép liên kết. Vui lòng thử lại.
+Integrity=Toàn vẹn / mã kiểm tra
+ChecksumsDescription=Khi tải xong, Zidimi có thể tính mã MD5 và SHA-256 cho tệp tối đa 150 MB.
+MD5=MD5
+SHA256=SHA-256
+Hashing=Đang tính mã kiểm tra…
+HashReady=Đã tính xong mã kiểm tra.
+HashUnavailable=Không thể tính mã kiểm tra vì tệp không tồn tại hoặc không đọc được.
+HashSizeLimit=Chỉ tính mã kiểm tra cho tệp tối đa 150 MB nhằm tránh dùng quá nhiều CPU và ổ đĩa.
+
+[Dialogs.Delete]
+Title=Xoá tải xuống
+Message=Xoá "{0}" khỏi danh sách tải?
+AlsoDelete=Xoá luôn tệp trên đĩa
+Confirm=Xoá
+Cancel=Huỷ
+Heading=Xoá khỏi danh sách
+KeepFileHint=Tệp sẽ biến mất khỏi danh sách tải. Tệp trên ổ đĩa vẫn được giữ lại.
+
+AlsoDeleteSize=Xoá luôn tệp trên ổ đĩa ({0})
+[Messages]
+DownloadCompleted={0} đã tải xong
+DownloadFailed={0} tải lỗi: {1}
+LinkCopied=Đã sao chép liên kết
+OpenFailed=Không thể mở: {0}
+Deleted=Đã xoá khỏi danh sách
+ListSaved=Đã lưu danh sách tải
+ReceivedFromBrowser=Đã nhận từ trình duyệt
+RunningInBackground=Zidimi đang chạy ở khay hệ thống
+BatchAdded=Đã thêm {0} lượt tải vào danh sách
+DeleteCompleted=Đã xoá {0} lượt tải đã hoàn tất
+DeleteCompletedNone=Không có lượt tải nào đã hoàn tất để xoá
+
+[Dialogs.Batch]
+Title=Tải hàng loạt
+LinksTab=Danh sách liên kết
+LinksHint=Mỗi dòng một địa chỉ — chỉ nhận http(s). Tối đa 200 liên kết.
+Links=Liên kết
+Paste=Dán từ clipboard
+PatternTab=Địa chỉ có mẫu (*)
+PatternUrl=URL có ký tự đại diện (*)
+PatternUrlPlaceholder=http://example.com/files/file-(*).zip
+PatternHint=Ký tự * được thay bằng số trong dải bên dưới
+PatternLetters=Chữ (a-z) thay vì số
+FromLabel=Từ
+ToLabel=Đến
+WidthLabel=Độ dài số đệm
+WidthHint=Độ dài 3 tạo ra 001, 002 … 010
+PreviewLabel=Xem trước
+PreviewMore=… còn {0}
+Folder=Lưu tất cả vào
+Browse=Duyệt…
+Cancel=Huỷ
+Add=Thêm
+Error.Url=Nhập ít nhất một địa chỉ http(s) hợp lệ.
+Error.Invalid=Mẫu không hợp lệ — URL cần một dấu *, dải Từ/Đến hợp lệ và tối đa 200 lượt tải.
+Error.Folder=Chọn thư mục tồn tại.
+
+ScanPage=Quét trang
+OnlyShow=Chỉ hiện
+NameFilterTooltip=Tên có chứa…
+SelectAll=Chọn tất cả
+DeselectAll=Bỏ chọn
+TypeColumn=Loại
+DownloadCount=Tải {0} tệp
+SelectedSummary={0} tệp được chọn
+SelectedSummarySize={0} tệp được chọn · {1}
+Filter.All=Mọi loại tệp
+NoFiles=Không tìm thấy tệp nào trên trang.
+Error.Scan=Không quét được trang này. Kiểm tra địa chỉ và kết nối mạng.
+[Empty]
+Title=Chưa có tải xuống nào
+Subtitle=Nhấn nút + để thêm tải xuống đầu tiên
+TitleShort=Chưa có tệp nào
+SubtitleLong=Sao chép địa chỉ tệp rồi bấm Ctrl+V, kéo liên kết vào cửa sổ, hoặc cài tiện ích để trình duyệt tự gửi sang.
+InstallExtension=Cài tiện ích trình duyệt
+
+[StatusBar]
+Active={0} đang tải
+Idle=Không hoạt động
+
+ActiveFiles={0} tệp đang tải
+IdleFiles=Không có tệp đang tải
+DiskFree=Ổ {0}: còn {1}
+Bandwidth=Băng thông
+High=Cao
+Medium=Vừa
+Low=Chậm
+QueueRunning=Hàng đợi ban đêm: đang chạy
+[Dialogs.Pattern]
+Title=Tải nhiều tệp theo mẫu
+Hint=Dùng dấu * ở chỗ số thay đổi trong địa chỉ.
+Url=Địa chỉ
+Replace=Thay * bằng
+ToLower=đến
+Digits=Số chữ số
+PreviewTitle=Xem trước · {0} tệp
+AddToQueue=Thêm vào hàng đợi
+DownloadCount=Tải {0} tệp
+[Dialogs.Detail]
+TabStatus=Trạng thái tải
+TabSpeed=Giới hạn tốc độ
+TabDone=Khi tải xong
+Address=Địa chỉ
+State=Trạng thái
+Size=Dung lượng
+Downloaded=Đã tải
+Speed=Tốc độ
+Remaining=Còn lại
+Resumable=Tải tiếp được
+SpeedLimit=Giới hạn tốc độ cho tệp này
+Max=Tối đa
+KbPerSec=KB/s
+RememberLimit=Nhớ giới hạn khi dừng và chạy lại
+ShowComplete=Hiện cửa sổ tải xong
+Scan=Quét virus bằng Zidimi Antivirus
+ExitApp=Thoát ứng dụng khi xong
+Shutdown=Tắt máy khi xong
+ShutdownKind=Kiểu tắt
+ModeShutdown=Tắt máy
+ModeSleep=Ngủ
+ModeHibernate=Ngủ đông
+SegmentsTitle=Vị trí và tiến độ từng luồng
+SegNumber=Số
+SegDownloaded=Đã tải
+SegInfo=Thông tin
+HideDetails=Ẩn chi tiết
+CancelDownload=Huỷ
+[Dialogs.Scheduler]
+Title=Lịch tải
+New=Mới
+Delete=Xoá
+TabSchedule=Lịch chạy
+TabFiles=Tệp trong hàng đợi
+OneTime=Tải một lần
+Recurring=Đồng bộ định kỳ
+Enabled=Bật lịch
+StartAt=Bắt đầu lúc
+StopAt=Dừng lúc
+Retry=Thử lại
+RetryUnit=lần cho mỗi tệp lỗi
+OpenWhenDone=Mở tệp sau khi tải xong
+DisconnectWhenDone=Ngắt kết nối mạng khi xong
+ExitWhenDone=Thoát ứng dụng khi xong
+WhenDone=Khi xong thì
+AtOnce=Tải cùng lúc
+FilesUnit=tệp
+MoveUp=Đưa lên
+MoveDown=Đưa xuống
+RemoveFromQueue=Bỏ khỏi hàng đợi
+NextRun=Lần chạy kế tiếp: hôm nay {0}
+StartNow=Bắt đầu ngay
+Stop=Dừng
+Apply=Áp dụng
+NewQueueName=Hàng đợi {0}
+AutoSort=Tự sắp xếp (tệp nhỏ trước)
+AfterAction=Khi hàng đợi xong
+AfterAction.None=Không làm gì
+AfterAction.Sleep=Ngủ
+AfterAction.Hibernate=Ngủ đông
+AfterAction.Shutdown=Tắt máy
+AfterAction.Lock=Khoá màn hình
+AfterAction.ExitApp=Thoát ứng dụng
+AfterAction.RunCommand=Chạy lệnh
+AfterAction.Sound=Âm thanh
+AfterCommandHint=Lệnh chạy khi chọn Chạy lệnh
+DefaultQueueName=Hàng đợi
+Day1=T2
+Day2=T3
+Day3=T4
+Day4=T5
+Day5=T6
+Day6=T7
+Day7=CN
+[Tray]
+Open=Mở Zidimi Download Manager
+Add=Thêm liên kết…
+PauseAll=Tạm dừng tất cả
+ResumeAll=Tiếp tục tất cả
+SpeedLimit=Giới hạn tốc độ
+Settings=Cài đặt
+Exit=Thoát
+[Dialogs.Duplicate]
+Heading=Tệp đã có trong danh sách
+Lead=Bạn đã tải
+Tail=trước đó. Chọn cách xử lý:
+ResumeOld=Tải tiếp tệp cũ
+Progress=Đã có {0}%
+NewFile=Tải thành tệp mới
+NewNameHint=Đặt tên {0}
+Cancel=Huỷ
+Continue=Tiếp tục
+[Dialogs.Complete]
+Title=Tải xong
+SavedAt=Đã lưu tại
+DontShowAgain=Không hiện lại cửa sổ này
+Close=Đóng
+OpenFolder=Mở thư mục
+OpenFile=Mở tệp
+Summary={0} · tải trong {1}
+
+[Dialogs.RefreshLink]
+Title=Lấy lại địa chỉ tải
+Message=có liên kết đã hết hạn. Phần đã tải ({0}%) vẫn được giữ.
+Step1=1. Mở lại trang tải trong trình duyệt.
+Step2=2. Bấm nút tải tệp đó một lần nữa.
+Step3=3. Zidimi nhận địa chỉ mới và tải tiếp.
+Waiting=Đang chờ trình duyệt gửi địa chỉ…
+InvalidClipboard=Không có địa chỉ hợp lệ trong bộ nhớ tạm.
+Cancel=Huỷ
+PasteManual=Dán địa chỉ thủ công
+OpenPage=Mở trang tải
+
+[Dialogs.Properties]
+Title=Thuộc tính tệp
+Url=Địa chỉ
+Copy=Sao chép
+SourcePage=Trang nguồn
+SaveAt=Lưu tại
+Open=Mở
+Account=Tài khoản
+Password=Mật khẩu
+Note=Ghi chú
+ShaHint=Kiểm tra được sau khi tải xong
+ChangeUrl=Đổi địa chỉ tải…
+Cancel=Huỷ
+Save=Lưu
+
+[Dialogs.FileInfo]
+Title=Thông tin tệp tải xuống
+Category=Phân loại
+AddCategory=Thêm loại…
+SaveAs=Lưu thành
+AlwaysSave=Luôn lưu loại này vào thư mục trên
+ViewArchive=Xem trong tệp nén
+Cancel=Huỷ
+Later=Tải sau
+Start=Bắt đầu tải
+ResumeYes=Máy chủ hỗ trợ tải tiếp
+ResumeNo=Máy chủ không hỗ trợ tải tiếp
+
+[Dialogs.Video]
+Title=Tải video từ trang web
+FileName=Tên tệp
+AudioOnly=Chỉ âm thanh · M4A
+Subtitles=Tải kèm phụ đề tiếng Việt
+Cancel=Huỷ
+Download=Tải xuống
+
+[Dialogs.Torrent]
+Title=Thêm torrent hoặc liên kết magnet
+Source=Nguồn
+ChooseFile=Chọn tệp…
+Change=Đổi…
+FilesHeader=Tệp trong torrent
+Priority=Ưu tiên
+Serial=Tải lần lượt để xem trước được
+StopSeed=Ngừng chia sẻ khi đạt tỉ lệ {0}
+Summary=Chọn {0} / {1} tệp
+PriorityHigh=Cao
+PriorityNormal=Bình thường
+PriorityLow=Thấp
+
+[Dialogs.Grabber]
+Title=Quét trang web
+TabProject=1. Dự án
+TabFilter=2. Bộ lọc
+TabResults=3. Kết quả
+ProjectName=Tên dự án
+StartPage=Trang bắt đầu
+Template=Mẫu quét
+TemplateDocs=Tài liệu trên trang
+TemplateImages=Mọi hình ảnh
+TemplateVideos=Mọi video
+TemplatePage=Cả trang để xem ngoại tuyến
+SaveTo=Lưu vào
+Depth=Độ sâu liên kết
+Depth1=1 cấp
+Depth2=2 cấp
+Depth5=5 cấp
+OnlyExt=Chỉ lấy đuôi
+Skip=Bỏ qua
+MinSize=Cỡ tối thiểu
+SameDomain=Chỉ quét trong cùng tên miền
+ScanSummary=Đã quét {0} trang · tìm thấy {1} tệp
+SaveProject=Lưu dự án
+Close=Đóng
+Back=Quay lại
+Next=Tiếp
+StartScan=Bắt đầu quét
+DownloadCount=Tải {0} tệp
+DefaultFolder=Quét trang
+
+[Dialogs.Mini]
+DropHint=Thả liên kết vào đây
+
+[Dialogs.Rename]
+Prompt=Tên tệp mới

@@ -2,6 +2,7 @@
                      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                      xmlns:z="http://schemas.zidimi.com/wpf"
+                     xmlns:b="clr-namespace:Zidimi.DownloadManager.Behaviors"
                      xmlns:vm="clr-namespace:Zidimi.DownloadManager.ViewModels"
                      xmlns:models="clr-namespace:Zidimi.DownloadManager.Models"
                      Title="{Binding WindowTitle}"
@@ -177,20 +178,24 @@
 
         <!-- Download list: SDK DataGrid / Badge / ProgressBar with product column styling -->
 <z:ZidimiContextMenu x:Key="DownloadRowMenu" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.PauseResume}"
-                      Command="{Binding Main.PauseResumeCommand}" CommandParameter="{Binding}"
-                      IsEnabled="{Binding CanPauseOrResume}" />
-            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Retry}"
-                      Command="{Binding Main.RetryCommand}" CommandParameter="{Binding}"
-                      IsEnabled="{Binding CanRetry}" />
-            <z:ZidimiMenuSeparator />
-            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.OpenFile}"
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.OpenFile}" InputGestureText="Enter"
                       Command="{Binding Main.OpenFileCommand}" CommandParameter="{Binding}"
                       IsEnabled="{Binding CanOpen}" />
             <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.OpenFolder}"
                       Command="{Binding Main.OpenFolderCommand}" CommandParameter="{Binding}"
                       IsEnabled="{Binding CanOpenFolder}" />
+            <z:ZidimiMenuSeparator />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Resume}"
+                      Command="{Binding Main.ResumeItemCommand}" CommandParameter="{Binding}"
+                      IsEnabled="{Binding CanResume}" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Pause}"
+                      Command="{Binding Main.PauseItemCommand}" CommandParameter="{Binding}"
+                      IsEnabled="{Binding CanPause}" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Retry}"
+                      Command="{Binding Main.RetryCommand}" CommandParameter="{Binding}"
+                      IsEnabled="{Binding CanRetry}" />
             <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.RefreshLink}" Click="OnRowRefreshLinkClick" />
+            <z:ZidimiMenuSeparator />
             <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.MoveToQueue}" SubmenuOpened="OnMoveQueueMenuOpened">
                 <z:ZidimiMenuItem Visibility="Collapsed" />
             </z:ZidimiMenuItem>
@@ -205,15 +210,15 @@
                 <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Others}" Click="OnRowMoveCategoryClick" Tag="Others" />
             </z:ZidimiMenuItem>
             <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Rename}" InputGestureText="F2" Click="OnRowRenameClick" />
-            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.CopyLink}"
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.CopyLink}" InputGestureText="Ctrl+C"
                       Command="{Binding Main.CopyLinkCommand}" CommandParameter="{Binding}" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Delete}" InputGestureText="Del"
+                      Command="{Binding Main.DeleteCommand}" CommandParameter="{Binding}" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Properties}" InputGestureText="Alt+Enter" Click="OnRowPropertiesClick" />
             <z:ZidimiMenuSeparator />
             <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Info}"
                       Command="{Binding Main.InfoCommand}" CommandParameter="{Binding}" />
-            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Properties}" InputGestureText="Alt+Enter" Click="OnRowPropertiesClick" />
             <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.FileInfo}" Click="OnRowFileInfoClick" />
-            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Delete}"
-                      Command="{Binding Main.DeleteCommand}" CommandParameter="{Binding}" />
         </z:ZidimiContextMenu>
 
         <z:ZidimiContextMenu x:Key="DownloadHeaderMenu" />
@@ -308,19 +313,17 @@
                 <RowDefinition Height="28" />
                 <RowDefinition Height="58" />
                 <RowDefinition Height="*" />
-                <RowDefinition Height="28" />
+                <RowDefinition Height="{Binding ShowStatusBar, Converter={StaticResource GridSizeConverter}, ConverterParameter='28,0'}" />
             </Grid.RowDefinitions>
 
             <!-- ==================== MENU BAR ==================== -->
-            <z:ZidimiMenu Grid.Row="0" Height="28" Padding="4,0" Background="{DynamicResource ChromeBrush}">
+            <z:ZidimiMenu Grid.Row="0" Height="28">
                 <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.File}">
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddLink}" InputGestureText="Ctrl+N" Command="{Binding AddNewCommand}" />
-                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddBatch}" InputGestureText="Ctrl+B" Command="{Binding AddBatchCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddTorrent}" InputGestureText="Ctrl+O" Click="OnAddTorrentClick" />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddPattern}" Command="{Binding OpenPatternCommand}" />
-                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddVideo}" Click="OnAddVideoClick" />
-                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddTorrent}" Click="OnAddTorrentClick" />
-                    <z:ZidimiMenuSeparator />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.PasteClipboard}" InputGestureText="Ctrl+V" Command="{Binding PasteFromClipboardCommand}" />
+                    <z:ZidimiMenuSeparator />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ImportList}" Click="OnImportListClick" />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ExportList}" Click="OnExportListClick" />
                     <z:ZidimiMenuSeparator />
@@ -340,12 +343,14 @@
                 <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Queue}">
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.RunQueue}" Command="{Binding StartQueueCommand}" />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.StopQueue}" Command="{Binding StopQueueCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.CreateQueue}" Command="{Binding OpenSchedulerCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.SortOrder}" Command="{Binding ToggleSortDirectionCommand}" />
                 </z:ZidimiMenuItem>
                 <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.View}">
-                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Find}" InputGestureText="Ctrl+F" Command="{Binding FocusSearchCommand}" />
-                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Toolbar.SortTooltip}" Command="{Binding ToggleSortDirectionCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ShowSidebar}" IsCheckable="True" IsChecked="{Binding ShowSidebar, Mode=TwoWay}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ShowDetails}" IsCheckable="True" IsChecked="{Binding ShowDetailsPanel, Mode=TwoWay}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ShowStatusBar}" IsCheckable="True" IsChecked="{Binding ShowStatusBar, Mode=TwoWay}" />
                     <z:ZidimiMenuItem x:Name="ColumnsMenuItem" Header="{DynamicResource Lng.Columns.Menu}" SubmenuOpened="OnColumnsMenuOpened" />
-                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.MiniBox}" Click="OnMiniBoxClick" />
                     <z:ZidimiMenuSeparator />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Theme}">
                         <z:ZidimiMenuItem Header="{DynamicResource Lng.Dialogs.Settings.Theme.Auto}" Command="{Binding SetThemeCommand}" CommandParameter="Auto" />
@@ -359,8 +364,9 @@
                 </z:ZidimiMenuItem>
                 <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Tools}">
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ScanPage}" Command="{Binding OpenScanCommand}" />
-                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.FileInfo}" Click="OnFileInfoMenuClick" />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Dialogs.Extensions.Title}" Command="{Binding OpenExtensionsCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.CheckSha}" Click="OnCheckSha256Click" />
+                    <z:ZidimiMenuSeparator />
                     <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Settings}" InputGestureText="Ctrl+," Command="{Binding OpenSettingsCommand}" />
                 </z:ZidimiMenuItem>
                 <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Help}">
@@ -489,7 +495,7 @@
             <!-- ==================== MAIN AREA ==================== -->
             <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="170" />
+                    <ColumnDefinition Width="{Binding ShowSidebar, Converter={StaticResource GridSizeConverter}, ConverterParameter='170,0'}" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
@@ -498,6 +504,7 @@
                         Background="{DynamicResource ChromeBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,0,1,0"
+                        Visibility="{Binding ShowSidebar, Converter={StaticResource BoolToVisibilityConverter}}"
                         Padding="6,6,6,6">
                     <z:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <ItemsControl ItemsSource="{Binding VisibleTree}">
@@ -546,6 +553,7 @@
                     <!-- Rows: SDK DataGrid with product columns -->
                     <Grid Grid.Row="0" Grid.RowSpan="2">
                         <z:ZidimiDataGrid x:Name="ItemsList"
+                                          b:HorizontalScroll.IsEnabled="True"
                                           ItemsSource="{Binding Items}"
                                           SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
                                           AutoGenerateColumns="False"
@@ -817,6 +825,7 @@
                     Background="{DynamicResource ChromeBrush}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="0,1,0,0"
+                    Visibility="{Binding ShowStatusBar, Converter={StaticResource BoolToVisibilityConverter}}"
                     Padding="{StaticResource Design.Padding.Horizontal12}">
                 <DockPanel LastChildFill="True">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">

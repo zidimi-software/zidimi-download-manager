@@ -178,4 +178,194 @@
         <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
+
+    <!-- ============================================================
+         Menus — template spec (docs/ui_template/code/Menus.dc.html)
+         Menu bar: 28 tall, items 22 tall, 12px, padding 0 9, radius 4.
+         Dropdown: padding 4, radius 8, border 1px, shadow 0 8 24 / 14%.
+         Item: 30 tall, 13px, padding 0 10, radius 4, hover #EEF0F4 (PressBrush),
+         shortcut 12px muted, submenu arrow muted, check mark in text colour.
+         These implicit styles replace the SDK defaults app-wide.
+         ============================================================ -->
+    <Style TargetType="{x:Type z:ZidimiMenu}" BasedOn="{StaticResource {x:Type z:ZidimiMenu}}">
+        <Setter Property="Background" Value="{DynamicResource ChromeBrush}" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+
+    <Style TargetType="{x:Type z:ZidimiMenuSeparator}">
+        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Margin" Value="0,4" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type z:ZidimiMenuSeparator}">
+                    <Grid SnapsToDevicePixels="True" Margin="{TemplateBinding Margin}">
+                        <Border Height="1" VerticalAlignment="Center"
+                                Background="{TemplateBinding Background}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type z:ZidimiContextMenu}" BasedOn="{StaticResource {x:Type z:ZidimiContextMenu}}">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlLineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="{StaticResource Design.Padding.MenuPopup}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Design.Radius.Large}" />
+        <Setter Property="MinWidth" Value="{StaticResource Design.Size.ContextMenuMinWidth}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type z:ZidimiContextMenu}">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}"
+                            Margin="4"
+                            SnapsToDevicePixels="True">
+                        <Border.Effect>
+                            <StaticResource ResourceKey="Design.Shadow.Popup" />
+                        </Border.Effect>
+                        <z:ZidimiScrollViewer VerticalScrollBarVisibility="Auto"
+                                               HorizontalScrollBarVisibility="Disabled"
+                                               CanContentScroll="True">
+                            <StackPanel Orientation="Vertical" IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                        </z:ZidimiScrollViewer>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type z:ZidimiMenuItem}">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Body}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Design.Radius.Small}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type z:ZidimiMenuItem}">
+                    <Grid SnapsToDevicePixels="True">
+                        <Border x:Name="ItemRoot"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition x:Name="LeadColumn" Width="0" />
+                                    <ColumnDefinition x:Name="LeadGapColumn" Width="0" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Path x:Name="CheckMark"
+                                      Grid.Column="0"
+                                      Width="10" Height="10"
+                                      VerticalAlignment="Center" HorizontalAlignment="Left"
+                                      Data="{DynamicResource Icon.Status.Check}"
+                                      Fill="{DynamicResource TextPrimaryBrush}"
+                                      Stretch="Uniform"
+                                      Visibility="Collapsed" />
+
+                                <ContentPresenter Grid.Column="2"
+                                                  VerticalAlignment="Center"
+                                                  RecognizesAccessKey="True"
+                                                  ContentSource="Header" />
+
+                                <TextBlock Grid.Column="3"
+                                           Margin="20,0,0,0"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           FontSize="{StaticResource Design.Font.Size.Small}"
+                                           Text="{TemplateBinding InputGestureText}" />
+
+                                <Path x:Name="SubmenuArrow"
+                                      Grid.Column="4"
+                                      Width="6" Height="9"
+                                      Margin="10,0,0,0"
+                                      VerticalAlignment="Center" HorizontalAlignment="Right"
+                                      Data="{DynamicResource Icon.Nav.ChevronRight}"
+                                      Fill="{DynamicResource TextMutedBrush}"
+                                      Stretch="Uniform"
+                                      Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+
+                        <Popup x:Name="SubmenuPopup"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
+                               Placement="Right"
+                               PlacementTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                               PopupAnimation="Fade">
+                            <Border Margin="4"
+                                    Padding="{StaticResource Design.Padding.MenuPopup}"
+                                    MinWidth="{StaticResource Design.Size.ContextMenuMinWidth}"
+                                    MaxHeight="420"
+                                    Background="{DynamicResource SurfaceBrush}"
+                                    BorderBrush="{DynamicResource ControlLineBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{StaticResource Design.Radius.Large}"
+                                    SnapsToDevicePixels="True">
+                                <Border.Effect>
+                                    <StaticResource ResourceKey="Design.Shadow.Popup" />
+                                </Border.Effect>
+                                <z:ZidimiScrollViewer VerticalScrollBarVisibility="Auto"
+                                                      HorizontalScrollBarVisibility="Disabled"
+                                                      CanContentScroll="True">
+                                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" />
+                                </z:ZidimiScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsCheckable" Value="True">
+                            <Setter TargetName="LeadColumn" Property="Width" Value="12" />
+                            <Setter TargetName="LeadGapColumn" Property="Width" Value="8" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Role" Value="SubmenuHeader">
+                            <Setter TargetName="SubmenuArrow" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="Role" Value="TopLevelHeader">
+                            <Setter Property="Height" Value="22" />
+                            <Setter Property="Padding" Value="9,0" />
+                            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Small}" />
+                            <Setter TargetName="SubmenuPopup" Property="Placement" Value="Bottom" />
+                        </Trigger>
+                        <Trigger Property="Role" Value="TopLevelItem">
+                            <Setter Property="Height" Value="22" />
+                            <Setter Property="Padding" Value="9,0" />
+                            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Small}" />
+                        </Trigger>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource PressBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSubmenuOpen" Value="True">
+                            <Setter TargetName="ItemRoot" Property="Background" Value="{DynamicResource PressBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ItemRoot" Property="Opacity" Value="{StaticResource Design.Opacity.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

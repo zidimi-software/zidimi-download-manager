@@ -28,7 +28,7 @@ Extensions=Tiện ích
 Settings=Cài đặt
 About=Giới thiệu
 AllDownloads=Tất cả tải xuống
-ArchivesShort=Nén & đĩa
+ArchivesShort=Compressed
 Undone=Chưa xong
 Done=Đã xong
 
@@ -102,7 +102,7 @@ OpenFolder=Mở thư mục
 Retry=Tải lại
 Resume=Tiếp tục
 Pause=Tạm dừng
-Delete=Xoá
+Delete=Xoá…
 Info=Chi tiết
 PauseResume=Tạm dừng / Tiếp tục
 TimeSeconds={0} giây
@@ -144,8 +144,14 @@ Rename=Đổi tên…
 Properties=Thuộc tính
 FileInfo=Thông tin tệp…
 MiniBox=Ô thả liên kết
+ShowSidebar=Cây phân loại
+ShowDetails=Khung chi tiết
+ShowStatusBar=Thanh trạng thái
+SortOrder=Sắp xếp thứ tự…
 AddVideo=Thêm video…
 AddTorrent=Thêm torrent…
+CheckSha=Kiểm tra SHA-256…
+CreateQueue=Tạo hàng đợi…
 [Columns]
 Name=Tên tệp
 Size=Cỡ
@@ -154,7 +160,7 @@ Speed=Tốc độ
 Remaining=Thời gian còn lại
 SeedsPeers=Seeds/Peers
 Added=Ngày thêm
-Menu=Cột
+Menu=Chọn cột hiển thị…
 Reset=Đặt lại cột
 
 [Details]
@@ -503,6 +509,8 @@ RunningInBackground=Zidimi đang chạy ở khay hệ thống
 BatchAdded=Đã thêm {0} lượt tải vào danh sách
 DeleteCompleted=Đã xoá {0} lượt tải đã hoàn tất
 DeleteCompletedNone=Không có lượt tải nào đã hoàn tất để xoá
+ShaSelect=Chọn một tệp đã tải xong trong danh sách để kiểm tra SHA-256.
+ShaCopied=Đã sao chép vào bộ nhớ tạm
 
 [Dialogs.Batch]
 Title=Tải hàng loạt

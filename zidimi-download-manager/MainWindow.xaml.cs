@@ -201,6 +201,11 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
         AboutLicenseText.Text =
             $"{_localization["Dialogs.About.License"]}   ·   {_localization["Dialogs.About.BuiltWith"]}";
 
+        InputBindings.Add(new KeyBinding(
+            new Zidimi.Core.Commands.RelayCommand(() => OnAddTorrentClick(this, new RoutedEventArgs())),
+            Key.O,
+            ModifierKeys.Control));
+
         Activated += OnWindowActivated;
     }
 
@@ -694,6 +699,29 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
         if ((_viewModel.SelectedItem ?? _viewModel.Items.FirstOrDefault()) is { } row)
         {
             OpenFileInfo(row.Model);
+        }
+    }
+
+    private async void OnCheckSha256Click(object sender, RoutedEventArgs e)
+    {
+        var title = _localization["Menu.CheckSha"];
+        if (_viewModel.SelectedItem is not { } row ||
+            row.Model.Status != DownloadStatus.Completed ||
+            !File.Exists(row.Model.FullFilePath))
+        {
+            _viewModel.ShowToast(title, _localization["Messages.ShaSelect"], "Icon.Status.Warning", "TextSecondaryBrush");
+            return;
+        }
+
+        try
+        {
+            var hash = await SystemAutomationService.ComputeHashAsync(row.Model.FullFilePath, "SHA256");
+            Clipboard.SetText(hash);
+            _viewModel.ShowToast(title, $"{hash}\n{_localization["Messages.ShaCopied"]}", "Icon.Status.Check", "SuccessBrush");
+        }
+        catch (Exception exception)
+        {
+            _viewModel.ShowToast(title, exception.Message, "Icon.Status.Warning", "DangerBrush");
         }
     }
 

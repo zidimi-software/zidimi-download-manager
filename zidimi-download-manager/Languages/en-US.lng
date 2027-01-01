@@ -28,7 +28,7 @@ Extensions=Extensions
 Settings=Settings
 About=About
 AllDownloads=All downloads
-ArchivesShort=Archives & disks
+ArchivesShort=Compressed
 Undone=Incomplete
 Done=Completed
 
@@ -102,7 +102,7 @@ OpenFolder=Open folder
 Retry=Retry download
 Resume=Resume
 Pause=Pause
-Delete=Remove
+Delete=Remove…
 Info=Details
 PauseResume=Pause / Resume
 TimeSeconds={0} seconds
@@ -144,8 +144,14 @@ Rename=Rename…
 Properties=Properties
 FileInfo=File info…
 MiniBox=Drop box
+ShowSidebar=Category tree
+ShowDetails=Detail pane
+ShowStatusBar=Status bar
+SortOrder=Sort order…
 AddVideo=Add video…
 AddTorrent=Add torrent…
+CheckSha=Check SHA-256…
+CreateQueue=Create queue…
 [Columns]
 Name=File name
 Size=Size
@@ -154,7 +160,7 @@ Speed=Speed
 Remaining=Time Left
 SeedsPeers=Seeds/Peers
 Added=Date added
-Menu=Columns
+Menu=Choose columns…
 Reset=Reset columns
 
 [Details]
@@ -503,6 +509,8 @@ RunningInBackground=Zidimi is running in the background
 BatchAdded={0} downloads have been added to the list
 DeleteCompleted=Removed {0} completed downloads
 DeleteCompletedNone=There are no completed downloads to remove
+ShaSelect=Select a completed file in the list to check its SHA-256.
+ShaCopied=Copied to clipboard
 
 [Dialogs.Batch]
 Title=Batch download

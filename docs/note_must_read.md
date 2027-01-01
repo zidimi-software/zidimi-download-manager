@@ -54,4 +54,5 @@
 
 ## Git/ GitHub
 - Let's write git message commit via english language and convention
-- Git commit must using contribute user (me)
+- Git commit must using contribute user (me) only: author and committer are the repo owner.
+- Never add another user or co-author (no Co-Authored-By, no AI attribution footer).

@@ -92,6 +92,8 @@ public sealed class MainViewModel : ViewModelBase
         DeleteCompletedCommand = new RelayCommand(async () => await DeleteCompletedAsync());
 
         PauseResumeCommand = new RelayCommand<DownloadItemViewModel>(PauseResume);
+        PauseItemCommand = new RelayCommand<DownloadItemViewModel>(Pause);
+        ResumeItemCommand = new RelayCommand<DownloadItemViewModel>(Resume);
         RetryCommand = new RelayCommand<DownloadItemViewModel>(Retry);
         CopyLinkCommand = new RelayCommand<DownloadItemViewModel>(CopyLink);
         OpenFileCommand = new RelayCommand<DownloadItemViewModel>(OpenFile);
@@ -288,6 +290,10 @@ public sealed class MainViewModel : ViewModelBase
 
     public RelayCommand<DownloadItemViewModel> PauseResumeCommand { get; }
 
+    public RelayCommand<DownloadItemViewModel> PauseItemCommand { get; }
+
+    public RelayCommand<DownloadItemViewModel> ResumeItemCommand { get; }
+
     public RelayCommand<DownloadItemViewModel> RetryCommand { get; }
 
     public RelayCommand<DownloadItemViewModel> CopyLinkCommand { get; }
@@ -463,8 +469,12 @@ public sealed class MainViewModel : ViewModelBase
             item => Visible(item) && item.Model.Category == DownloadCategory.Archives, 1));
         _allNode.AddChild(new FilterNodeViewModel("Filter.Documents", "Sidebar.Documents", "Icon.File.Text.Outline",
             item => Visible(item) && item.Model.Category == DownloadCategory.Documents, 1));
+        _allNode.AddChild(new FilterNodeViewModel("Filter.Images", "Sidebar.Images", "Icon.File.Image.Outline",
+            item => Visible(item) && item.Model.Category == DownloadCategory.Images, 1));
         _allNode.AddChild(new FilterNodeViewModel("Filter.Music", "Sidebar.Music", "Icon.Media.Music.Outline",
             item => Visible(item) && item.Model.Category == DownloadCategory.Music, 1));
+        _allNode.AddChild(new FilterNodeViewModel("Filter.Others", "Sidebar.Others", "Icon.Action.File.Outline",
+            item => Visible(item) && item.Model.Category == DownloadCategory.Others, 1));
         _allNode.AddChild(new FilterNodeViewModel("Filter.Programs", "Sidebar.Programs", "Icon.Hardware.Cpu.Outline",
             item => Visible(item) && item.Model.Category == DownloadCategory.Programs, 1));
         _allNode.AddChild(new FilterNodeViewModel("Filter.Video", "Sidebar.Video", "Icon.File.Video.Outline",
@@ -998,6 +1008,28 @@ public sealed class MainViewModel : ViewModelBase
             _engine.Pause(item.Model);
         }
 
+        ApplyEngineUpdate(item.Model);
+    }
+
+    private void Pause(DownloadItemViewModel? item)
+    {
+        if (item is null || !item.CanPause)
+        {
+            return;
+        }
+
+        _engine.Pause(item.Model);
+        ApplyEngineUpdate(item.Model);
+    }
+
+    private void Resume(DownloadItemViewModel? item)
+    {
+        if (item is null || !item.CanResume)
+        {
+            return;
+        }
+
+        _engine.Start(item.Model);
         ApplyEngineUpdate(item.Model);
     }
 

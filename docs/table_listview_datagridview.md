@@ -11,6 +11,7 @@ Bộ nguyên tắc dùng chung cho mọi project giao diện desktop/WPF. Tài l
 - **Trạng thái không phụ thuộc vào màu.** Mọi trạng thái luôn có chữ hoặc biểu tượng đi kèm màu; người dùng vẫn hiểu khi không phân biệt được màu.
 - **Bảng chính tràn viền, bảng phụ có khung.** Bảng chính chiếm toàn bộ vùng nội dung, không viền ngoài. Bảng đặt trong dialog/tab/thẻ được bọc trong khung bo góc.
 - **Tràn chiều ngang thì có thanh cuộn ngang.** Khi tổng chiều rộng các cột vượt quá chiều rộng bảng (do resize, thêm cột, thu hẹp cửa sổ hoặc DPI lớn), bảng phải hiện thanh cuộn ngang và cho cuộn xem phần còn lại. Không cắt mất cột, không ép cột xuống dưới mức tối thiểu để tránh thanh cuộn. Header phải cuộn ngang cùng dữ liệu để cột và tiêu đề luôn thẳng hàng.
+- **Cuộn ngang bằng chuột và touchpad.** Bảng và danh sách phải cho cuộn ngang bằng chuột/touchpad, không chỉ cuộn dọc: giữ Shift và lăn con lăn dọc, nghiêng con lăn ngang (nếu chuột có), hoặc vuốt ngang trên touchpad. Thao tác cuộn ngang chỉ tác động lên vùng cuộn bên trong control đang trỏ chuột, không làm cuộn trang hoặc cửa sổ bên ngoài.
 - **Tương tác nhẹ.** Hover và selected chỉ đổi nền hoặc độ đậm nhẹ, không đổi chữ sang màu tương phản mạnh, không thêm viền nhấn quanh dòng. Focus phải nhìn thấy được và không chỉ dựa vào màu.
 - **Dùng token của project.** Khoảng cách, bo góc, cỡ chữ, màu nền, màu chữ, màu trạng thái đều lấy từ theme/token. Không viết giá trị màu trực tiếp trong control.
 - **Có trạng thái rỗng, đang tải và lỗi.** Không để bảng trống không thông báo; khi đang tải hiển thị placeholder hoặc tiến trình, khi lỗi hiển thị lý do và cách xử lý tiếp.
@@ -57,6 +58,7 @@ Quy tắc chữ: tên cột và nội dung dùng cùng hệ font của ứng d�
 - **Lưu trạng thái:** lưu chiều rộng cột theo người dùng hoặc theo từng màn hình; khi mở lại phải khôi phục. Nếu dữ liệu hoặc danh sách cột thay đổi, giá trị không hợp lệ thì tự quay về mặc định.
 - **Hiển thị trong lúc kéo:** không lag, không làm nhảy bố cục ngoài bảng; các cột bên phải dịch chuyển mượt. Chỉ hiện thanh cuộn ngang khi tổng chiều rộng cột thực sự vượt quá chiều rộng khả dụng của bảng; khi thu hẹp lại mà vừa đủ thì thanh cuộn tự ẩn.
 - **Tràn chiều ngang:** cho phép kéo cột rộng hơn bảng. Nếu tổng chiều rộng các cột lớn hơn chiều rộng vùng hiển thị, bật thanh cuộn ngang thay vì ép cột hoặc cắt nội dung. Thanh cuộn ngang dùng chung hàng cuộn với dữ liệu, header cuộn đồng bộ với các dòng. Vùng cuộn phải chừa chỗ cho thanh cuộn dọc để thanh cuộn ngang không đè lên cột cuối.
+- **Cuộn ngang bằng chuột/touchpad:** ngoài thanh cuộn ngang và kéo thanh cuộn, hỗ trợ 3 thao tác: (1) giữ Shift + lăn con lăn dọc để cuộn ngang, (2) nghiêng con lăn ngang của chuột, (3) vuốt ngang 2 ngón trên touchpad. Mỗi nấc con lăn cuộn khoảng 48px, tỉ lệ theo delta để touchpad cuộn mượt. Khi không còn nội dung để cuộn ngang (`ScrollableWidth` = 0) thì thao tác không làm gì và không chặn cuộn dọc. Trong WPF, `ScrollViewer` không tự xử lý `WM_MOUSEHWHEEL`, nên phải bắt sự kiện ở tầng control: dùng attached behavior `b:HorizontalScroll.IsEnabled="True"` (file `Behaviors/HorizontalScroll.cs`) gắn cho `ZidimiDataGrid`/`ZidimiListView` có bật cuộn ngang (header cuộn cùng dữ liệu); behavior tìm `ScrollViewer` bên trong, bắt `PreviewMouseWheel` khi giữ Shift và hook `WM_MOUSEHWHEEL` qua `HwndSource` khi con trỏ đang ở trên control. Không gắn behavior cho danh sách đang tắt thanh cuộn ngang (`HorizontalScrollBarVisibility="Disabled"`).
 - **Bàn phím và trợ năng:** cho phép điều chỉnh độ rộng bằng bàn phím nếu nền tảng hỗ trợ; thông báo kích thước hiện tại cho trình đọc màn hình khi cần.
 
 ### 3.3. Thay đổi thứ tự cột (reorder)
@@ -96,6 +98,8 @@ Quy tắc chữ: tên cột và nội dung dùng cùng hệ font của ứng d�
 ## 4. ListView và danh sách
 
 - Dùng cho danh sách một chiều, danh sách kiểm tra, danh sách card hoặc điều hướng, không dùng thay bảng nhiều cột có header.
+- Danh sách có nội dung rộng hơn khung phải cho cuộn ngang: đặt `ScrollViewer.HorizontalScrollBarVisibility="Auto"` (mặc định `ZidimiListView` của SDK là `Disabled`) và gắn `b:HorizontalScroll.IsEnabled="True"` để cuộn ngang bằng Shift + con lăn, nghiêng con lăn hoặc vuốt ngang touchpad. Chỉ gắn behavior khi hàng tiêu đề (nếu có) cuộn ngang đồng bộ với dữ liệu, ví dụ header nằm trong `DataGrid` hoặc danh sách không có header riêng.
+- Danh sách có hàng tiêu đề riêng đặt ngoài control (như danh sách tệp trong Schedule và Torrent) thì giữ `ScrollViewer.HorizontalScrollBarVisibility="Disabled"`, cắt tên dài bằng ellipsis và **không** gắn `b:HorizontalScroll.IsEnabled`, vì cuộn ngang sẽ làm dữ liệu lệch khỏi tiêu đề. Muốn bật cuộn ngang cho loại danh sách này thì phải đưa header vào cùng vùng cuộn trước.
 - Mỗi mục là một hàng cao 26-34 tuỳ loại: điều hướng gọn hơn, danh sách nội dung cao hơn. Hover và selected đổi nền nhẹ; selected có thể đậm chữ hơn.
 - Danh sách card/khung có bo góc từng mục, khoảng cách nhỏ giữa các mục; danh sách phẳng dùng đường kẻ ngang giữa các mục.
 - Danh sách kiểm tra: checkbox bên trái, tên co giãn, thông tin phụ (loại, dung lượng) bên phải và nhỏ hơn; không cần cột cố định nhưng phải thẳng hàng giữa header và dòng nếu có header.
@@ -126,7 +130,7 @@ Quy tắc chữ: tên cột và nội dung dùng cùng hệ font của ứng d�
 
 1. Header 28-30px, chữ 11.5 SemiBold, chỉ kẻ dưới; dòng 34px, chữ 12px, kẻ dưới; không kẻ dọc, không zebra.
 2. Cột tên co giãn (`*` hoặc min-width hợp lý); cột số/ngày có bề rộng cố định và canh phải; cột trạng thái có chữ đi kèm màu.
-3. Resize cột: kéo được đường phân cách, có min-width, double-click auto-fit, không resize chiều cao dòng, lưu chiều rộng. Khi tổng chiều rộng cột vượt chiều rộng bảng phải hiện thanh cuộn ngang (`HorizontalScrollBarVisibility=Auto` với WPF, `ScrollBars=Both` hoặc tự động với WinForms), header cuộn ngang đồng bộ với dữ liệu, không cắt cột và không ép cột dưới `MinWidth`.
+3. Resize cột: kéo được đường phân cách, có min-width, double-click auto-fit, không resize chiều cao dòng, lưu chiều rộng. Khi tổng chiều rộng cột vượt chiều rộng bảng phải hiện thanh cuộn ngang (`HorizontalScrollBarVisibility=Auto` với WPF, `ScrollBars=Both` hoặc tự động với WinForms), header cuộn ngang đồng bộ với dữ liệu, không cắt cột và không ép cột dưới `MinWidth`. Cuộn ngang được bằng chuột/touchpad: Shift + con lăn dọc, nghiêng con lăn ngang và vuốt ngang touchpad (WPF gắn `b:HorizontalScroll.IsEnabled="True"` cho DataGrid/ListView).
 4. Reorder cột: kéo thả header có chỉ báo vị trí, khóa cột checkbox/hành động, binding theo khoá cột, lưu thứ tự.
 5. Sort: click header đổi hướng, có chỉ báo, không xung đột với reorder, lưu hoặc reset được.
 6. Ẩn/hiện cột: có menu chọn cột, giữ tối thiểu một cột, lưu trạng thái, có "Đặt lại cột".

@@ -4,7 +4,29 @@ public enum FileConflictAction
 {
     AutoRename,
     Overwrite,
-    Skip
+    Skip,
+    Ask
+}
+
+public enum PreDownloadAction
+{
+    ShowFileInfo,
+    AskWhereToSave,
+    DownloadNow
+}
+
+public enum ProgressWindowMode
+{
+    Normal,
+    Minimized,
+    Hidden
+}
+
+public enum UpdateMode
+{
+    Notify,
+    AutoInstall,
+    None
 }
 
 public enum ProxyType
@@ -55,11 +77,19 @@ public sealed class AppSettings
     public bool PlaySoundOnComplete { get; set; } = true;
     public bool MonitorClipboard { get; set; } = true;
     public bool AutoOpenAddDialogOnClipboard { get; set; } = true;
+    public bool ShowDropBox { get; set; }
+
+    // File types
+    public string ClipboardExcludedSites { get; set; } = string.Empty;
 
     // Downloads
     public FileConflictAction ConflictAction { get; set; } = FileConflictAction.AutoRename;
     public bool AutoStartDownloads { get; set; } = true;
     public bool DeletePartialOnRemove { get; set; } = true;
+    public PreDownloadAction PreDownloadAction { get; set; } = PreDownloadAction.ShowFileInfo;
+    public ProgressWindowMode ProgressWindowMode { get; set; } = ProgressWindowMode.Normal;
+    public bool ShowCompleteWindowOnComplete { get; set; } = true;
+    public bool KeepServerTimestamp { get; set; }
     public bool OrganizeByCategoryFolders { get; set; }
 
     // Category folder overrides
@@ -70,6 +100,7 @@ public sealed class AppSettings
     public string? ArchivesFolder { get; set; }
     public string? ImagesFolder { get; set; }
     public string? TorrentFolder { get; set; }
+    public string TempFolder { get; set; } = string.Empty;
 
     public string? LastGrabberUrl { get; set; }
 
@@ -98,6 +129,9 @@ public sealed class AppSettings
     public string ScheduleStartTime { get; set; } = "08:00";
     public string ScheduleEndTime { get; set; } = "18:00";
     public int ScheduledSpeedLimitKBps { get; set; } = 1024;
+    public int HighBandwidthLimitKBps { get; set; }
+    public int MediumBandwidthLimitKBps { get; set; } = 2048;
+    public int LowBandwidthLimitKBps { get; set; } = 512;
 
     // Proxy
     public ProxyType ProxyType { get; set; } = ProxyType.Direct;
@@ -106,6 +140,8 @@ public sealed class AppSettings
     public string ProxyUsername { get; set; } = string.Empty;
     public string ProxyPassword { get; set; } = string.Empty;
     public bool BypassProxyForLocal { get; set; } = true;
+    public string ProxyBypassList { get; set; } = string.Empty;
+    public bool CaptureLinksFromBrowser { get; set; } = true;
 
     // Automation
     public CompletionAction ActionOnAllCompleted { get; set; } = CompletionAction.None;
@@ -114,6 +150,9 @@ public sealed class AppSettings
     public bool EnableAntivirusScan { get; set; }
     public string AntivirusProgramPath { get; set; } = string.Empty;
     public string AntivirusArguments { get; set; } = "\"{file}\"";
+    public bool PreventSleep { get; set; }
+    public bool EnableLogging { get; set; }
+    public UpdateMode UpdateMode { get; set; } = UpdateMode.Notify;
 
     // Site logins (per-site credentials applied automatically)
     public List<SiteCredential> SiteLogins { get; set; } = [];
@@ -132,6 +171,7 @@ public sealed class AppSettings
     // Notifications
     public bool NotifyOnError { get; set; } = true;
     public bool NotifyUntilExit { get; set; }
+    public bool DoNotDisturbFullScreen { get; set; }
 
     // Appearance & Shell
     public ThemeMode ThemeMode { get; set; } = ThemeMode.Auto;

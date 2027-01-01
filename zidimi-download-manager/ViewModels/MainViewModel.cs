@@ -764,6 +764,24 @@ public sealed class MainViewModel : ViewModelBase
             ItemCompleted?.Invoke(this, model);
             CheckQueueFinished(model.Queue);
 
+            if (_settings.Settings.NotifyOnComplete)
+            {
+                var item = Items.FirstOrDefault(i => i.Model == model);
+                if (item is not null)
+                {
+                    var summary = model.TotalBytes > 0 ? $"{model.FileName} · {Format.Bytes(model.TotalBytes)}" : model.FileName;
+                    ShowToast(
+                        _loc["Toast.Completed"],
+                        summary,
+                        "Icon.Status.CheckCircle.Outline",
+                        "SuccessBrush",
+                        actionText: _loc["Item.OpenFile"],
+                        action: () => OpenFile(item),
+                        secondaryText: _loc["Item.OpenFolder"],
+                        secondaryAction: () => OpenFolder(item));
+                }
+            }
+
             if (model.ExitAppOnComplete)
             {
                 Application.Current.Shutdown();
@@ -788,8 +806,25 @@ public sealed class MainViewModel : ViewModelBase
         });
     }
 
-    private void OnEngineItemFailed(object? sender, DownloadItem model) =>
-        ShowToast(model.FileName, _loc["Status.Failed"], "Icon.Status.CloseCircle.Outline", "DangerBrush");
+    private void OnEngineItemFailed(object? sender, DownloadItem model)
+    {
+        var item = Items.FirstOrDefault(i => i.Model == model);
+        ShowToast(
+            model.FileName,
+            _loc["Toast.Failed"],
+            "Icon.Status.CloseCircle.Outline",
+            "DangerBrush",
+            actionText: _loc["Toast.GetNewLink"],
+            action: () =>
+            {
+                if (item is not null)
+                {
+                    RefreshLinkRequested?.Invoke(this, item);
+                }
+            });
+    }
+
+    public event EventHandler<DownloadItemViewModel>? RefreshLinkRequested;
 
     private void OnEngineAllCompleted(object? sender, EventArgs e)
     {
@@ -974,7 +1009,7 @@ public sealed class MainViewModel : ViewModelBase
         settings.EnableSpeedLimit = !settings.EnableSpeedLimit;
         if (settings.EnableSpeedLimit && settings.SpeedLimitKBps <= 0)
         {
-            settings.SpeedLimitKBps = MediumSpeedLimitKBps;
+            settings.SpeedLimitKBps = settings.MediumBandwidthLimitKBps;
         }
 
         _engine.ApplySpeedLimitKBps(settings.EnableSpeedLimit ? settings.SpeedLimitKBps : 0);
@@ -1340,8 +1375,21 @@ public sealed class MainViewModel : ViewModelBase
 
     // ------------------------------------------------------------ bandwidth mode (Cao / Vừa / Chậm)
 
-    private const int MediumSpeedLimitKBps = 2048;
-    private const int LowSpeedLimitKBps = 512;
+    public bool MonitorClipboard
+    {
+        get => _settings.Settings.MonitorClipboard;
+        set
+        {
+            if (_settings.Settings.MonitorClipboard == value)
+            {
+                return;
+            }
+
+            _settings.Settings.MonitorClipboard = value;
+            _ = _settings.SaveAsync();
+            OnPropertyChanged();
+        }
+    }
 
     public bool IsHighBandwidth
     {
@@ -1351,13 +1399,13 @@ public sealed class MainViewModel : ViewModelBase
 
     public bool IsMediumBandwidth
     {
-        get => _settings.Settings.EnableSpeedLimit && _settings.Settings.SpeedLimitKBps == MediumSpeedLimitKBps;
+        get => _settings.Settings.EnableSpeedLimit && _settings.Settings.SpeedLimitKBps == _settings.Settings.MediumBandwidthLimitKBps;
         set { if (value) SetBandwidthMode(BandwidthMode.Medium); }
     }
 
     public bool IsLowBandwidth
     {
-        get => _settings.Settings.EnableSpeedLimit && _settings.Settings.SpeedLimitKBps > 0 && _settings.Settings.SpeedLimitKBps != MediumSpeedLimitKBps;
+        get => _settings.Settings.EnableSpeedLimit && _settings.Settings.SpeedLimitKBps > 0 && _settings.Settings.SpeedLimitKBps != _settings.Settings.MediumBandwidthLimitKBps;
         set { if (value) SetBandwidthMode(BandwidthMode.Low); }
     }
 
@@ -1367,9 +1415,9 @@ public sealed class MainViewModel : ViewModelBase
         settings.EnableSpeedLimit = mode != BandwidthMode.High;
         settings.SpeedLimitKBps = mode switch
         {
-            BandwidthMode.Medium => MediumSpeedLimitKBps,
-            BandwidthMode.Low => LowSpeedLimitKBps,
-            _ => 0
+            BandwidthMode.Medium => settings.MediumBandwidthLimitKBps,
+            BandwidthMode.Low => settings.LowBandwidthLimitKBps,
+            _ => settings.HighBandwidthLimitKBps
         };
 
         _engine.ApplySpeedLimitKBps(settings.EnableSpeedLimit ? settings.SpeedLimitKBps : 0);
@@ -1553,14 +1601,24 @@ public sealed class MainViewModel : ViewModelBase
 
     // ------------------------------------------------------------ toast
 
-    internal void ShowToast(string title, string message, string iconKey, string brushKey)
+    internal void ShowToast(
+        string title,
+        string message,
+        string iconKey,
+        string brushKey,
+        string? actionText = null,
+        Action? action = null,
+        string? secondaryText = null,
+        Action? secondaryAction = null)
     {
         var card = new Views.ToastCard
         {
             ToastTitle = title,
             ToastMessage = message,
             ToastIconKey = iconKey,
-            ToastBrushKey = brushKey
+            ToastBrushKey = brushKey,
+            ToastActionText = actionText ?? string.Empty,
+            ToastSecondaryActionText = secondaryText ?? string.Empty
         };
 
         // Anchor inside the app window (not the desktop) so toasts always live
@@ -1571,5 +1629,7 @@ public sealed class MainViewModel : ViewModelBase
             placementTarget: Application.Current?.MainWindow);
 
         card.CloseRequested += (_, _) => toast.Close();
+        card.ActionRequested += (_, _) => { toast.Close(); action?.Invoke(); };
+        card.SecondaryActionRequested += (_, _) => { toast.Close(); secondaryAction?.Invoke(); };
     }
 }

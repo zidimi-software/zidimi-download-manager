@@ -33,7 +33,7 @@ public partial class PropertiesWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWind
         SourceBox.Text = model.SourceUrl ?? string.Empty;
         FolderBox.Text = model.FolderPath;
         UserBox.Text = model.Username ?? string.Empty;
-        PassBox.Text = model.Password ?? string.Empty;
+        PassBox.Password = model.Password ?? string.Empty;
         NoteBox.Text = model.Note ?? string.Empty;
     }
 
@@ -88,7 +88,7 @@ public partial class PropertiesWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWind
         }
 
         model.Username = string.IsNullOrWhiteSpace(UserBox.Text) ? null : UserBox.Text.Trim();
-        model.Password = string.IsNullOrWhiteSpace(PassBox.Text) ? null : PassBox.Text;
+        model.Password = string.IsNullOrWhiteSpace(PassBox.Password) ? null : PassBox.Password;
         model.Note = string.IsNullOrWhiteSpace(NoteBox.Text) ? null : NoteBox.Text.Trim();
         _save();
         Close();

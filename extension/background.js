@@ -199,6 +199,7 @@ function makeMenus() {
     chrome.contextMenus.create({ id: 'zidimi-all', parentId: 'zidimi-root', title: chrome.i18n.getMessage('menuAllLinks'), contexts: ['page', 'frame'] });
     chrome.contextMenus.create({ id: 'zidimi-media', parentId: 'zidimi-root', title: chrome.i18n.getMessage('menuMedia'), contexts: ['video', 'audio', 'image'] });
     chrome.contextMenus.create({ id: 'zidimi-page', parentId: 'zidimi-root', title: chrome.i18n.getMessage('menuPage'), contexts: ['page'] });
+    chrome.contextMenus.create({ id: 'zidimi-night', parentId: 'zidimi-root', title: chrome.i18n.getMessage('menuNight'), contexts: ['all'] });
     chrome.contextMenus.create({ id: 'zidimi-sep', parentId: 'zidimi-root', type: 'separator', contexts: ['all'] });
     chrome.contextMenus.create({ id: 'zidimi-off', parentId: 'zidimi-root', title: chrome.i18n.getMessage('menuDisableSite'), contexts: ['all'] });
   });
@@ -271,7 +272,13 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     return;
   }
 
-  await sendToZidimi({ type: 'add', url, referrer, pageUrl: info.pageUrl || null }, tabId);
+  const queue = info.menuItemId === 'zidimi-night' ? 'night' : null;
+  const message = { type: 'add', url, referrer, pageUrl: info.pageUrl || null };
+  if (queue) {
+    message.queue = queue;
+  }
+
+  await sendToZidimi(message, tabId);
 });
 
 // ---------------------------------------------------------- media sniffer

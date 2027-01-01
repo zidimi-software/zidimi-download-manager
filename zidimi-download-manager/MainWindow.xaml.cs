@@ -182,6 +182,8 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
             }
         };
 
+        viewModel.RefreshLinkRequested += (_, item) => OpenRefreshLink(item);
+
         viewModel.InfoRequested += (_, item) =>
         {
             if (item is not null)
@@ -201,18 +203,99 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
         AboutLicenseText.Text =
             $"{_localization["Dialogs.About.License"]}   ·   {_localization["Dialogs.About.BuiltWith"]}";
 
-        InputBindings.Add(new KeyBinding(
-            new Zidimi.Core.Commands.RelayCommand(() => OnAddTorrentClick(this, new RoutedEventArgs())),
-            Key.O,
-            ModifierKeys.Control));
-
         Activated += OnWindowActivated;
+
+        Loaded += (_, _) =>
+        {
+            if (_settings.Settings.ShowDropBox)
+            {
+                OnMiniBoxClick(this, new RoutedEventArgs());
+            }
+        };
     }
 
     private static string VersionText() =>
         typeof(MainWindow).Assembly.GetName().Version is { } version
             ? $"{version.Major}.{version.Minor}.{version.Build}"
             : "1.0.0";
+
+    private void OnPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase or ComboBox or PasswordBox)
+        {
+            return;
+        }
+
+        var ctrl = (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control;
+        var alt = (Keyboard.Modifiers & ModifierKeys.Alt) == ModifierKeys.Alt;
+        var item = _viewModel.SelectedItem;
+
+        if (!ctrl && !alt && e.Key == Key.Space && item is not null)
+        {
+            if (item.CanPauseOrResume)
+            {
+                _viewModel.PauseResumeCommand.Execute(item);
+            }
+            e.Handled = true;
+        }
+        else if (!ctrl && !alt && e.Key == Key.Enter && item is not null)
+        {
+            _viewModel.OpenFileCommand.Execute(item);
+            e.Handled = true;
+        }
+        else if (!ctrl && !alt && e.Key == Key.F2)
+        {
+            OnRowRenameClick(this, new RoutedEventArgs());
+            e.Handled = true;
+        }
+        else if (alt && e.SystemKey == Key.Enter)
+        {
+            OpenPropertiesRow();
+            e.Handled = true;
+        }
+        else if (ctrl && e.Key == Key.C && item is not null)
+        {
+            _viewModel.CopyLinkCommand.Execute(item);
+            e.Handled = true;
+        }
+        else if (ctrl && e.Key == Key.V)
+        {
+            _viewModel.PasteFromClipboardCommand.Execute(null);
+            e.Handled = true;
+        }
+        else if (ctrl && e.Key == Key.O)
+        {
+            OnAddTorrentClick(this, new RoutedEventArgs());
+            e.Handled = true;
+        }
+        else if (ctrl && e.Key == Key.OemComma)
+        {
+            OpenSettingsDialog();
+            e.Handled = true;
+        }
+    }
+
+    private void OpenPropertiesRow()
+    {
+        if (_viewModel.SelectedItem is { } row)
+        {
+            OpenProperties(row);
+        }
+    }
+
+    private void OnInstallExtensionClick(object sender, RoutedEventArgs e)
+    {
+        var (ok, detail) = NativeHostRegistry.Install();
+        var title = _localization["Menu.InstallExtension"];
+        if (ok)
+        {
+            _viewModel.ShowToast(title, detail, "Icon.Status.CheckCircle.Outline", "SuccessBrush");
+        }
+        else
+        {
+            _viewModel.ShowToast(title, detail, "Icon.Status.Warning", "DangerBrush");
+        }
+    }
 
     // ------------------------------------------------------------ add download
 
@@ -312,7 +395,8 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
 
     private void ShowCompleteWindow(DownloadItem model)
     {
-        if (!model.ShowCompleteWindow || _settings.Settings.SuppressCompleteDialog)
+        if (!model.ShowCompleteWindow || _settings.Settings.SuppressCompleteDialog ||
+            !_settings.Settings.ShowCompleteWindowOnComplete)
         {
             return;
         }
@@ -554,7 +638,7 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
 
     private void OnRowPropertiesClick(object sender, RoutedEventArgs e)
     {
-        if (RowFrom(sender) is { } row)
+        if ((RowFrom(sender) ?? _viewModel.SelectedItem) is { } row)
         {
             OpenProperties(row);
         }
@@ -661,7 +745,7 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
 
     private void OnRowRenameClick(object sender, RoutedEventArgs e)
     {
-        if (RowFrom(sender) is not { } row)
+        if ((RowFrom(sender) ?? _viewModel.SelectedItem) is not { } row)
         {
             return;
         }
@@ -823,6 +907,33 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
 
     private void OnExtensionsCloseClick(object sender, RoutedEventArgs e) =>
         CloseDialog(ExtensionsDialog);
+
+    private void OnExtensionsRegisterClick(object sender, RoutedEventArgs e)
+    {
+        var (ok, detail) = NativeHostRegistry.Install();
+        ExtensionsStatusText.Text = ok
+            ? _localization.Get("Dialogs.Settings.Browser.RegisterNativeHostSuccess", detail)
+            : _localization.Get("Dialogs.Settings.Browser.RegisterNativeHostError", detail);
+    }
+
+    private void OnExtensionsOpenFolderClick(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var baseDir = AppContext.BaseDirectory;
+            var candidates = new[]
+            {
+                Path.Combine(baseDir, "extension"),
+                Path.GetFullPath(Path.Combine(baseDir, "..", "..", "..", "..", "extension"))
+            };
+            var folder = candidates.FirstOrDefault(Directory.Exists) ?? baseDir;
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"\"{folder}\"") { UseShellExecute = true });
+        }
+        catch
+        {
+            // Explorer is optional; ignore launch failures.
+        }
+    }
 
     // ------------------------------------------------------------ clipboard monitor
 

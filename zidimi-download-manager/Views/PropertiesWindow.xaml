@@ -80,7 +80,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Password}" />
-                    <z:ZidimiTextBox Grid.Column="2" x:Name="PassBox" />
+                    <z:ZidimiPasswordBox Grid.Column="2" x:Name="PassBox" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>

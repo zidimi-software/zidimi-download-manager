@@ -58,6 +58,10 @@ public sealed class InteropRequest
     /// <summary>Quality picked in the extension popup ("1080p", "720p", "480p" or "audio").</summary>
     [JsonPropertyName("quality")]
     public string? Quality { get; set; }
+
+    /// <summary>Optional queue id (for example "night").</summary>
+    [JsonPropertyName("queue")]
+    public string? Queue { get; set; }
 }
 
 public sealed class InteropResponse

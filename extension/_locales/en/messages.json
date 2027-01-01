@@ -346,5 +346,8 @@
   },
   "openAppFail": {
     "message": "Couldn't open Zidimi. Start it from the Start menu, then try again."
+  },
+  "menuNight": {
+    "message": "Add to night queue"
   }
 }

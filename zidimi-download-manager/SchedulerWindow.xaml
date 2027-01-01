@@ -110,7 +110,16 @@
                             <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day6}" IsChecked="{Binding Day6, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
                             <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.Day7}" IsChecked="{Binding Day7, Mode=TwoWay}" Margin="{StaticResource Design.Margin.LabelStart}" />
                         </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.Retry}" Width="92" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                            <z:ZidimiTextBox Text="{Binding RetryCount, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.RetryUnit}" FontSize="{StaticResource Design.Font.Size.Nav}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.InlineStart}" />
+                        </StackPanel>
                         <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.AutoSort}" IsChecked="{Binding AutoSort, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
+                        <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.OpenWhenDone}" IsChecked="{Binding OpenFileWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
+                        <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.DisconnectWhenDone}" IsChecked="{Binding DisconnectWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
                             <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AfterAction}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Width="130" />
@@ -125,25 +134,11 @@
                                 <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Scheduler.AfterAction.Sound}" />
                             </z:ZidimiComboBox>
                         </StackPanel>
-                        <z:ZidimiTextBox Text="{Binding AfterCommand, UpdateSourceTrigger=PropertyChanged}" Margin="{StaticResource Design.Margin.RowBottom}"
-                                 ToolTip="{DynamicResource Lng.Dialogs.Scheduler.AfterCommandHint}" />
-                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.Retry}" Width="92" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                            <z:ZidimiTextBox Text="{Binding RetryCount, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.RetryUnit}" FontSize="{StaticResource Design.Font.Size.Nav}"
-                                       Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.InlineStart}" />
-                        </StackPanel>
-                        <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.OpenWhenDone}" IsChecked="{Binding OpenFileWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
-                        <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.DisconnectWhenDone}" IsChecked="{Binding DisconnectWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
-                        <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.ExitWhenDone}" IsChecked="{Binding ExitAppWhenDone, Mode=TwoWay}" Margin="{StaticResource Design.Margin.RowBottom}" />
-                        <StackPanel Orientation="Horizontal" Margin="{StaticResource Design.Margin.RowBottom}">
-                            <z:ZidimiCheckBox Content="{DynamicResource Lng.Dialogs.Scheduler.WhenDone}" IsChecked="{Binding ShutdownWhenDone, Mode=TwoWay}" VerticalAlignment="Center" />
-                            <z:ZidimiComboBox Width="150" Margin="{StaticResource Design.Margin.LabelStart}" SelectedIndex="{Binding ShutdownModeIndex, Mode=TwoWay}">
-                                <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeSleep}" />
-                                <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeShutdown}" />
-                                <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeHibernate}" />
-                            </z:ZidimiComboBox>
+                        <StackPanel Margin="{StaticResource Design.Margin.RowBottom}" Visibility="{Binding IsRunCommandSelected, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{DynamicResource Lng.Dialogs.Scheduler.AfterCommand}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="{StaticResource Design.Margin.Bottom4}" />
+                            <z:ZidimiTextBox Text="{Binding AfterCommand, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="{DynamicResource Lng.Dialogs.Scheduler.AfterCommandHint}" />
                         </StackPanel>
                     </StackPanel>
 

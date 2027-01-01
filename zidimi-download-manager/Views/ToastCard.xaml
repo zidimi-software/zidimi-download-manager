@@ -59,6 +59,19 @@
                        Foreground="{DynamicResource TextPrimaryBrush}"
                        Margin="{StaticResource Design.Margin.Top8}"
                        TextWrapping="Wrap" />
+            <StackPanel x:Name="ActionRow" Orientation="Horizontal" Margin="{StaticResource Design.Margin.Top10}"
+                        Visibility="{Binding ToastActionVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Height="26" Padding="{StaticResource Design.Padding.Small}"
+                        FontSize="{StaticResource Design.Font.Size.Small}"
+                        Content="{Binding ToastActionText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Visibility="{Binding ToastActionVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Click="OnActionClick" />
+                <z:ZidimiButton Content="{Binding ToastSecondaryActionText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Margin="{StaticResource Design.Margin.InlineStart}" Height="26" Padding="{StaticResource Design.Padding.Small}"
+                        FontSize="{StaticResource Design.Font.Size.Small}"
+                        Visibility="{Binding ToastSecondaryActionVisibility, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                        Click="OnSecondaryActionClick" />
+            </StackPanel>
         </StackPanel>
     </Border>
 </UserControl>

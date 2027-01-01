@@ -152,6 +152,8 @@ AddVideo=Thêm video…
 AddTorrent=Thêm torrent…
 CheckSha=Kiểm tra SHA-256…
 CreateQueue=Tạo hàng đợi…
+ToggleSort=Đảo chiều sắp xếp
+InstallExtension=Cài tiện ích trình duyệt…
 [Columns]
 Name=Tên tệp
 Size=Cỡ
@@ -415,6 +417,55 @@ Browser.RegisterNativeHostHint=Cài host cho Chrome, Edge, Chromium, Brave, Viva
 Browser.RegisterNativeHostButton=Cài cho trình duyệt
 Browser.RegisterNativeHostSuccess=Đã cài native host cho Chrome, Edge, Chromium, Brave, Vivaldi, Opera và Firefox ({0}).
 Browser.RegisterNativeHostError=Không cài được native host: {0}
+ShowDropBox=Hiện ô thả liên kết
+ShowDropBox.Hint=Ô nhỏ nổi trên màn hình
+ExcludedSites=Không bắt từ các trang
+ExcludedSites.Hint=Mỗi mẫu cách nhau bằng dấu cách
+TempFolder=Thư mục tạm
+TempFolder.Hint=Nơi ghép các đoạn đang tải
+PreDownload=Trước khi tải
+PreDownload.Hint=Khi bắt đầu một tệp mới
+PreDownload.ShowInfo=Hiện thông tin tệp
+PreDownload.AskFolder=Hỏi nơi lưu
+PreDownload.DownloadNow=Tải ngay
+ProgressWindow=Cửa sổ tiến trình
+ProgressWindow.Hint=Khi bắt đầu một tệp mới
+ProgressWindow.Normal=Hiện bình thường
+ProgressWindow.Minimized=Thu nhỏ
+ProgressWindow.Hidden=Không hiện
+ShowCompleteWindowOnComplete=Cửa sổ tải xong
+ShowCompleteWindowOnComplete.Hint=Mở cửa sổ tải xong khi tải hoàn tất
+KeepServerTimestamp=Giữ ngày giờ của máy chủ
+KeepServerTimestamp.Hint=Dùng ngày giờ tệp do máy chủ gửi
+ConflictAction.Ask=Hỏi tôi
+BandwidthLevels.High=Cao
+BandwidthLevels.High.Hint=0 nghĩa là không giới hạn (KB/s)
+BandwidthLevels.Medium=Vừa
+BandwidthLevels.Medium.Hint=Vừa tải vừa duyệt web
+BandwidthLevels.Low=Chậm
+BandwidthLevels.Low.Hint=Đang họp trực tuyến
+ProxyBypassList=Địa chỉ khác không qua proxy
+ProxyBypassList.Hint=Cách nhau bằng dấu cách
+CaptureLinks=Bắt liên kết từ trình duyệt
+CaptureLinks.Hint=Giữ Alt khi bấm để trình duyệt tự tải
+BitTorrent.SetDefault=Đặt Zidimi làm mặc định
+BitTorrent.SetDefault.Hint=Mở tệp .torrent và magnet
+BitTorrent.SetDefaultButton=Đặt làm mặc định
+Notifications.DoNotDisturb=Không làm phiền khi toàn màn hình
+Notifications.DoNotDisturb.Hint=Ẩn thông báo khi có ứng dụng toàn màn hình
+PreventSleep=Không cho máy ngủ khi đang tải
+PreventSleep.Hint=Màn hình vẫn có thể tắt
+Logging=Ghi nhật ký
+Logging.Hint=Dùng khi cần báo lỗi
+UpdateMode=Cập nhật ứng dụng
+UpdateMode.Hint=Kiểm tra phiên bản mới
+UpdateMode.Notify=Báo tôi khi có bản mới
+UpdateMode.Auto=Tự cài
+UpdateMode.None=Không kiểm tra
+ExportImport=Xuất hoặc nhập cài đặt
+ExportImport.Hint=Chuyển cài đặt sang máy khác
+Export=Xuất…
+Import=Nhập…
 [Dialogs.About]
 Title=Giới thiệu
 Description=Trình quản lý tải xuống nhanh, hiện đại với tải phân đoạn HTTP đa luồng, hỗ trợ tiếp tục và giao diện xây dựng trên Zidimi SDK.
@@ -433,7 +484,11 @@ BrowserDescription=Cài tiện ích Zidimi cho trình duyệt hoặc dùng tùy 
 Supported=Hoạt động với Chrome, Edge, Firefox và các trình duyệt nền Chromium.
 InstallHint=Thiết lập: chạy host\install.ps1 trong thư mục ứng dụng, rồi nạp tiện ích trong thư mục extension vào trình duyệt (chrome://extensions → Load unpacked).
 Close=Đóng
-
+ExtensionFolder=Thư mục tiện ích
+ExtensionFolderHint=Nạp thư mục này trong trang tiện ích của trình duyệt
+Register=Đăng ký
+OpenFolder=Mở thư mục
+Steps=1. Đăng ký kết nối. 2. Bật chế độ nhà phát triển trong trình duyệt. 3. Nạp thư mục tiện ích.
 [Dialogs.Info]
 Title=Chi tiết tải xuống
 Url=Liên kết
@@ -653,6 +708,7 @@ Day4=T5
 Day5=T6
 Day6=T7
 Day7=CN
+AfterCommand=Lệnh cần chạy
 [Tray]
 Open=Mở Zidimi Download Manager
 Add=Thêm liên kết…
@@ -777,3 +833,9 @@ DropHint=Thả liên kết vào đây
 
 [Dialogs.Rename]
 Prompt=Tên tệp mới
+
+[Toast]
+
+Completed=Đã tải xong
+Failed=Không tải được
+GetNewLink=Lấy liên kết mới

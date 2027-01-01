@@ -3,16 +3,15 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:z="http://schemas.zidimi.com/wpf"
         Title="Zidimi"
-        Width="292" Height="202"
+        Width="260" Height="170"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
         WindowStartupLocation="Manual" MouseLeftButtonDown="OnDragWindow">
-    <!-- docs/ui_template/code/Mini.dc.html: mini status card + drop box for links -->
-    <Border Margin="16" Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource ControlLineBrush}"
-            BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Pill}">
-        <Grid Margin="12">
+    <!-- docs/ui_template/code/Mini.dc.html: flat 260x170 surface, 16px padding,
+         status card with download icon, dashed drop zone. -->
+    <Border Background="{DynamicResource SurfaceSecondaryBrush}" Padding="16">
+        <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
@@ -22,21 +21,29 @@
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock x:Name="SpeedText" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                        <TextBlock Grid.Column="2" x:Name="FilesText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" />
+                        <Border Grid.Column="0" Width="16" Height="16" CornerRadius="4" Background="{DynamicResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,8,0">
+                            <Path Data="{StaticResource ZIcon.Download}" Stroke="{DynamicResource OnAccentBrush}" StrokeThickness="1.4"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                  Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Grid.Column="1" x:Name="SpeedText" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" x:Name="FilesText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                     <z:ZidimiProgressBar x:Name="MiniProgress" Height="6" Minimum="0" Maximum="100" Margin="{StaticResource Design.Margin.Top8}" />
                 </StackPanel>
             </Border>
-            <Border Grid.Row="2" Margin="{StaticResource Design.Margin.SectionTop}" BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1.5"
-                    CornerRadius="{StaticResource Design.Radius.Large}" Background="{DynamicResource SurfaceBrush}" AllowDrop="True"
-                    DragOver="OnDropDragOver" Drop="OnDrop">
+            <Grid Grid.Row="1" Margin="{StaticResource Design.Margin.SectionTop}" Background="Transparent"
+                  AllowDrop="True" DragOver="OnDropDragOver" Drop="OnDrop">
+                <Rectangle Stroke="{DynamicResource ControlLineBrush}" StrokeThickness="1.5" StrokeDashArray="3 2"
+                           RadiusX="8" RadiusY="8"
+                           Fill="{DynamicResource SurfaceBrush}" />
                 <TextBlock x:Name="DropHint" Text="{DynamicResource Lng.Dialogs.Mini.DropHint}" FontSize="{StaticResource Design.Font.Size.Body}"
                            Foreground="{DynamicResource TextMutedBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-            </Border>
+            </Grid>
         </Grid>
     </Border>
 </Window>

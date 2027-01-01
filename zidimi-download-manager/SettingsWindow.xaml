@@ -276,6 +276,19 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ShowDropBox}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ShowDropBox.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding ShowDropBox, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MonitorClipboard}" Style="{StaticResource SettingsRowTitle}" />
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.MonitorClipboard.Hint}" Style="{StaticResource SettingsRowHint}" />
                                 </StackPanel>
@@ -335,6 +348,19 @@
                             </Grid>
                         </Border>
                         <z:ZidimiTextBox Height="58" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="{StaticResource Design.Font.Size.Small}" Padding="10,6" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Text="{Binding ClipboardExtensions, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="{StaticResource Design.Margin.Bottom8}" />
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ExcludedSites}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ExcludedSites.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <z:ZidimiTextBox Height="58" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="{StaticResource Design.Font.Size.Small}" Padding="10,6" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" Text="{Binding ClipboardExcludedSites, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="{StaticResource Design.Margin.Bottom8}" />
                     </StackPanel>
 
                     <!-- Page: SaveLocations -->
@@ -453,6 +479,20 @@
                                 <z:ZidimiButton Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseImagesFolderCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                             </Grid>
                         </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.TempFolder}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.TempFolder.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                    <TextBlock Text="{Binding TempFolderDisplay}" Style="{StaticResource SettingsRowHint}" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <z:ZidimiButton Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Content="{DynamicResource Lng.Dialogs.Settings.Change}" Command="{Binding BrowseTempFolderCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                            </Grid>
+                        </Border>
                     </StackPanel>
 
                     <!-- Page: Downloads -->
@@ -474,14 +514,75 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PreDownload}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PreDownload.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" SelectedValuePath="Tag" SelectedValue="{Binding PreDownloadAction, Mode=TwoWay}">
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:PreDownloadAction.ShowFileInfo}" Content="{DynamicResource Lng.Dialogs.Settings.PreDownload.ShowInfo}" />
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:PreDownloadAction.AskWhereToSave}" Content="{DynamicResource Lng.Dialogs.Settings.PreDownload.AskFolder}" />
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:PreDownloadAction.DownloadNow}" Content="{DynamicResource Lng.Dialogs.Settings.PreDownload.DownloadNow}" />
+                                </z:ZidimiComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProgressWindow}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProgressWindow.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" SelectedValuePath="Tag" SelectedValue="{Binding ProgressWindowMode, Mode=TwoWay}">
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:ProgressWindowMode.Normal}" Content="{DynamicResource Lng.Dialogs.Settings.ProgressWindow.Normal}" />
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:ProgressWindowMode.Minimized}" Content="{DynamicResource Lng.Dialogs.Settings.ProgressWindow.Minimized}" />
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:ProgressWindowMode.Hidden}" Content="{DynamicResource Lng.Dialogs.Settings.ProgressWindow.Hidden}" />
+                                </z:ZidimiComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ShowCompleteWindowOnComplete}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ShowCompleteWindowOnComplete.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding ShowCompleteWindowOnComplete, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ConflictAction}" Style="{StaticResource SettingsRowTitle}" />
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Hint}" Style="{StaticResource SettingsRowHint}" />
                                 </StackPanel>
                                 <z:ZidimiComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" SelectedValuePath="Tag" SelectedValue="{Binding ConflictAction, Mode=TwoWay}">
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:FileConflictAction.Ask}" Content="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Ask}" />
                                     <z:ZidimiComboBoxItem Tag="{x:Static models:FileConflictAction.AutoRename}" Content="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Rename}" />
                                     <z:ZidimiComboBoxItem Tag="{x:Static models:FileConflictAction.Overwrite}" Content="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Overwrite}" />
                                     <z:ZidimiComboBoxItem Tag="{x:Static models:FileConflictAction.Skip}" Content="{DynamicResource Lng.Dialogs.Settings.ConflictAction.Skip}" />
                                 </z:ZidimiComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.KeepServerTimestamp}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.KeepServerTimestamp.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding KeepServerTimestamp, Mode=TwoWay}" />
                             </Grid>
                         </Border>
                         <Border Style="{StaticResource SettingsRow}">
@@ -742,6 +843,45 @@
                                 <z:ZidimiTextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Text="{Binding ScheduledSpeedLimitKBps}" />
                             </Grid>
                         </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BandwidthLevels.High}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BandwidthLevels.High.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiTextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Text="{Binding HighBandwidthLimitKBps}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BandwidthLevels.Medium}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BandwidthLevels.Medium.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiTextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Text="{Binding MediumBandwidthLimitKBps}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BandwidthLevels.Low}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BandwidthLevels.Low.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiTextBox Grid.Column="1" Width="120" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Text="{Binding LowBandwidthLimitKBps}" />
+                            </Grid>
+                        </Border>
                     </StackPanel>
 
                     <!-- Page: Proxy -->
@@ -833,6 +973,19 @@
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BypassProxyForLocal}" Style="{StaticResource SettingsRowTitle}" />
                                 </StackPanel>
                                 <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding BypassProxyForLocal, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyBypassList}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ProxyBypassList.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiTextBox Grid.Column="1" Width="240" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Text="{Binding ProxyBypassList}" />
                             </Grid>
                         </Border>
                     </StackPanel>
@@ -938,6 +1091,19 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.CaptureLinks}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.CaptureLinks.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding CaptureLinksFromBrowser, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ClipboardExtensions}" Style="{StaticResource SettingsRowTitle}" />
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ClipboardExtensions.Hint}" Style="{StaticResource SettingsRowHint}" />
                                 </StackPanel>
@@ -971,6 +1137,19 @@
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.Enabled}" Style="{StaticResource SettingsRowTitle}" />
                                 </StackPanel>
                                 <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding TorrentEnabled, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.SetDefault}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.BitTorrent.SetDefault.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiButton Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Content="{DynamicResource Lng.Dialogs.Settings.BitTorrent.SetDefaultButton}" Command="{Binding SetDefaultTorrentCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                             </Grid>
                         </Border>
                         <Border Style="{StaticResource SettingsRow}">
@@ -1103,6 +1282,19 @@
                                 <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding NotifyUntilExit, Mode=TwoWay}" />
                             </Grid>
                         </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.DoNotDisturb}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Notifications.DoNotDisturb.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding DoNotDisturbFullScreen, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
                     </StackPanel>
 
                     <!-- Page: Advanced -->
@@ -1155,6 +1347,65 @@
                                     <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.AntivirusArguments}" Style="{StaticResource SettingsRowTitle}" />
                                 </StackPanel>
                                 <z:ZidimiTextBox Grid.Column="1" Width="300" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" Text="{Binding AntivirusArguments}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PreventSleep}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.PreventSleep.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding PreventSleep, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Logging}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.Logging.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiToggleSwitch Grid.Column="1" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" IsChecked="{Binding EnableLogging, Mode=TwoWay}" />
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.UpdateMode}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.UpdateMode.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <z:ZidimiComboBox Grid.Column="1" Width="200" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}" SelectedValuePath="Tag" SelectedValue="{Binding UpdateMode, Mode=TwoWay}">
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:UpdateMode.Notify}" Content="{DynamicResource Lng.Dialogs.Settings.UpdateMode.Notify}" />
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:UpdateMode.AutoInstall}" Content="{DynamicResource Lng.Dialogs.Settings.UpdateMode.Auto}" />
+                                    <z:ZidimiComboBoxItem Tag="{x:Static models:UpdateMode.None}" Content="{DynamicResource Lng.Dialogs.Settings.UpdateMode.None}" />
+                                </z:ZidimiComboBox>
+                            </Grid>
+                        </Border>
+                        <Border Style="{StaticResource SettingsRow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ExportImport}" Style="{StaticResource SettingsRowTitle}" />
+                                    <TextBlock Text="{DynamicResource Lng.Dialogs.Settings.ExportImport.Hint}" Style="{StaticResource SettingsRowHint}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.RowStart}">
+                                    <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.Settings.Export}" Command="{Binding ExportSettingsCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                                    <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.Settings.Import}" Command="{Binding ImportSettingsCommand}" Margin="{StaticResource Design.Margin.InlineStart}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                                </StackPanel>
                             </Grid>
                         </Border>
                     </StackPanel>

@@ -68,7 +68,19 @@ public sealed class QueueScheduleRow : ObservableObject
 
     public bool AutoSort { get => _autoSort; set => SetProperty(ref _autoSort, value); }
 
-    public int AfterActionIndex { get => _afterActionIndex; set => SetProperty(ref _afterActionIndex, Math.Clamp(value, 0, 7)); }
+    public int AfterActionIndex
+    {
+        get => _afterActionIndex;
+        set
+        {
+            if (SetProperty(ref _afterActionIndex, Math.Clamp(value, 0, 7)))
+            {
+                OnPropertyChanged(nameof(IsRunCommandSelected));
+            }
+        }
+    }
+
+    public bool IsRunCommandSelected => AfterActionIndex == (int)QueueAfterAction.RunCommand;
 
     public string AfterCommand { get => _afterCommand; set => SetProperty(ref _afterCommand, value); }
 

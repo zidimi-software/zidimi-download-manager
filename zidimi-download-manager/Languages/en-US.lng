@@ -152,6 +152,8 @@ AddVideo=Add video…
 AddTorrent=Add torrent…
 CheckSha=Check SHA-256…
 CreateQueue=Create queue…
+ToggleSort=Reverse sort order
+InstallExtension=Install browser extension…
 [Columns]
 Name=File name
 Size=Size
@@ -415,6 +417,55 @@ Browser.RegisterNativeHostHint=Install the host for Chrome, Edge, Chromium, Brav
 Browser.RegisterNativeHostButton=Install for browsers
 Browser.RegisterNativeHostSuccess=Native host installed for Chrome, Edge, Chromium, Brave, Vivaldi, Opera and Firefox ({0}).
 Browser.RegisterNativeHostError=Could not install native host: {0}
+ShowDropBox=Show drop box
+ShowDropBox.Hint=Small floating box on the desktop
+ExcludedSites=Never capture from these sites
+ExcludedSites.Hint=Separate patterns with spaces, for example *.update.microsoft.com
+TempFolder=Temp folder
+TempFolder.Hint=Where partial segments are joined
+PreDownload=Before download
+PreDownload.Hint=What Zidimi does when a link is added
+PreDownload.ShowInfo=Show file info
+PreDownload.AskFolder=Ask where to save
+PreDownload.DownloadNow=Download now
+ProgressWindow=Progress window
+ProgressWindow.Hint=When a new file starts
+ProgressWindow.Normal=Show normally
+ProgressWindow.Minimized=Minimized
+ProgressWindow.Hidden=Do not show
+ShowCompleteWindowOnComplete=Show completion window
+ShowCompleteWindowOnComplete.Hint=Open the completion window when a download finishes
+KeepServerTimestamp=Keep server timestamp
+KeepServerTimestamp.Hint=Apply the file date reported by the server
+ConflictAction.Ask=Ask me
+BandwidthLevels.High=High
+BandwidthLevels.High.Hint=0 means unlimited (KB/s)
+BandwidthLevels.Medium=Medium
+BandwidthLevels.Medium.Hint=Browse the web while downloading
+BandwidthLevels.Low=Low
+BandwidthLevels.Low.Hint=In an online meeting
+ProxyBypassList=Addresses that do not use the proxy
+ProxyBypassList.Hint=Separate addresses with spaces
+CaptureLinks=Capture links from browser
+CaptureLinks.Hint=Hold Alt and click a link to let the browser download it
+BitTorrent.SetDefault=Set Zidimi as default
+BitTorrent.SetDefault.Hint=Open .torrent files with Zidimi
+BitTorrent.SetDefaultButton=Set default
+Notifications.DoNotDisturb=Do not disturb in full screen
+Notifications.DoNotDisturb.Hint=Hide notifications while an app is full screen
+PreventSleep=Prevent sleep while downloading
+PreventSleep.Hint=The screen can still turn off
+Logging=Logging
+Logging.Hint=Use when reporting an error
+UpdateMode=App update
+UpdateMode.Hint=How Zidimi checks for new versions
+UpdateMode.Notify=Notify me when available
+UpdateMode.Auto=Install automatically
+UpdateMode.None=Do not check
+ExportImport=Export or import settings
+ExportImport.Hint=Move your settings to another computer
+Export=Export…
+Import=Import…
 [Dialogs.About]
 Title=About
 Description=Fast, modern download manager with HTTP segmentation, resume support, and UI built on Zidimi SDK.
@@ -433,7 +484,11 @@ BrowserDescription=Install the Zidimi browser extension or use "Download with Zi
 Supported=Works with Chrome, Edge, Firefox, and Chromium-based browsers.
 InstallHint=Setup: run host\install.ps1 in the application directory, then load the extension folder into your browser (chrome://extensions → Load unpacked).
 Close=Close
-
+ExtensionFolder=Extension folder
+ExtensionFolderHint=Load this folder in your browser's extensions page
+Register=Register
+OpenFolder=Open folder
+Steps=1. Register the connection. 2. Enable developer mode in the browser. 3. Load the extension folder.
 [Dialogs.Info]
 Title=Download Details
 Url=URL
@@ -653,6 +708,7 @@ Day4=Thu
 Day5=Fri
 Day6=Sat
 Day7=Sun
+AfterCommand=Command to run
 [Tray]
 Open=Open Zidimi Download Manager
 Add=Add link…
@@ -777,3 +833,8 @@ DropHint=Drop links here
 
 [Dialogs.Rename]
 Prompt=New file name
+
+[Toast]
+Completed=Download complete
+Failed=Could not finish the download
+GetNewLink=Get new link

@@ -346,5 +346,8 @@
   },
   "openAppFail": {
     "message": "Không mở được Zidimi. Hãy mở ứng dụng từ menu Start rồi thử lại."
+  },
+  "menuNight": {
+    "message": "Thêm vào hàng đợi ban đêm"
   }
 }

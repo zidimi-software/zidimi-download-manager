@@ -42,12 +42,17 @@ public sealed class SettingsViewModel : ObservableObject
         _playSoundOnComplete = current.PlaySoundOnComplete;
         _monitorClipboard = current.MonitorClipboard;
         _autoOpenAddDialogOnClipboard = current.AutoOpenAddDialogOnClipboard;
+        _showDropBox = current.ShowDropBox;
 
         // Downloads
         _downloadFolder = current.DownloadFolder;
         _conflictAction = current.ConflictAction;
         _autoStartDownloads = current.AutoStartDownloads;
         _deletePartialOnRemove = current.DeletePartialOnRemove;
+        _preDownloadAction = current.PreDownloadAction;
+        _progressWindowMode = current.ProgressWindowMode;
+        _showCompleteWindowOnComplete = current.ShowCompleteWindowOnComplete;
+        _keepServerTimestamp = current.KeepServerTimestamp;
 
         // Categories
         _organizeByCategoryFolders = current.OrganizeByCategoryFolders;
@@ -57,7 +62,9 @@ public sealed class SettingsViewModel : ObservableObject
         _programsFolder = current.ProgramsFolder ?? string.Empty;
         _archivesFolder = current.ArchivesFolder ?? string.Empty;
         _imagesFolder = current.ImagesFolder ?? string.Empty;
+        _tempFolder = current.TempFolder;
         _clipboardExtensions = current.ClipboardExtensions;
+        _clipboardExcludedSites = current.ClipboardExcludedSites;
 
         // Connection
         _maxConcurrent = current.MaxConcurrentDownloads;
@@ -77,6 +84,9 @@ public sealed class SettingsViewModel : ObservableObject
         _scheduleStartTime = current.ScheduleStartTime;
         _scheduleEndTime = current.ScheduleEndTime;
         _scheduledSpeedLimitKBps = current.ScheduledSpeedLimitKBps;
+        _highBandwidthLimitKBps = current.HighBandwidthLimitKBps;
+        _mediumBandwidthLimitKBps = current.MediumBandwidthLimitKBps;
+        _lowBandwidthLimitKBps = current.LowBandwidthLimitKBps;
 
         // Proxy
         _proxyType = current.ProxyType;
@@ -85,6 +95,8 @@ public sealed class SettingsViewModel : ObservableObject
         _proxyUsername = current.ProxyUsername;
         _proxyPassword = current.ProxyPassword;
         _bypassProxyForLocal = current.BypassProxyForLocal;
+        _proxyBypassList = current.ProxyBypassList;
+        _captureLinksFromBrowser = current.CaptureLinksFromBrowser;
 
         // Automation
         _actionOnAllCompleted = current.ActionOnAllCompleted;
@@ -92,6 +104,9 @@ public sealed class SettingsViewModel : ObservableObject
         _enableAntivirusScan = current.EnableAntivirusScan;
         _antivirusProgramPath = current.AntivirusProgramPath;
         _antivirusArguments = current.AntivirusArguments;
+        _preventSleep = current.PreventSleep;
+        _enableLogging = current.EnableLogging;
+        _updateMode = current.UpdateMode;
 
         // Appearance
         _themeMode = current.ThemeMode;
@@ -103,6 +118,7 @@ public sealed class SettingsViewModel : ObservableObject
         // Notifications
         _notifyOnError = current.NotifyOnError;
         _notifyUntilExit = current.NotifyUntilExit;
+        _doNotDisturbFullScreen = current.DoNotDisturbFullScreen;
 
         // BitTorrent
         _torrentEnabled = current.TorrentEnabled;
@@ -136,6 +152,10 @@ public sealed class SettingsViewModel : ObservableObject
         RemoveSiteLoginCommand = new RelayCommand<SiteLoginRow>(row => { if (row is not null) SiteLogins.Remove(row); });
         OpenExtensionFolderCommand = new RelayCommand(OpenExtensionFolder);
         InstallNativeHostCommand = new RelayCommand(InstallNativeHost);
+        BrowseTempFolderCommand = new RelayCommand(BrowseTempFolder);
+        SetDefaultTorrentCommand = new RelayCommand(SetDefaultTorrent);
+        ExportSettingsCommand = new RelayCommand(ExportSettings);
+        ImportSettingsCommand = new RelayCommand(ImportSettings);
     }
 
     private string _nativeHostStatus = string.Empty;
@@ -171,6 +191,7 @@ public sealed class SettingsViewModel : ObservableObject
     private bool _playSoundOnComplete;
     private bool _monitorClipboard;
     private bool _autoOpenAddDialogOnClipboard;
+    private bool _showDropBox;
 
     public bool StartWithWindows
     {
@@ -220,11 +241,21 @@ public sealed class SettingsViewModel : ObservableObject
         set => SetProperty(ref _autoOpenAddDialogOnClipboard, value);
     }
 
+    public bool ShowDropBox
+    {
+        get => _showDropBox;
+        set => SetProperty(ref _showDropBox, value);
+    }
+
     // Downloads
     private string _downloadFolder;
     private FileConflictAction _conflictAction;
     private bool _autoStartDownloads;
     private bool _deletePartialOnRemove;
+    private PreDownloadAction _preDownloadAction;
+    private ProgressWindowMode _progressWindowMode;
+    private bool _showCompleteWindowOnComplete;
+    private bool _keepServerTimestamp;
 
     public string DownloadFolder
     {
@@ -256,6 +287,30 @@ public sealed class SettingsViewModel : ObservableObject
         set => SetProperty(ref _deletePartialOnRemove, value);
     }
 
+    public PreDownloadAction PreDownloadAction
+    {
+        get => _preDownloadAction;
+        set => SetProperty(ref _preDownloadAction, value);
+    }
+
+    public ProgressWindowMode ProgressWindowMode
+    {
+        get => _progressWindowMode;
+        set => SetProperty(ref _progressWindowMode, value);
+    }
+
+    public bool ShowCompleteWindowOnComplete
+    {
+        get => _showCompleteWindowOnComplete;
+        set => SetProperty(ref _showCompleteWindowOnComplete, value);
+    }
+
+    public bool KeepServerTimestamp
+    {
+        get => _keepServerTimestamp;
+        set => SetProperty(ref _keepServerTimestamp, value);
+    }
+
     // Categories
     private bool _organizeByCategoryFolders;
     private string _videoFolder;
@@ -264,7 +319,9 @@ public sealed class SettingsViewModel : ObservableObject
     private string _programsFolder;
     private string _archivesFolder;
     private string _imagesFolder;
+    private string _tempFolder;
     private string _clipboardExtensions;
+    private string _clipboardExcludedSites;
 
     public bool OrganizeByCategoryFolders
     {
@@ -356,10 +413,26 @@ public sealed class SettingsViewModel : ObservableObject
 
     public string ImagesFolderDisplay => ResolveFolderDisplay(ImagesFolder, "Images");
 
+    public string TempFolder
+    {
+        get => _tempFolder;
+        set => SetProperty(ref _tempFolder, value);
+    }
+
+    public string TempFolderDisplay => string.IsNullOrWhiteSpace(TempFolder)
+        ? Path.Combine(Path.GetTempPath(), "Zidimi")
+        : TempFolder;
+
     public string ClipboardExtensions
     {
         get => _clipboardExtensions;
         set => SetProperty(ref _clipboardExtensions, value);
+    }
+
+    public string ClipboardExcludedSites
+    {
+        get => _clipboardExcludedSites;
+        set => SetProperty(ref _clipboardExcludedSites, value);
     }
 
     private string ResolveFolderDisplay(string custom, string categoryKey)
@@ -468,6 +541,9 @@ public sealed class SettingsViewModel : ObservableObject
     private string _scheduleStartTime;
     private string _scheduleEndTime;
     private int _scheduledSpeedLimitKBps;
+    private int _highBandwidthLimitKBps;
+    private int _mediumBandwidthLimitKBps;
+    private int _lowBandwidthLimitKBps;
 
     public bool EnableSpeedLimit
     {
@@ -505,6 +581,24 @@ public sealed class SettingsViewModel : ObservableObject
         set => SetProperty(ref _scheduledSpeedLimitKBps, Math.Clamp(value, 0, 1_048_576));
     }
 
+    public int HighBandwidthLimitKBps
+    {
+        get => _highBandwidthLimitKBps;
+        set => SetProperty(ref _highBandwidthLimitKBps, Math.Clamp(value, 0, 1_048_576));
+    }
+
+    public int MediumBandwidthLimitKBps
+    {
+        get => _mediumBandwidthLimitKBps;
+        set => SetProperty(ref _mediumBandwidthLimitKBps, Math.Clamp(value, 0, 1_048_576));
+    }
+
+    public int LowBandwidthLimitKBps
+    {
+        get => _lowBandwidthLimitKBps;
+        set => SetProperty(ref _lowBandwidthLimitKBps, Math.Clamp(value, 0, 1_048_576));
+    }
+
     // Proxy
     private ProxyType _proxyType;
     private string _proxyHost;
@@ -512,6 +606,8 @@ public sealed class SettingsViewModel : ObservableObject
     private string _proxyUsername;
     private string _proxyPassword;
     private bool _bypassProxyForLocal;
+    private string _proxyBypassList;
+    private bool _captureLinksFromBrowser;
 
     public ProxyType ProxyType
     {
@@ -549,12 +645,27 @@ public sealed class SettingsViewModel : ObservableObject
         set => SetProperty(ref _bypassProxyForLocal, value);
     }
 
+    public string ProxyBypassList
+    {
+        get => _proxyBypassList;
+        set => SetProperty(ref _proxyBypassList, value);
+    }
+
+    public bool CaptureLinksFromBrowser
+    {
+        get => _captureLinksFromBrowser;
+        set => SetProperty(ref _captureLinksFromBrowser, value);
+    }
+
     // Automation
     private CompletionAction _actionOnAllCompleted;
     private bool _autoResumeOnStartup;
     private bool _enableAntivirusScan;
     private string _antivirusProgramPath;
     private string _antivirusArguments;
+    private bool _preventSleep;
+    private bool _enableLogging;
+    private UpdateMode _updateMode;
 
     public CompletionAction ActionOnAllCompleted
     {
@@ -584,6 +695,24 @@ public sealed class SettingsViewModel : ObservableObject
     {
         get => _antivirusArguments;
         set => SetProperty(ref _antivirusArguments, value);
+    }
+
+    public bool PreventSleep
+    {
+        get => _preventSleep;
+        set => SetProperty(ref _preventSleep, value);
+    }
+
+    public bool EnableLogging
+    {
+        get => _enableLogging;
+        set => SetProperty(ref _enableLogging, value);
+    }
+
+    public UpdateMode UpdateMode
+    {
+        get => _updateMode;
+        set => SetProperty(ref _updateMode, value);
     }
 
     // Appearance
@@ -677,6 +806,7 @@ public sealed class SettingsViewModel : ObservableObject
         PlaySoundOnComplete = defaults.PlaySoundOnComplete;
         MonitorClipboard = defaults.MonitorClipboard;
         AutoOpenAddDialogOnClipboard = defaults.AutoOpenAddDialogOnClipboard;
+        ShowDropBox = defaults.ShowDropBox;
         ShowSpeedInTitle = defaults.ShowSpeedInTitle;
         ThemeMode = defaults.ThemeMode;
         SelectedLanguage = Languages.FirstOrDefault(l =>
@@ -688,6 +818,10 @@ public sealed class SettingsViewModel : ObservableObject
         ConflictAction = defaults.ConflictAction;
         AutoStartDownloads = defaults.AutoStartDownloads;
         DeletePartialOnRemove = defaults.DeletePartialOnRemove;
+        PreDownloadAction = defaults.PreDownloadAction;
+        ProgressWindowMode = defaults.ProgressWindowMode;
+        ShowCompleteWindowOnComplete = defaults.ShowCompleteWindowOnComplete;
+        KeepServerTimestamp = defaults.KeepServerTimestamp;
 
         // Categories
         OrganizeByCategoryFolders = defaults.OrganizeByCategoryFolders;
@@ -697,7 +831,9 @@ public sealed class SettingsViewModel : ObservableObject
         ProgramsFolder = defaults.ProgramsFolder ?? string.Empty;
         ArchivesFolder = defaults.ArchivesFolder ?? string.Empty;
         ImagesFolder = defaults.ImagesFolder ?? string.Empty;
+        TempFolder = defaults.TempFolder;
         ClipboardExtensions = defaults.ClipboardExtensions;
+        ClipboardExcludedSites = defaults.ClipboardExcludedSites;
 
         // Connection
         MaxConcurrent = defaults.MaxConcurrentDownloads;
@@ -717,6 +853,9 @@ public sealed class SettingsViewModel : ObservableObject
         ScheduleStartTime = defaults.ScheduleStartTime;
         ScheduleEndTime = defaults.ScheduleEndTime;
         ScheduledSpeedLimitKBps = defaults.ScheduledSpeedLimitKBps;
+        HighBandwidthLimitKBps = defaults.HighBandwidthLimitKBps;
+        MediumBandwidthLimitKBps = defaults.MediumBandwidthLimitKBps;
+        LowBandwidthLimitKBps = defaults.LowBandwidthLimitKBps;
 
         // Proxy
         ProxyType = defaults.ProxyType;
@@ -725,6 +864,8 @@ public sealed class SettingsViewModel : ObservableObject
         ProxyUsername = defaults.ProxyUsername;
         ProxyPassword = defaults.ProxyPassword;
         BypassProxyForLocal = defaults.BypassProxyForLocal;
+        ProxyBypassList = defaults.ProxyBypassList;
+        CaptureLinksFromBrowser = defaults.CaptureLinksFromBrowser;
 
         // Automation
         ActionOnAllCompleted = defaults.ActionOnAllCompleted;
@@ -732,9 +873,13 @@ public sealed class SettingsViewModel : ObservableObject
         EnableAntivirusScan = defaults.EnableAntivirusScan;
         AntivirusProgramPath = defaults.AntivirusProgramPath;
         AntivirusArguments = defaults.AntivirusArguments;
+        PreventSleep = defaults.PreventSleep;
+        EnableLogging = defaults.EnableLogging;
+        UpdateMode = defaults.UpdateMode;
 
         NotifyOnError = defaults.NotifyOnError;
         NotifyUntilExit = defaults.NotifyUntilExit;
+        DoNotDisturbFullScreen = defaults.DoNotDisturbFullScreen;
         TorrentEnabled = defaults.TorrentEnabled;
         TorrentUploadLimitKBps = defaults.TorrentUploadLimitKBps;
         TorrentSeedRatio = defaults.TorrentSeedRatio;
@@ -763,6 +908,7 @@ public sealed class SettingsViewModel : ObservableObject
         settings.PlaySoundOnComplete = PlaySoundOnComplete;
         settings.MonitorClipboard = MonitorClipboard;
         settings.AutoOpenAddDialogOnClipboard = AutoOpenAddDialogOnClipboard;
+        settings.ShowDropBox = ShowDropBox;
         SystemAutomationService.SetStartWithWindows(StartWithWindows);
 
         // Downloads
@@ -770,6 +916,10 @@ public sealed class SettingsViewModel : ObservableObject
         settings.ConflictAction = ConflictAction;
         settings.AutoStartDownloads = AutoStartDownloads;
         settings.DeletePartialOnRemove = DeletePartialOnRemove;
+        settings.PreDownloadAction = PreDownloadAction;
+        settings.ProgressWindowMode = ProgressWindowMode;
+        settings.ShowCompleteWindowOnComplete = ShowCompleteWindowOnComplete;
+        settings.KeepServerTimestamp = KeepServerTimestamp;
 
         // Categories
         settings.OrganizeByCategoryFolders = OrganizeByCategoryFolders;
@@ -779,7 +929,9 @@ public sealed class SettingsViewModel : ObservableObject
         settings.ProgramsFolder = string.IsNullOrWhiteSpace(ProgramsFolder) ? null : ProgramsFolder;
         settings.ArchivesFolder = string.IsNullOrWhiteSpace(ArchivesFolder) ? null : ArchivesFolder;
         settings.ImagesFolder = string.IsNullOrWhiteSpace(ImagesFolder) ? null : ImagesFolder;
+        settings.TempFolder = TempFolder;
         settings.ClipboardExtensions = ClipboardExtensions;
+        settings.ClipboardExcludedSites = ClipboardExcludedSites;
 
         // Connection
         settings.MaxConcurrentDownloads = MaxConcurrent;
@@ -799,6 +951,9 @@ public sealed class SettingsViewModel : ObservableObject
         settings.ScheduleStartTime = ScheduleStartTime;
         settings.ScheduleEndTime = ScheduleEndTime;
         settings.ScheduledSpeedLimitKBps = ScheduledSpeedLimitKBps;
+        settings.HighBandwidthLimitKBps = HighBandwidthLimitKBps;
+        settings.MediumBandwidthLimitKBps = MediumBandwidthLimitKBps;
+        settings.LowBandwidthLimitKBps = LowBandwidthLimitKBps;
 
         // Proxy
         settings.ProxyType = ProxyType;
@@ -807,6 +962,8 @@ public sealed class SettingsViewModel : ObservableObject
         settings.ProxyUsername = ProxyUsername;
         settings.ProxyPassword = ProxyPassword;
         settings.BypassProxyForLocal = BypassProxyForLocal;
+        settings.ProxyBypassList = ProxyBypassList;
+        settings.CaptureLinksFromBrowser = CaptureLinksFromBrowser;
 
         // Automation
         settings.ActionOnAllCompleted = ActionOnAllCompleted;
@@ -814,6 +971,9 @@ public sealed class SettingsViewModel : ObservableObject
         settings.EnableAntivirusScan = EnableAntivirusScan;
         settings.AntivirusProgramPath = AntivirusProgramPath;
         settings.AntivirusArguments = AntivirusArguments;
+        settings.PreventSleep = PreventSleep;
+        settings.EnableLogging = EnableLogging;
+        settings.UpdateMode = UpdateMode;
 
         // Appearance
         settings.ThemeMode = ThemeMode;
@@ -822,6 +982,7 @@ public sealed class SettingsViewModel : ObservableObject
         // Notifications
         settings.NotifyOnError = NotifyOnError;
         settings.NotifyUntilExit = NotifyUntilExit;
+        settings.DoNotDisturbFullScreen = DoNotDisturbFullScreen;
 
         // BitTorrent
         settings.TorrentEnabled = TorrentEnabled;
@@ -857,10 +1018,13 @@ public sealed class SettingsViewModel : ObservableObject
     // Notifications
     private bool _notifyOnError;
     private bool _notifyUntilExit;
+    private bool _doNotDisturbFullScreen;
 
     public bool NotifyOnError { get => _notifyOnError; set => SetProperty(ref _notifyOnError, value); }
 
     public bool NotifyUntilExit { get => _notifyUntilExit; set => SetProperty(ref _notifyUntilExit, value); }
+
+    public bool DoNotDisturbFullScreen { get => _doNotDisturbFullScreen; set => SetProperty(ref _doNotDisturbFullScreen, value); }
 
     // BitTorrent
     private bool _torrentEnabled;
@@ -890,6 +1054,124 @@ public sealed class SettingsViewModel : ObservableObject
     public RelayCommand<SiteLoginRow> RemoveSiteLoginCommand { get; }
 
     public RelayCommand OpenExtensionFolderCommand { get; }
+    public RelayCommand BrowseTempFolderCommand { get; }
+    public RelayCommand SetDefaultTorrentCommand { get; }
+    public RelayCommand ExportSettingsCommand { get; }
+    public RelayCommand ImportSettingsCommand { get; }
+
+    private void BrowseTempFolder()
+    {
+        var selected = _folderPicker.Browse(
+            title: "Zidimi",
+            initialPath: Directory.Exists(TempFolder) ? TempFolder : null);
+
+        if (!string.IsNullOrWhiteSpace(selected))
+        {
+            TempFolder = selected;
+        }
+    }
+
+    private void SetDefaultTorrent()
+    {
+        try
+        {
+            var exe = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(exe))
+            {
+                return;
+            }
+
+            using var classes = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("Software\\Classes");
+            using var progId = classes.CreateSubKey("Zidimi.Torrent");
+            progId.SetValue(string.Empty, "Torrent file");
+            using var command = progId.CreateSubKey("shell\\open\\command");
+            command.SetValue(string.Empty, $"\"{exe}\" \"%1\"");
+            foreach (var ext in new[] { ".torrent" })
+            {
+                using var extKey = classes.CreateSubKey(ext);
+                extKey.SetValue(string.Empty, "Zidimi.Torrent");
+            }
+        }
+        catch
+        {
+            // Registry association is best-effort and may be blocked by policy.
+        }
+    }
+
+    private void ExportSettings()
+    {
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = _loc["Dialogs.Settings.Export"],
+            Filter = "JSON (*.json)|*.json",
+            FileName = "zidimi-settings.json"
+        };
+
+        if (dialog.ShowDialog() != true)
+        {
+            return;
+        }
+
+        try
+        {
+            var json = System.Text.Json.JsonSerializer.Serialize(_settings.Settings, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(dialog.FileName, json);
+        }
+        catch
+        {
+            // Ignore write failures; the user can retry.
+        }
+    }
+
+    private void ImportSettings()
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = _loc["Dialogs.Settings.Import"],
+            Filter = "JSON (*.json)|*.json"
+        };
+
+        if (dialog.ShowDialog() != true)
+        {
+            return;
+        }
+
+        try
+        {
+            var imported = System.Text.Json.JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(dialog.FileName));
+            if (imported is null)
+            {
+                return;
+            }
+
+            ApplyImported(imported);
+        }
+        catch
+        {
+            // Invalid file: keep the current settings.
+        }
+    }
+
+    private void ApplyImported(AppSettings imported)
+    {
+        ShowDropBox = imported.ShowDropBox;
+        ShowCompleteWindowOnComplete = imported.ShowCompleteWindowOnComplete;
+        PreDownloadAction = imported.PreDownloadAction;
+        ProgressWindowMode = imported.ProgressWindowMode;
+        KeepServerTimestamp = imported.KeepServerTimestamp;
+        ClipboardExcludedSites = imported.ClipboardExcludedSites;
+        TempFolder = imported.TempFolder;
+        ProxyBypassList = imported.ProxyBypassList;
+        CaptureLinksFromBrowser = imported.CaptureLinksFromBrowser;
+        HighBandwidthLimitKBps = imported.HighBandwidthLimitKBps;
+        MediumBandwidthLimitKBps = imported.MediumBandwidthLimitKBps;
+        LowBandwidthLimitKBps = imported.LowBandwidthLimitKBps;
+        PreventSleep = imported.PreventSleep;
+        EnableLogging = imported.EnableLogging;
+        UpdateMode = imported.UpdateMode;
+        DoNotDisturbFullScreen = imported.DoNotDisturbFullScreen;
+        Apply();
+    }
 
     private static void OpenExtensionFolder()
     {

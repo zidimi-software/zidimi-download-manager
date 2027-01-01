@@ -5,6 +5,7 @@ Anything left out is listed below.
 
 ## Contents
 
+- `About.dc.html`
 - `AddUrl.dc.html`
 - `Batch.dc.html`
 - `BatchPattern.dc.html`
@@ -20,6 +21,8 @@ Anything left out is listed below.
 - `ExtVideoButton.dc.html`
 - `FileInfo.dc.html`
 - `Grabber.dc.html`
+- `InputPrompt.dc.html`
+- `Integration.dc.html`
 - `Library.dc.html`
 - `Main.dc.html`
 - `Menus.dc.html`

@@ -200,6 +200,10 @@ public partial class App : Application
                 Application.Current.Dispatcher.Invoke(() =>
                 {
                     var item = new DownloadItem { Url = url!, FolderPath = folder };
+                    if (!string.IsNullOrWhiteSpace(request.Queue))
+                    {
+                        item.Queue = request.Queue!;
+                    }
 
                     if (!string.IsNullOrWhiteSpace(request.Quality) && Services.VideoDetector.TryParse(url, out _, out _))
                     {

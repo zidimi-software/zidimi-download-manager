@@ -21,7 +21,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Url}" />
-                    <TextBox Grid.Column="2" x:Name="UrlBox" IsReadOnly="True" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="UrlBox" IsReadOnly="True" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -32,8 +32,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.FileInfo.Category}" />
-                    <ComboBox Grid.Column="2" x:Name="CategoryBox" Width="200" />
-                    <Button Grid.Column="4" Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.AddCategory}" Click="OnAddCategoryClick" />
+                    <z:ZidimiComboBox Grid.Column="2" x:Name="CategoryBox" Width="200" />
+                    <z:ZidimiButton Grid.Column="4" Style="{StaticResource TSmallButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.AddCategory}" Click="OnAddCategoryClick" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -44,10 +44,10 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.FileInfo.SaveAs}" />
-                    <TextBox Grid.Column="2" x:Name="PathBox" />
-                    <Button Grid.Column="4" Content="…" MinWidth="40" Click="OnBrowseClick" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="PathBox" />
+                    <z:ZidimiButton Grid.Column="4" Content="…" MinWidth="40" Click="OnBrowseClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 </Grid>
-                <CheckBox x:Name="AlwaysSaveCheck" Content="{DynamicResource Lng.Dialogs.FileInfo.AlwaysSave}" IsChecked="True" Margin="104,0,0,10" />
+                <z:ZidimiCheckBox x:Name="AlwaysSaveCheck" Content="{DynamicResource Lng.Dialogs.FileInfo.AlwaysSave}" IsChecked="True" Margin="104,0,0,10" />
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="92" />
@@ -55,7 +55,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Note}" />
-                    <TextBox Grid.Column="2" x:Name="NoteBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="NoteBox" />
                 </Grid>
                 <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="10,12">
                     <Grid>
@@ -74,7 +74,7 @@
                             <TextBlock x:Name="SizeText" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
                             <TextBlock x:Name="ResumeText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.CaptionTop}" />
                         </StackPanel>
-                        <Button x:Name="ArchivesButton" Grid.Column="3" Style="{StaticResource TSmallButton}"
+                        <z:ZidimiButton x:Name="ArchivesButton" Grid.Column="3" Style="{StaticResource TSmallButton}"
                                 Content="{DynamicResource Lng.Dialogs.FileInfo.ViewArchive}" VerticalAlignment="Center" Click="OnViewArchiveClick" />
                     </Grid>
                 </Border>
@@ -82,9 +82,9 @@
         </Border>
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.Cancel}" Click="OnCancelClick" />
-                <Button Content="{DynamicResource Lng.Dialogs.FileInfo.Later}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnLaterClick" />
-                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.Start}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnStartClick" />
+                <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.FileInfo.Cancel}" Click="OnCancelClick" />
+                <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.FileInfo.Later}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnLaterClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.FileInfo.Start}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnStartClick" />
             </StackPanel>
         </Border>
     </Grid>

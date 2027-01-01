@@ -21,26 +21,6 @@
     </Window.InputBindings>
 
     <Window.Resources>
-        <Style x:Key="SearchInput" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
-            <Setter Property="Height" Value="32" />
-            <Setter Property="Padding" Value="{StaticResource Design.Padding.Small}" />
-            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Body}" />
-        </Style>
-
-        <Style x:Key="SearchWatermark" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
-            <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Body}" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="11,0,0,0" />
-            <Setter Property="IsHitTestVisible" Value="False" />
-            <Setter Property="Visibility" Value="Collapsed" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding SearchText}" Value="">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
         <Style x:Key="StatusBarText" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -196,47 +176,47 @@
         </Style>
 
         <!-- Download list: SDK DataGrid / Badge / ProgressBar with product column styling -->
-<ContextMenu x:Key="DownloadRowMenu" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-            <MenuItem Header="{DynamicResource Lng.Item.PauseResume}"
+<z:ZidimiContextMenu x:Key="DownloadRowMenu" DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.PauseResume}"
                       Command="{Binding Main.PauseResumeCommand}" CommandParameter="{Binding}"
                       IsEnabled="{Binding CanPauseOrResume}" />
-            <MenuItem Header="{DynamicResource Lng.Item.Retry}"
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Retry}"
                       Command="{Binding Main.RetryCommand}" CommandParameter="{Binding}"
                       IsEnabled="{Binding CanRetry}" />
-            <Separator />
-            <MenuItem Header="{DynamicResource Lng.Item.OpenFile}"
+            <z:ZidimiMenuSeparator />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.OpenFile}"
                       Command="{Binding Main.OpenFileCommand}" CommandParameter="{Binding}"
                       IsEnabled="{Binding CanOpen}" />
-            <MenuItem Header="{DynamicResource Lng.Item.OpenFolder}"
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.OpenFolder}"
                       Command="{Binding Main.OpenFolderCommand}" CommandParameter="{Binding}"
                       IsEnabled="{Binding CanOpenFolder}" />
-            <MenuItem Header="{DynamicResource Lng.Menu.RefreshLink}" Click="OnRowRefreshLinkClick" />
-            <MenuItem Header="{DynamicResource Lng.Menu.MoveToQueue}" SubmenuOpened="OnMoveQueueMenuOpened">
-                <MenuItem Visibility="Collapsed" />
-            </MenuItem>
-            <MenuItem Header="{DynamicResource Lng.Menu.MoveToCategory}">
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Archives}" Click="OnRowMoveCategoryClick" Tag="Archives" />
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Documents}" Click="OnRowMoveCategoryClick" Tag="Documents" />
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Music}" Click="OnRowMoveCategoryClick" Tag="Music" />
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Programs}" Click="OnRowMoveCategoryClick" Tag="Programs" />
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Video}" Click="OnRowMoveCategoryClick" Tag="Video" />
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Images}" Click="OnRowMoveCategoryClick" Tag="Images" />
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Torrent}" Click="OnRowMoveCategoryClick" Tag="Torrent" />
-                <MenuItem Header="{DynamicResource Lng.Sidebar.Others}" Click="OnRowMoveCategoryClick" Tag="Others" />
-            </MenuItem>
-            <MenuItem Header="{DynamicResource Lng.Menu.Rename}" InputGestureText="F2" Click="OnRowRenameClick" />
-            <MenuItem Header="{DynamicResource Lng.Item.CopyLink}"
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.RefreshLink}" Click="OnRowRefreshLinkClick" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.MoveToQueue}" SubmenuOpened="OnMoveQueueMenuOpened">
+                <z:ZidimiMenuItem Visibility="Collapsed" />
+            </z:ZidimiMenuItem>
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.MoveToCategory}">
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Archives}" Click="OnRowMoveCategoryClick" Tag="Archives" />
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Documents}" Click="OnRowMoveCategoryClick" Tag="Documents" />
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Music}" Click="OnRowMoveCategoryClick" Tag="Music" />
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Programs}" Click="OnRowMoveCategoryClick" Tag="Programs" />
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Video}" Click="OnRowMoveCategoryClick" Tag="Video" />
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Images}" Click="OnRowMoveCategoryClick" Tag="Images" />
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Torrent}" Click="OnRowMoveCategoryClick" Tag="Torrent" />
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.Others}" Click="OnRowMoveCategoryClick" Tag="Others" />
+            </z:ZidimiMenuItem>
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Rename}" InputGestureText="F2" Click="OnRowRenameClick" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.CopyLink}"
                       Command="{Binding Main.CopyLinkCommand}" CommandParameter="{Binding}" />
-            <Separator />
-            <MenuItem Header="{DynamicResource Lng.Item.Info}"
+            <z:ZidimiMenuSeparator />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Info}"
                       Command="{Binding Main.InfoCommand}" CommandParameter="{Binding}" />
-            <MenuItem Header="{DynamicResource Lng.Menu.Properties}" InputGestureText="Alt+Enter" Click="OnRowPropertiesClick" />
-            <MenuItem Header="{DynamicResource Lng.Menu.FileInfo}" Click="OnRowFileInfoClick" />
-            <MenuItem Header="{DynamicResource Lng.Item.Delete}"
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Properties}" InputGestureText="Alt+Enter" Click="OnRowPropertiesClick" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.FileInfo}" Click="OnRowFileInfoClick" />
+            <z:ZidimiMenuItem Header="{DynamicResource Lng.Item.Delete}"
                       Command="{Binding Main.DeleteCommand}" CommandParameter="{Binding}" />
-        </ContextMenu>
+        </z:ZidimiContextMenu>
 
-        <ContextMenu x:Key="DownloadHeaderMenu" />
+        <z:ZidimiContextMenu x:Key="DownloadHeaderMenu" />
 
         <Style x:Key="DownloadHeaderStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource ZidimiDataGridColumnHeaderStyle}">
             <Setter Property="Height" Value="28" />
@@ -332,61 +312,61 @@
             </Grid.RowDefinitions>
 
             <!-- ==================== MENU BAR ==================== -->
-            <Menu Grid.Row="0">
-                <MenuItem Header="{DynamicResource Lng.Menu.File}">
-                    <MenuItem Header="{DynamicResource Lng.Menu.AddLink}" InputGestureText="Ctrl+N" Command="{Binding AddNewCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.AddBatch}" InputGestureText="Ctrl+B" Command="{Binding AddBatchCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.AddPattern}" Command="{Binding OpenPatternCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.AddVideo}" Click="OnAddVideoClick" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.AddTorrent}" Click="OnAddTorrentClick" />
-                    <Separator />
-                    <MenuItem Header="{DynamicResource Lng.Menu.PasteClipboard}" InputGestureText="Ctrl+V" Command="{Binding PasteFromClipboardCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.ImportList}" Click="OnImportListClick" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.ExportList}" Click="OnExportListClick" />
-                    <Separator />
-                    <MenuItem Header="{DynamicResource Lng.Menu.Exit}" Click="OnExitMenuClick" />
-                </MenuItem>
-                <MenuItem Header="{DynamicResource Lng.Menu.Download}">
-                    <MenuItem Header="{DynamicResource Lng.Toolbar.ResumeAll}" Command="{Binding ResumeAllCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Toolbar.PauseAll}" Command="{Binding PauseAllCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Toolbar.StopAll}" Command="{Binding PauseAllCommand}" />
-                    <Separator />
-                    <MenuItem Header="{DynamicResource Lng.Menu.DeleteSelected}" InputGestureText="Del" Command="{Binding DeleteSelectedCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Toolbar.DeleteDone}" Command="{Binding DeleteCompletedCommand}" />
-                    <Separator />
-                    <MenuItem Header="{DynamicResource Lng.Menu.Find}" InputGestureText="Ctrl+F" Command="{Binding FocusSearchCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.Scheduler}" Command="{Binding OpenSchedulerCommand}" />
-                </MenuItem>
-                <MenuItem Header="{DynamicResource Lng.Menu.Queue}">
-                    <MenuItem Header="{DynamicResource Lng.Menu.RunQueue}" Command="{Binding StartQueueCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.StopQueue}" Command="{Binding StopQueueCommand}" />
-                </MenuItem>
-                <MenuItem Header="{DynamicResource Lng.Menu.View}">
-                    <MenuItem Header="{DynamicResource Lng.Menu.Find}" InputGestureText="Ctrl+F" Command="{Binding FocusSearchCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Toolbar.SortTooltip}" Command="{Binding ToggleSortDirectionCommand}" />
-                    <MenuItem x:Name="ColumnsMenuItem" Header="{DynamicResource Lng.Columns.Menu}" SubmenuOpened="OnColumnsMenuOpened" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.MiniBox}" Click="OnMiniBoxClick" />
-                    <Separator />
-                    <MenuItem Header="{DynamicResource Lng.Menu.Theme}">
-                        <MenuItem Header="{DynamicResource Lng.Dialogs.Settings.Theme.Auto}" Command="{Binding SetThemeCommand}" CommandParameter="Auto" />
-                        <MenuItem Header="{DynamicResource Lng.Dialogs.Settings.Theme.Light}" Command="{Binding SetThemeCommand}" CommandParameter="Light" />
-                        <MenuItem Header="{DynamicResource Lng.Dialogs.Settings.Theme.Dark}" Command="{Binding SetThemeCommand}" CommandParameter="Dark" />
-                    </MenuItem>
-                    <MenuItem Header="{DynamicResource Lng.Menu.Language}">
-                        <MenuItem Header="Tiếng Việt" Command="{Binding SetLanguageCommand}" CommandParameter="vi-VN" />
-                        <MenuItem Header="English" Command="{Binding SetLanguageCommand}" CommandParameter="en-US" />
-                    </MenuItem>
-                </MenuItem>
-                <MenuItem Header="{DynamicResource Lng.Menu.Tools}">
-                    <MenuItem Header="{DynamicResource Lng.Menu.ScanPage}" Command="{Binding OpenScanCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.FileInfo}" Click="OnFileInfoMenuClick" />
-                    <MenuItem Header="{DynamicResource Lng.Dialogs.Extensions.Title}" Command="{Binding OpenExtensionsCommand}" />
-                    <MenuItem Header="{DynamicResource Lng.Menu.Settings}" InputGestureText="Ctrl+," Command="{Binding OpenSettingsCommand}" />
-                </MenuItem>
-                <MenuItem Header="{DynamicResource Lng.Menu.Help}">
-                    <MenuItem Header="{DynamicResource Lng.Sidebar.About}" Command="{Binding OpenAboutCommand}" />
-                </MenuItem>
-            </Menu>
+            <z:ZidimiMenu Grid.Row="0" Height="28" Padding="4,0" Background="{DynamicResource ChromeBrush}">
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.File}">
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddLink}" InputGestureText="Ctrl+N" Command="{Binding AddNewCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddBatch}" InputGestureText="Ctrl+B" Command="{Binding AddBatchCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddPattern}" Command="{Binding OpenPatternCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddVideo}" Click="OnAddVideoClick" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.AddTorrent}" Click="OnAddTorrentClick" />
+                    <z:ZidimiMenuSeparator />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.PasteClipboard}" InputGestureText="Ctrl+V" Command="{Binding PasteFromClipboardCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ImportList}" Click="OnImportListClick" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ExportList}" Click="OnExportListClick" />
+                    <z:ZidimiMenuSeparator />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Exit}" Click="OnExitMenuClick" />
+                </z:ZidimiMenuItem>
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Download}">
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Toolbar.ResumeAll}" Command="{Binding ResumeAllCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Toolbar.PauseAll}" Command="{Binding PauseAllCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Toolbar.StopAll}" Command="{Binding PauseAllCommand}" />
+                    <z:ZidimiMenuSeparator />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.DeleteSelected}" InputGestureText="Del" Command="{Binding DeleteSelectedCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Toolbar.DeleteDone}" Command="{Binding DeleteCompletedCommand}" />
+                    <z:ZidimiMenuSeparator />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Find}" InputGestureText="Ctrl+F" Command="{Binding FocusSearchCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Scheduler}" Command="{Binding OpenSchedulerCommand}" />
+                </z:ZidimiMenuItem>
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Queue}">
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.RunQueue}" Command="{Binding StartQueueCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.StopQueue}" Command="{Binding StopQueueCommand}" />
+                </z:ZidimiMenuItem>
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.View}">
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Find}" InputGestureText="Ctrl+F" Command="{Binding FocusSearchCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Toolbar.SortTooltip}" Command="{Binding ToggleSortDirectionCommand}" />
+                    <z:ZidimiMenuItem x:Name="ColumnsMenuItem" Header="{DynamicResource Lng.Columns.Menu}" SubmenuOpened="OnColumnsMenuOpened" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.MiniBox}" Click="OnMiniBoxClick" />
+                    <z:ZidimiMenuSeparator />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Theme}">
+                        <z:ZidimiMenuItem Header="{DynamicResource Lng.Dialogs.Settings.Theme.Auto}" Command="{Binding SetThemeCommand}" CommandParameter="Auto" />
+                        <z:ZidimiMenuItem Header="{DynamicResource Lng.Dialogs.Settings.Theme.Light}" Command="{Binding SetThemeCommand}" CommandParameter="Light" />
+                        <z:ZidimiMenuItem Header="{DynamicResource Lng.Dialogs.Settings.Theme.Dark}" Command="{Binding SetThemeCommand}" CommandParameter="Dark" />
+                    </z:ZidimiMenuItem>
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Language}">
+                        <z:ZidimiMenuItem Header="Tiếng Việt" Command="{Binding SetLanguageCommand}" CommandParameter="vi-VN" />
+                        <z:ZidimiMenuItem Header="English" Command="{Binding SetLanguageCommand}" CommandParameter="en-US" />
+                    </z:ZidimiMenuItem>
+                </z:ZidimiMenuItem>
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Tools}">
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.ScanPage}" Command="{Binding OpenScanCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.FileInfo}" Click="OnFileInfoMenuClick" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Dialogs.Extensions.Title}" Command="{Binding OpenExtensionsCommand}" />
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Settings}" InputGestureText="Ctrl+," Command="{Binding OpenSettingsCommand}" />
+                </z:ZidimiMenuItem>
+                <z:ZidimiMenuItem Header="{DynamicResource Lng.Menu.Help}">
+                    <z:ZidimiMenuItem Header="{DynamicResource Lng.Sidebar.About}" Command="{Binding OpenAboutCommand}" />
+                </z:ZidimiMenuItem>
+            </z:ZidimiMenu>
 
             <!-- ==================== TOOLBAR ==================== -->
             <Border Grid.Row="1"
@@ -395,17 +375,14 @@
                     BorderThickness="0,0,0,1"
                     Padding="{StaticResource Design.Padding.Nav}">
                 <DockPanel LastChildFill="True">
-                    <Grid DockPanel.Dock="Right" Width="120" Height="32" VerticalAlignment="Center">
-                        <TextBox x:Name="SearchBox"
-                                 Style="{StaticResource SearchInput}"
-                                 ToolTip="{DynamicResource Lng.Toolbar.FilterTooltip}"
-                                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
-                        <TextBlock Style="{StaticResource SearchWatermark}"
-                                   Text="{DynamicResource Lng.Toolbar.SearchPlaceholder}" />
-                    </Grid>
+                    <z:ZidimiSearchBox x:Name="SearchBox"
+                                       DockPanel.Dock="Right" Width="150" Height="32" VerticalAlignment="Center"
+                                       Placeholder="{DynamicResource Lng.Toolbar.SearchPlaceholder}"
+                                       ToolTip="{DynamicResource Lng.Toolbar.FilterTooltip}"
+                                       Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
 
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding AddNewCommand}"
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding AddNewCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.AddTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Add}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -413,8 +390,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.AddLink}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding ResumeSelectedCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding ResumeSelectedCommand}"
                                 ToolTip="{DynamicResource Lng.Item.Resume}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Resume}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -422,8 +399,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.Resume}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding PauseSelectedCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding PauseSelectedCommand}"
                                 ToolTip="{DynamicResource Lng.Item.Pause}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Pause}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -431,8 +408,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.Pause}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding PauseAllCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding PauseAllCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.PauseAllTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Stop}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -440,8 +417,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.StopAll}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding DeleteSelectedCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding DeleteSelectedCommand}"
                                 ToolTip="{DynamicResource Lng.Menu.DeleteSelected}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Delete}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -449,8 +426,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.Delete}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding DeleteCompletedCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding DeleteCompletedCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.DeleteDoneTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Clean}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -458,9 +435,9 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.CleanDone}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
+                        </z:ZidimiButton>
                         <Border Width="1" Height="32" Background="{DynamicResource BorderBrush}" Margin="4,0" />
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding OpenSchedulerCommand}"
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding OpenSchedulerCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.SchedulerTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Clock}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -468,8 +445,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.Scheduler}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding StartQueueCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding StartQueueCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.RunQueueTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.QueueStart}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -477,8 +454,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.RunQueue}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding StopQueueCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding StopQueueCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.StopQueueTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.QueueStop}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -486,8 +463,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.StopQueue}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding OpenScanCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding OpenScanCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.ScanPageTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Globe}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -495,8 +472,8 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.ScanPage}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
-                        <Button Style="{StaticResource TToolButton}" Command="{Binding OpenSettingsCommand}"
+                        </z:ZidimiButton>
+                        <z:ZidimiButton Style="{StaticResource TToolButton}" Command="{Binding OpenSettingsCommand}"
                                 ToolTip="{DynamicResource Lng.Toolbar.SettingsTooltip}">
                             <StackPanel>
                                 <Path Data="{StaticResource ZIcon.Settings}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
@@ -504,7 +481,7 @@
                                       Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
                                 <TextBlock Text="{DynamicResource Lng.Toolbar.Settings}" Margin="{StaticResource Design.Margin.CaptionTop}" HorizontalAlignment="Center" />
                             </StackPanel>
-                        </Button>
+                        </z:ZidimiButton>
                     </StackPanel>
                 </DockPanel>
             </Border>
@@ -522,11 +499,11 @@
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,0,1,0"
                         Padding="6,6,6,6">
-                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <z:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <ItemsControl ItemsSource="{Binding VisibleTree}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:FilterNodeViewModel}">
-                                    <Button Style="{StaticResource TNavButton}"
+                                    <z:ZidimiButton Style="{StaticResource TNavButton}"
                                             Height="26"
                                             Margin="{StaticResource Design.Margin.TightBottom}"
                                             Padding="{Binding Indent}"
@@ -551,11 +528,11 @@
                                             <TextBlock Grid.Column="3" Text="{Binding CountText}" FontSize="{StaticResource Design.Font.Size.Caption}"
                                                        Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                                         </Grid>
-                                    </Button>
+                                    </z:ZidimiButton>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </ScrollViewer>
+                    </z:ZidimiScrollViewer>
                 </Border>
 
                 <!-- List + details -->
@@ -691,10 +668,10 @@
                             <TextBlock Text="{DynamicResource Lng.Empty.SubtitleLong}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}"
                                        Margin="0,6,0,16" MaxWidth="420" TextWrapping="Wrap" TextAlignment="Center" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Toolbar.AddLink}"
+                                <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Toolbar.AddLink}"
                                         Command="{Binding AddNewCommand}" />
-                                <Button Content="{DynamicResource Lng.Empty.InstallExtension}" Margin="{StaticResource Design.Margin.InlineStart}"
-                                        Command="{Binding OpenExtensionsCommand}" />
+                                <z:ZidimiButton Content="{DynamicResource Lng.Empty.InstallExtension}" Margin="{StaticResource Design.Margin.InlineStart}"
+                                        Command="{Binding OpenExtensionsCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                             </StackPanel>
                         </StackPanel>
                     </Grid>
@@ -710,29 +687,29 @@
 
                             <Border Grid.Row="0" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1" Padding="{StaticResource Design.Padding.Nav}">
                                 <DockPanel LastChildFill="True">
-                                    <Button DockPanel.Dock="Right" Style="{StaticResource TGhostButton}" Height="24" Padding="{StaticResource Design.Padding.Nav}"
+                                    <z:ZidimiButton DockPanel.Dock="Right" Style="{StaticResource ZidimiSubtleButtonStyle}" Height="24" Padding="{StaticResource Design.Padding.Nav}"
                                             FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource AccentForegroundBrush}"
                                             Content="{DynamicResource Lng.Details.OpenWindow}"
                                             Command="{Binding OpenDetailsCommand}"
                                             VerticalAlignment="Center" />
                                     <StackPanel Orientation="Horizontal">
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
+                                        <z:ZidimiRadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabGeneral}" Tag="General"
                                                      IsChecked="{Binding IsGeneralTab, Mode=OneWay}" Click="OnDetailTabClick" />
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
+                                        <z:ZidimiRadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabProgress}" Tag="Progress"
                                                      IsChecked="{Binding IsProgressTab, Mode=OneWay}" Click="OnDetailTabClick" />
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
+                                        <z:ZidimiRadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabFiles}" Tag="Files"
                                                      IsChecked="{Binding IsFilesTab, Mode=OneWay}" Click="OnDetailTabClick" />
-                                        <RadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
+                                        <z:ZidimiRadioButton Style="{StaticResource TTab}" Height="28" FontSize="{StaticResource Design.Font.Size.Small}" GroupName="DetailTabs"
                                                      Content="{DynamicResource Lng.Details.TabLog}" Tag="Log"
                                                      IsChecked="{Binding IsLogTab, Mode=OneWay}" Click="OnDetailTabClick" />
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
 
-                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                            <z:ZidimiScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                           Padding="12,8">
                                 <Grid>
                                     <ItemsControl ItemsSource="{Binding SelectedItem.GeneralLines}"
@@ -824,7 +801,7 @@
                                         </ItemsControl>
                                     </StackPanel>
                                 </Grid>
-                            </ScrollViewer>
+                            </z:ZidimiScrollViewer>
 
                             <TextBlock Grid.Row="1" Text="{DynamicResource Lng.Details.SelectHint}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -844,11 +821,11 @@
                 <DockPanel LastChildFill="True">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="{DynamicResource Lng.StatusBar.Bandwidth}" Style="{StaticResource StatusBarText}" Margin="0,0,6,0" />
-                        <RadioButton Style="{StaticResource SegmentRadioFirst}" GroupName="BandwidthMode"
+                        <z:ZidimiRadioButton Style="{StaticResource SegmentRadioFirst}" GroupName="BandwidthMode"
                                      Content="{DynamicResource Lng.StatusBar.High}" IsChecked="{Binding IsHighBandwidth, Mode=TwoWay}" />
-                        <RadioButton Style="{StaticResource SegmentRadio}" GroupName="BandwidthMode"
+                        <z:ZidimiRadioButton Style="{StaticResource SegmentRadio}" GroupName="BandwidthMode"
                                      Content="{DynamicResource Lng.StatusBar.Medium}" IsChecked="{Binding IsMediumBandwidth, Mode=TwoWay}" />
-                        <RadioButton Style="{StaticResource SegmentRadioLast}" GroupName="BandwidthMode"
+                        <z:ZidimiRadioButton Style="{StaticResource SegmentRadioLast}" GroupName="BandwidthMode"
                                      Content="{DynamicResource Lng.StatusBar.Low}" IsChecked="{Binding IsLowBandwidth, Mode=TwoWay}" />
                         <TextBlock Text="{Binding DiskFreeText}" Style="{StaticResource StatusBarText}" Margin="14,0,0,0" />
                     </StackPanel>
@@ -879,7 +856,7 @@
                     <Border Grid.Row="1" Style="{StaticResource DialogBody}">
                         <StackPanel>
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource Lng.Dialogs.Add.Url}" />
-                            <TextBox Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}" />
+                            <z:ZidimiTextBox Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}" />
                             <TextBlock Style="{StaticResource FieldError}" Text="{Binding UrlError}" Margin="{StaticResource Design.Margin.Top4}" />
 
                             <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1"
@@ -921,14 +898,14 @@
                                                    TextTrimming="CharacterEllipsis" />
                                         <TextBlock Text="{Binding VideoMeta}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,4"
                                                    TextTrimming="CharacterEllipsis" />
-                                        <ComboBox ItemsSource="{Binding Qualities}" DisplayMemberPath="Label" Width="200" HorizontalAlignment="Left"
+                                        <z:ZidimiComboBox ItemsSource="{Binding Qualities}" DisplayMemberPath="Label" Width="200" HorizontalAlignment="Left"
                                                   SelectedItem="{Binding SelectedQuality, Mode=TwoWay}" />
                                     </StackPanel>
                                 </Grid>
                             </Border>
 
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource Lng.Dialogs.Add.FileName}" Margin="0,14,0,4" />
-                            <TextBox Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}" />
+                            <z:ZidimiTextBox Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}" />
 
                             <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource Lng.Dialogs.Add.Folder}" Margin="0,14,0,4" />
                             <Grid>
@@ -936,9 +913,9 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBox Grid.Column="0" Text="{Binding FolderPath, UpdateSourceTrigger=PropertyChanged}" />
-                                <Button Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Add.Browse}" Margin="{StaticResource Design.Margin.InlineStart}"
-                                        Command="{Binding BrowseFolderCommand}" />
+                                <z:ZidimiTextBox Grid.Column="0" Text="{Binding FolderPath, UpdateSourceTrigger=PropertyChanged}" />
+                                <z:ZidimiButton Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Add.Browse}" Margin="{StaticResource Design.Margin.InlineStart}"
+                                        Command="{Binding BrowseFolderCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                             </Grid>
                             <TextBlock Text="{Binding FreeSpaceText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.Top4}" />
                             <TextBlock Style="{StaticResource FieldError}" Text="{Binding FolderError}" Margin="{StaticResource Design.Margin.Top4}" />
@@ -951,12 +928,12 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
                                     <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource Lng.Dialogs.Add.Segments}" />
-                                    <ComboBox ItemsSource="{Binding SegmentsOptions}" DisplayMemberPath="Label"
+                                    <z:ZidimiComboBox ItemsSource="{Binding SegmentsOptions}" DisplayMemberPath="Label"
                                               SelectedItem="{Binding SelectedSegmentOption, Mode=TwoWay}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Style="{StaticResource FieldLabel}" Text="{DynamicResource Lng.Dialogs.Add.Queue}" />
-                                    <ComboBox ItemsSource="{Binding QueueOptions}" DisplayMemberPath="Label"
+                                    <z:ZidimiComboBox ItemsSource="{Binding QueueOptions}" DisplayMemberPath="Label"
                                               SelectedItem="{Binding SelectedQueueOption, Mode=TwoWay}" />
                                 </StackPanel>
                             </Grid>
@@ -964,9 +941,9 @@
                     </Border>
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Add.Cancel}" Click="OnAddDialogCancelClick" />
-                            <Button Content="{DynamicResource Lng.Dialogs.Add.SaveLater}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding SaveLaterCommand}" />
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Add.Start}" Margin="{StaticResource Design.Margin.InlineStart}"
+                            <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Add.Cancel}" Click="OnAddDialogCancelClick" />
+                            <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.Add.SaveLater}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding SaveLaterCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.Add.Start}" Margin="{StaticResource Design.Margin.InlineStart}"
                                     Command="{Binding DownloadCommand}" />
                         </StackPanel>
                     </Border>
@@ -999,9 +976,9 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBox Grid.Column="0" Text="{Binding PageUrl, UpdateSourceTrigger=PropertyChanged}" />
-                                <Button Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Batch.ScanPage}" Margin="{StaticResource Design.Margin.InlineStart}"
-                                        Command="{Binding ScanCommand}" />
+                                <z:ZidimiTextBox Grid.Column="0" Text="{Binding PageUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                <z:ZidimiButton Grid.Column="1" Content="{DynamicResource Lng.Dialogs.Batch.ScanPage}" Margin="{StaticResource Design.Margin.InlineStart}"
+                                        Command="{Binding ScanCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                             </Grid>
                             <Grid Grid.Row="1" Margin="{StaticResource Design.Margin.SectionTop}">
                                 <Grid.ColumnDefinitions>
@@ -1015,13 +992,13 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Batch.OnlyShow}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                <ComboBox Grid.Column="1" ItemsSource="{Binding TypeFilters}" DisplayMemberPath="Label"
+                                <z:ZidimiComboBox Grid.Column="1" ItemsSource="{Binding TypeFilters}" DisplayMemberPath="Label"
                                           SelectedItem="{Binding SelectedTypeFilter, Mode=TwoWay}" />
-                                <TextBox Grid.Column="3" Text="{Binding NameFilter, UpdateSourceTrigger=PropertyChanged}"
+                                <z:ZidimiTextBox Grid.Column="3" Text="{Binding NameFilter, UpdateSourceTrigger=PropertyChanged}"
                                          ToolTip="{DynamicResource Lng.Dialogs.Batch.NameFilterTooltip}" />
-                                <Button Grid.Column="5" Style="{StaticResource TGhostButton}" Height="26" Padding="{StaticResource Design.Padding.Small}" FontSize="{StaticResource Design.Font.Size.Small}"
+                                <z:ZidimiButton Grid.Column="5" Style="{StaticResource ZidimiSubtleButtonStyle}" Height="26" Padding="{StaticResource Design.Padding.Small}" FontSize="{StaticResource Design.Font.Size.Small}"
                                         Content="{DynamicResource Lng.Dialogs.Batch.SelectAll}" Command="{Binding SelectAllCommand}" />
-                                <Button Grid.Column="6" Style="{StaticResource TGhostButton}" Height="26" Padding="{StaticResource Design.Padding.Small}" FontSize="{StaticResource Design.Font.Size.Small}"
+                                <z:ZidimiButton Grid.Column="6" Style="{StaticResource ZidimiSubtleButtonStyle}" Height="26" Padding="{StaticResource Design.Padding.Small}" FontSize="{StaticResource Design.Font.Size.Small}"
                                         Content="{DynamicResource Lng.Dialogs.Batch.DeselectAll}" Command="{Binding DeselectAllCommand}" />
                             </Grid>
                             <TextBlock Grid.Row="2" Style="{StaticResource FieldError}" Text="{Binding ErrorText}" Margin="{StaticResource Design.Margin.Top8}" />
@@ -1048,7 +1025,7 @@
                                                        Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                         </Grid>
                                     </Border>
-                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <z:ZidimiScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                         <ItemsControl ItemsSource="{Binding Files}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
@@ -1061,7 +1038,7 @@
                                                                 <ColumnDefinition Width="60" />
                                                                 <ColumnDefinition Width="90" />
                                                             </Grid.ColumnDefinitions>
-                                                            <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center" />
+                                                            <z:ZidimiCheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center" />
                                                             <TextBlock Grid.Column="2" Text="{Binding Name}" FontSize="{StaticResource Design.Font.Size.Body}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                                             <TextBlock Grid.Column="3" Text="{Binding Ext}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
@@ -1072,7 +1049,7 @@
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
-                                    </ScrollViewer>
+                                    </z:ZidimiScrollViewer>
                                 </Grid>
                             </Border>
                         </Grid>
@@ -1080,8 +1057,8 @@
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <DockPanel LastChildFill="True">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Batch.Cancel}" Click="OnBatchDialogCancelClick" />
-                                <Button Style="{StaticResource TPrimaryButton}" Content="{Binding GoText}" Margin="{StaticResource Design.Margin.InlineStart}"
+                                <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Batch.Cancel}" Click="OnBatchDialogCancelClick" />
+                                <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{Binding GoText}" Margin="{StaticResource Design.Margin.InlineStart}"
                                         Command="{Binding DownloadCommand}" />
                             </StackPanel>
                             <TextBlock Text="{Binding SummaryText}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
@@ -1115,7 +1092,7 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{DynamicResource Lng.Dialogs.Pattern.Url}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                                <TextBox Grid.Column="2" Text="{Binding PatternUrl, UpdateSourceTrigger=PropertyChanged}" />
+                                <z:ZidimiTextBox Grid.Column="2" Text="{Binding PatternUrl, UpdateSourceTrigger=PropertyChanged}" />
                             </Grid>
                             <Grid Margin="{StaticResource Design.Margin.SectionTop}">
                                 <Grid.ColumnDefinitions>
@@ -1135,18 +1112,18 @@
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Dialogs.Batch.FromLabel}" FontSize="{StaticResource Design.Font.Size.Small}"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                <TextBox Grid.Column="3" Width="64" Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
+                                <z:ZidimiTextBox Grid.Column="3" Width="64" Text="{Binding From, UpdateSourceTrigger=PropertyChanged}" />
                                 <TextBlock Grid.Column="4" Text="{DynamicResource Lng.Dialogs.Pattern.ToLower}" FontSize="{StaticResource Design.Font.Size.Small}"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="8,0,8,0" />
-                                <TextBox Grid.Column="5" Width="64" Text="{Binding To, UpdateSourceTrigger=PropertyChanged}" />
+                                <z:ZidimiTextBox Grid.Column="5" Width="64" Text="{Binding To, UpdateSourceTrigger=PropertyChanged}" />
                                 <TextBlock Grid.Column="6" Text="{DynamicResource Lng.Dialogs.Pattern.Digits}" FontSize="{StaticResource Design.Font.Size.Small}"
                                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="8,0,8,0" />
-                                <TextBox Grid.Column="7" Width="56" Text="{Binding Digits, UpdateSourceTrigger=PropertyChanged}" />
+                                <z:ZidimiTextBox Grid.Column="7" Width="56" Text="{Binding Digits, UpdateSourceTrigger=PropertyChanged}" />
                             </Grid>
                             <TextBlock Text="{Binding PreviewTitle}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"
                                        Margin="0,12,0,6" />
                             <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="8,12" MinHeight="140">
-                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <z:ZidimiScrollViewer VerticalScrollBarVisibility="Auto">
                                     <ItemsControl ItemsSource="{Binding PreviewLines}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
@@ -1154,16 +1131,16 @@
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
-                                </ScrollViewer>
+                                </z:ZidimiScrollViewer>
                             </Border>
                             <TextBlock Style="{StaticResource FieldError}" Text="{Binding ErrorText}" Margin="{StaticResource Design.Margin.Top6}" />
                         </StackPanel>
                     </Border>
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Batch.Cancel}" Click="OnPatternDialogCancelClick" />
-                            <Button Content="{DynamicResource Lng.Dialogs.Pattern.AddToQueue}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding AddToQueueCommand}" />
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{Binding CountButtonText}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding DownloadCommand}" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Batch.Cancel}" Click="OnPatternDialogCancelClick" />
+                            <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.Pattern.AddToQueue}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding AddToQueueCommand}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{Binding CountButtonText}" Margin="{StaticResource Design.Margin.InlineStart}" Command="{Binding DownloadCommand}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1186,27 +1163,27 @@
                         <StackPanel>
                             <TextBlock x:Name="DuplicateLeadText" FontSize="{StaticResource Design.Font.Size.Body}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Margin="{StaticResource Design.Margin.RowBottom}" />
                             <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="10,12">
-                                <RadioButton x:Name="DuplicateResumeChoice" GroupName="DupChoice" IsChecked="True" VerticalContentAlignment="Center">
+                                <z:ZidimiRadioButton x:Name="DuplicateResumeChoice" GroupName="DupChoice" IsChecked="True" VerticalContentAlignment="Center">
                                     <StackPanel Margin="6,0,0,0">
                                         <TextBlock Text="{DynamicResource Lng.Dialogs.Duplicate.ResumeOld}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
                                         <TextBlock x:Name="DuplicateProgressText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.CaptionTop}" />
                                     </StackPanel>
-                                </RadioButton>
+                                </z:ZidimiRadioButton>
                             </Border>
                             <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="10,12" Margin="{StaticResource Design.Margin.Top8}">
-                                <RadioButton x:Name="DuplicateNewChoice" GroupName="DupChoice" VerticalContentAlignment="Center">
+                                <z:ZidimiRadioButton x:Name="DuplicateNewChoice" GroupName="DupChoice" VerticalContentAlignment="Center">
                                     <StackPanel Margin="6,0,0,0">
                                         <TextBlock Text="{DynamicResource Lng.Dialogs.Duplicate.NewFile}" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
                                         <TextBlock x:Name="DuplicateNewNameText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="{StaticResource Design.Margin.CaptionTop}" />
                                     </StackPanel>
-                                </RadioButton>
+                                </z:ZidimiRadioButton>
                             </Border>
                         </StackPanel>
                     </Border>
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Duplicate.Cancel}" Click="OnDuplicateCancelClick" />
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Duplicate.Continue}" Click="OnDuplicateContinueClick" Margin="{StaticResource Design.Margin.InlineStart}" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Duplicate.Cancel}" Click="OnDuplicateCancelClick" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.Duplicate.Continue}" Click="OnDuplicateContinueClick" Margin="{StaticResource Design.Margin.InlineStart}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1231,13 +1208,13 @@
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                             <TextBlock Text="{DynamicResource Lng.Dialogs.Delete.KeepFileHint}" FontSize="{StaticResource Design.Font.Size.Small}" TextWrapping="Wrap"
                                        Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,12" />
-                            <CheckBox x:Name="DeleteFileCheck" Content="{DynamicResource Lng.Dialogs.Delete.AlsoDelete}" />
+                            <z:ZidimiCheckBox x:Name="DeleteFileCheck" Content="{DynamicResource Lng.Dialogs.Delete.AlsoDelete}" />
                         </StackPanel>
                     </Border>
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Delete.Cancel}" Click="OnDeleteCancelClick" />
-                            <Button Style="{StaticResource TDangerButton}" Content="{DynamicResource Lng.Dialogs.Delete.Confirm}" Click="OnDeleteConfirmClick" Margin="{StaticResource Design.Margin.InlineStart}" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Delete.Cancel}" Click="OnDeleteCancelClick" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiDangerButtonStyle}" Content="{DynamicResource Lng.Dialogs.Delete.Confirm}" Click="OnDeleteConfirmClick" Margin="{StaticResource Design.Margin.InlineStart}" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1276,7 +1253,7 @@
                     </Border>
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.About.Close}" Click="OnAboutCloseClick" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.About.Close}" Click="OnAboutCloseClick" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1323,7 +1300,7 @@
                     </Border>
                     <Border Grid.Row="2" Style="{StaticResource DialogFooter}">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Extensions.Close}" Click="OnExtensionsCloseClick" />
+                            <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.Extensions.Close}" Click="OnExtensionsCloseClick" />
                         </StackPanel>
                     </Border>
                 </Grid>

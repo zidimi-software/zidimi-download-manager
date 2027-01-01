@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Zidimi.DownloadManager.Localization;
 using Zidimi.DownloadManager.Models;
+using Zidimi.UI.Wpf.Controls.Menu;
 using Zidimi.DownloadManager.Services;
 using Zidimi.DownloadManager.ViewModels;
 using Zidimi.DownloadManager.Views;
@@ -621,7 +622,7 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
                 continue;
             }
 
-            var item = new MenuItem { Header = schedule.Name, Tag = schedule.Id };
+            var item = new ZidimiMenuItem { Header = schedule.Name, Tag = schedule.Id };
             item.Click += OnRowMoveQueueClick;
             menu.Items.Add(item);
         }
@@ -1108,7 +1109,7 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
         foreach (var column in DownloadColumns.OrderBy(c => c.DisplayIndex))
         {
             var key = ColumnKey(column);
-            var menuItem = new MenuItem
+            var menuItem = new ZidimiMenuItem
             {
                 Header = _localization["Columns." + key],
                 IsCheckable = true,
@@ -1120,8 +1121,8 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
             items.Add(menuItem);
         }
 
-        items.Add(new Separator());
-        var reset = new MenuItem { Header = _localization["Columns.Reset"] };
+        items.Add(new ZidimiMenuSeparator());
+        var reset = new ZidimiMenuItem { Header = _localization["Columns.Reset"] };
         reset.Click += OnResetColumnsClick;
         items.Add(reset);
     }

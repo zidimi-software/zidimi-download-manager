@@ -40,16 +40,16 @@
 
             <TextBlock Text="{DynamicResource Lng.Dialogs.Complete.SavedAt}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                        Foreground="{DynamicResource TextSecondaryBrush}" Margin="{StaticResource Design.Margin.Bottom4}" />
-            <TextBox x:Name="PathBox" IsReadOnly="True" Margin="0,0,0,12" />
+            <z:ZidimiTextBox x:Name="PathBox" IsReadOnly="True" Margin="0,0,0,12" />
 
-            <CheckBox x:Name="DontShowCheck" Content="{DynamicResource Lng.Dialogs.Complete.DontShowAgain}" />
+            <z:ZidimiCheckBox x:Name="DontShowCheck" Content="{DynamicResource Lng.Dialogs.Complete.DontShowAgain}" />
         </StackPanel>
 
         <Border Grid.Row="1" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="{StaticResource Design.Padding.DialogFooter}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Complete.Close}" Click="OnCloseClick" />
-                <Button Content="{DynamicResource Lng.Dialogs.Complete.OpenFolder}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenFolderClick" />
-                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Complete.OpenFile}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenFileClick" />
+                <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Complete.Close}" Click="OnCloseClick" />
+                <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.Complete.OpenFolder}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenFolderClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.Complete.OpenFile}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenFileClick" />
             </StackPanel>
         </Border>
     </Grid>

@@ -26,11 +26,11 @@
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
-        <Style x:Key="DetailCheck" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Style x:Key="DetailCheck" TargetType="{x:Type z:ZidimiCheckBox}" BasedOn="{StaticResource {x:Type z:ZidimiCheckBox}}">
             <Setter Property="FontSize" Value="{StaticResource Design.Font.Size.Nav}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         </Style>
-        <Style x:Key="SegmentBar" TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
+        <Style x:Key="SegmentBar" TargetType="{x:Type z:ZidimiProgressBar}" BasedOn="{StaticResource {x:Type z:ZidimiProgressBar}}">
             <Setter Property="Height" Value="10" />
             <Setter Property="Margin" Value="1,0" />
             <Setter Property="BorderThickness" Value="0" />
@@ -47,11 +47,11 @@
         <!-- Tabs -->
         <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,0">
             <StackPanel Orientation="Horizontal">
-                <RadioButton x:Name="StatusTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
+                <z:ZidimiRadioButton x:Name="StatusTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
                              Content="{DynamicResource Lng.Dialogs.Detail.TabStatus}" IsChecked="True" Click="OnTabClick" Tag="status" />
-                <RadioButton x:Name="SpeedTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
+                <z:ZidimiRadioButton x:Name="SpeedTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
                              Content="{DynamicResource Lng.Dialogs.Detail.TabSpeed}" Click="OnTabClick" Tag="speed" />
-                <RadioButton x:Name="DoneTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
+                <z:ZidimiRadioButton x:Name="DoneTab" Style="{StaticResource TTab}" GroupName="DetailTabs"
                              Content="{DynamicResource Lng.Dialogs.Detail.TabDone}" Click="OnTabClick" Tag="done" />
             </StackPanel>
         </Border>
@@ -105,7 +105,7 @@
 
                 <!-- Tab 2: per-file speed limit -->
                 <StackPanel x:Name="SpeedPanel" VerticalAlignment="Top" Visibility="Collapsed">
-                    <CheckBox x:Name="SpeedLimitCheck" Style="{StaticResource DetailCheck}"
+                    <z:ZidimiCheckBox x:Name="SpeedLimitCheck" Style="{StaticResource DetailCheck}"
                               Content="{DynamicResource Lng.Dialogs.Detail.SpeedLimit}" Margin="{StaticResource Design.Margin.RowBottom}"
                               Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
                     <Grid Margin="{StaticResource Design.Margin.RowBottom}">
@@ -116,27 +116,27 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.Max}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                        <TextBox x:Name="SpeedLimitBox" Grid.Column="1" TextChanged="OnSpeedLimitTextChanged" />
+                        <z:ZidimiTextBox x:Name="SpeedLimitBox" Grid.Column="1" TextChanged="OnSpeedLimitTextChanged" />
                         <TextBlock Grid.Column="2" Text="{DynamicResource Lng.Dialogs.Detail.KbPerSec}" FontSize="{StaticResource Design.Font.Size.Nav}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="{StaticResource Design.Margin.InlineStart}" />
                     </Grid>
-                    <CheckBox x:Name="RememberLimitCheck" Style="{StaticResource DetailCheck}"
+                    <z:ZidimiCheckBox x:Name="RememberLimitCheck" Style="{StaticResource DetailCheck}"
                               Content="{DynamicResource Lng.Dialogs.Detail.RememberLimit}"
                               Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
                 </StackPanel>
 
                 <!-- Tab 3: when finished -->
                 <StackPanel x:Name="DonePanel" VerticalAlignment="Top" Visibility="Collapsed">
-                    <CheckBox x:Name="ShowCompleteCheck" Style="{StaticResource DetailCheck}"
+                    <z:ZidimiCheckBox x:Name="ShowCompleteCheck" Style="{StaticResource DetailCheck}"
                               Content="{DynamicResource Lng.Dialogs.Detail.ShowComplete}" Margin="{StaticResource Design.Margin.RowBottom}"
                               Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
-                    <CheckBox x:Name="ScanCheck" Style="{StaticResource DetailCheck}"
+                    <z:ZidimiCheckBox x:Name="ScanCheck" Style="{StaticResource DetailCheck}"
                               Content="{DynamicResource Lng.Dialogs.Detail.Scan}" Margin="{StaticResource Design.Margin.RowBottom}"
                               Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
-                    <CheckBox x:Name="ExitAppCheck" Style="{StaticResource DetailCheck}"
+                    <z:ZidimiCheckBox x:Name="ExitAppCheck" Style="{StaticResource DetailCheck}"
                               Content="{DynamicResource Lng.Dialogs.Detail.ExitApp}" Margin="{StaticResource Design.Margin.RowBottom}"
                               Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
-                    <CheckBox x:Name="ShutdownCheck" Style="{StaticResource DetailCheck}"
+                    <z:ZidimiCheckBox x:Name="ShutdownCheck" Style="{StaticResource DetailCheck}"
                               Content="{DynamicResource Lng.Dialogs.Detail.Shutdown}" Margin="{StaticResource Design.Margin.RowBottom}"
                               Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
                     <Grid>
@@ -146,18 +146,18 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="{DynamicResource Lng.Dialogs.Detail.ShutdownKind}" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                        <ComboBox x:Name="ShutdownKindBox" Grid.Column="1" SelectionChanged="OnShutdownKindChanged">
-                            <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeShutdown}" />
-                            <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeSleep}" />
-                            <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeHibernate}" />
-                        </ComboBox>
+                        <z:ZidimiComboBox x:Name="ShutdownKindBox" Grid.Column="1" SelectionChanged="OnShutdownKindChanged">
+                            <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeShutdown}" />
+                            <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeSleep}" />
+                            <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Detail.ModeHibernate}" />
+                        </z:ZidimiComboBox>
                     </Grid>
                 </StackPanel>
             </Grid>
 
             <!-- Bottom: overall progress, per-segment bars and segment table -->
             <StackPanel Grid.Row="1">
-                <ProgressBar x:Name="OverallProgressBar" Height="14" Minimum="0" Maximum="100" />
+                <z:ZidimiProgressBar x:Name="OverallProgressBar" Height="14" Minimum="0" Maximum="100" />
                 <TextBlock Margin="0,8,0,6" FontSize="{StaticResource Design.Font.Size.Small}" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}"
                            Text="{DynamicResource Lng.Dialogs.Detail.SegmentsTitle}" />
                 <ItemsControl x:Name="SegmentBars">
@@ -168,7 +168,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <ProgressBar Style="{StaticResource SegmentBar}" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}" />
+                            <z:ZidimiProgressBar Style="{StaticResource SegmentBar}" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}" />
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -192,7 +192,7 @@
                                        Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
-                    <ScrollViewer Grid.Row="1" MaxHeight="98" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <z:ZidimiScrollViewer Grid.Row="1" MaxHeight="98" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <ItemsControl x:Name="SegmentList">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -212,7 +212,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                    </ScrollViewer>
+                    </z:ZidimiScrollViewer>
                 </Grid>
             </StackPanel>
         </Grid>
@@ -221,12 +221,12 @@
         <Border Grid.Row="2" MinHeight="57" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,1,0,0" Padding="{StaticResource Design.Padding.DialogFooter}">
             <DockPanel LastChildFill="False">
-                <Button DockPanel.Dock="Left" Style="{StaticResource TGhostButton}"
+                <z:ZidimiButton DockPanel.Dock="Left" Style="{StaticResource ZidimiSubtleButtonStyle}"
                         Content="{DynamicResource Lng.Dialogs.Detail.HideDetails}" Click="OnHideClick" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="PauseResumeButton" Click="OnPauseResumeClick" />
-                    <Button x:Name="CancelButton" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnCancelClick"
-                            Content="{DynamicResource Lng.Dialogs.Detail.CancelDownload}" />
+                    <z:ZidimiButton x:Name="PauseResumeButton" Click="OnPauseResumeClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                    <z:ZidimiButton x:Name="CancelButton" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnCancelClick"
+                            Content="{DynamicResource Lng.Dialogs.Detail.CancelDownload}" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 </StackPanel>
             </DockPanel>
         </Border>

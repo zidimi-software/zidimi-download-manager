@@ -1,6 +1,7 @@
 <Window x:Class="Zidimi.DownloadManager.Views.MiniWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:z="http://schemas.zidimi.com/wpf"
         Title="Zidimi"
         Width="292" Height="202"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent"
@@ -27,7 +28,7 @@
                         <TextBlock x:Name="SpeedText" FontSize="{StaticResource Design.Font.Size.Body}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
                         <TextBlock Grid.Column="2" x:Name="FilesText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" />
                     </Grid>
-                    <ProgressBar x:Name="MiniProgress" Height="6" Minimum="0" Maximum="100" Margin="{StaticResource Design.Margin.Top8}" />
+                    <z:ZidimiProgressBar x:Name="MiniProgress" Height="6" Minimum="0" Maximum="100" Margin="{StaticResource Design.Margin.Top8}" />
                 </StackPanel>
             </Border>
             <Border Grid.Row="2" Margin="{StaticResource Design.Margin.SectionTop}" BorderBrush="{DynamicResource ControlLineBrush}" BorderThickness="1.5"

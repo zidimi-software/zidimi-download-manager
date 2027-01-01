@@ -16,9 +16,9 @@
 
         <Border Grid.Row="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,0">
             <StackPanel Orientation="Horizontal">
-                <RadioButton x:Name="Tab0" Style="{StaticResource TTab}" GroupName="GrabberTabs" IsChecked="True" Content="{DynamicResource Lng.Dialogs.Grabber.TabProject}" Click="OnTabClick" Tag="0" />
-                <RadioButton x:Name="Tab1" Style="{StaticResource TTab}" GroupName="GrabberTabs" Content="{DynamicResource Lng.Dialogs.Grabber.TabFilter}" Click="OnTabClick" Tag="1" />
-                <RadioButton x:Name="Tab2" Style="{StaticResource TTab}" GroupName="GrabberTabs" Content="{DynamicResource Lng.Dialogs.Grabber.TabResults}" Click="OnTabClick" Tag="2" />
+                <z:ZidimiRadioButton x:Name="Tab0" Style="{StaticResource TTab}" GroupName="GrabberTabs" IsChecked="True" Content="{DynamicResource Lng.Dialogs.Grabber.TabProject}" Click="OnTabClick" Tag="0" />
+                <z:ZidimiRadioButton x:Name="Tab1" Style="{StaticResource TTab}" GroupName="GrabberTabs" Content="{DynamicResource Lng.Dialogs.Grabber.TabFilter}" Click="OnTabClick" Tag="1" />
+                <z:ZidimiRadioButton x:Name="Tab2" Style="{StaticResource TTab}" GroupName="GrabberTabs" Content="{DynamicResource Lng.Dialogs.Grabber.TabResults}" Click="OnTabClick" Tag="2" />
             </StackPanel>
         </Border>
 
@@ -30,33 +30,33 @@
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.ProjectName}" />
-                    <TextBox Grid.Column="2" x:Name="ProjectNameBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="ProjectNameBox" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.StartPage}" />
-                    <TextBox Grid.Column="2" x:Name="StartUrlBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="StartUrlBox" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.Template}" />
-                    <ComboBox Grid.Column="2" x:Name="TemplateBox" Width="260">
-                        <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplateDocs}" IsSelected="True" />
-                        <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplateImages}" />
-                        <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplateVideos}" />
-                        <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplatePage}" />
-                    </ComboBox>
+                    <z:ZidimiComboBox Grid.Column="2" x:Name="TemplateBox" Width="260">
+                        <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplateDocs}" IsSelected="True" />
+                        <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplateImages}" />
+                        <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplateVideos}" />
+                        <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.TemplatePage}" />
+                    </z:ZidimiComboBox>
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="110" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.SaveTo}" />
-                    <TextBox Grid.Column="2" x:Name="FolderBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="FolderBox" />
                 </Grid>
             </StackPanel>
 
@@ -67,34 +67,34 @@
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.Depth}" />
-                    <ComboBox Grid.Column="2" x:Name="DepthBox" Width="160" SelectedIndex="1">
-                        <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.Depth2}" />
-                        <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.Depth1}" />
-                        <ComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.Depth5}" />
-                    </ComboBox>
+                    <z:ZidimiComboBox Grid.Column="2" x:Name="DepthBox" Width="160" SelectedIndex="1">
+                        <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.Depth2}" />
+                        <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.Depth1}" />
+                        <z:ZidimiComboBoxItem Content="{DynamicResource Lng.Dialogs.Grabber.Depth5}" />
+                    </z:ZidimiComboBox>
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.OnlyExt}" />
-                    <TextBox Grid.Column="2" x:Name="ExtBox" Text="pdf docx pptx zip" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="ExtBox" Text="pdf docx pptx zip" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.Skip}" />
-                    <TextBox Grid.Column="2" x:Name="SkipBox" Text="*logout* *login*" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="SkipBox" Text="*logout* *login*" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="130" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Grabber.MinSize}" />
-                    <TextBox Grid.Column="2" x:Name="MinSizeBox" Text="10" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="MinSizeBox" Text="10" />
                 </Grid>
-                <CheckBox x:Name="SameDomainCheck" Content="{DynamicResource Lng.Dialogs.Grabber.SameDomain}" IsChecked="True" />
+                <z:ZidimiCheckBox x:Name="SameDomainCheck" Content="{DynamicResource Lng.Dialogs.Grabber.SameDomain}" IsChecked="True" />
             </StackPanel>
 
             <!-- Step 3: results -->
@@ -109,17 +109,17 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Border Grid.Column="0" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0" Padding="10">
-                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <z:ZidimiScrollViewer VerticalScrollBarVisibility="Auto">
                                 <StackPanel x:Name="TreePanel" />
-                            </ScrollViewer>
+                            </z:ZidimiScrollViewer>
                         </Border>
                         <Grid Grid.Column="1" Margin="12,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <ListBox x:Name="FilesList" Grid.Row="0" Background="Transparent" BorderThickness="0">
-                                <ListBox.ItemTemplate>
+                            <z:ZidimiListView x:Name="FilesList" Grid.Row="0" Background="Transparent" BorderThickness="0">
+                                <z:ZidimiListView.ItemTemplate>
                                     <DataTemplate>
                                         <Border Height="34" BorderBrush="{DynamicResource RowLineBrush}" BorderThickness="0,0,0,1">
                                             <Grid>
@@ -128,15 +128,15 @@
                                                     <ColumnDefinition Width="*" />
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" Click="OnFileCheckClick" />
+                                                <z:ZidimiCheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" Click="OnFileCheckClick" />
                                                 <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="{StaticResource Design.Font.Size.Nav}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                                             </Grid>
                                         </Border>
                                     </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
+                                </z:ZidimiListView.ItemTemplate>
+                            </z:ZidimiListView>
                             <TextBlock x:Name="ScanSummaryText" Grid.Row="1" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" Margin="0,8,0,8" />
                         </Grid>
                     </Grid>
@@ -146,11 +146,11 @@
 
         <Border Grid.Row="2" Background="{DynamicResource ChromeBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="{StaticResource Design.Padding.DialogFooter}">
             <DockPanel LastChildFill="False">
-                <Button Content="{DynamicResource Lng.Dialogs.Grabber.SaveProject}" Click="OnSaveProjectClick" />
+                <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.Grabber.SaveProject}" Click="OnSaveProjectClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Grabber.Close}" Click="OnCloseClick" />
-                    <Button x:Name="BackButton" Content="{DynamicResource Lng.Dialogs.Grabber.Back}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnBackClick" IsEnabled="False" />
-                    <Button x:Name="NextButton" Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Grabber.Next}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnNextClick" />
+                    <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Grabber.Close}" Click="OnCloseClick" />
+                    <z:ZidimiButton x:Name="BackButton" Content="{DynamicResource Lng.Dialogs.Grabber.Back}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnBackClick" IsEnabled="False" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                    <z:ZidimiButton x:Name="NextButton" Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.Grabber.Next}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnNextClick" />
                 </StackPanel>
             </DockPanel>
         </Border>

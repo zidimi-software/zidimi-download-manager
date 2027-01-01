@@ -21,7 +21,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Video.FileName}" />
-                    <TextBox Grid.Column="2" x:Name="NameBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="NameBox" />
                 </Grid>
                 <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="12,9" Margin="{StaticResource Design.Margin.Bottom8}">
                     <Grid>
@@ -29,7 +29,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <RadioButton x:Name="Mp4High" GroupName="VideoFormat" IsChecked="True" Content="MP4 · 1080p" />
+                        <z:ZidimiRadioButton x:Name="Mp4High" GroupName="VideoFormat" IsChecked="True" Content="MP4 · 1080p" />
                         <TextBlock Grid.Column="1" Text="214 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
@@ -39,7 +39,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <RadioButton x:Name="Mp4Medium" GroupName="VideoFormat" Content="MP4 · 720p" />
+                        <z:ZidimiRadioButton x:Name="Mp4Medium" GroupName="VideoFormat" Content="MP4 · 720p" />
                         <TextBlock Grid.Column="1" Text="118 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
@@ -49,7 +49,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <RadioButton x:Name="Mp4Low" GroupName="VideoFormat" Content="MP4 · 480p" />
+                        <z:ZidimiRadioButton x:Name="Mp4Low" GroupName="VideoFormat" Content="MP4 · 480p" />
                         <TextBlock Grid.Column="1" Text="64 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
@@ -59,18 +59,18 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <RadioButton x:Name="AudioOnly" GroupName="VideoFormat" Content="{DynamicResource Lng.Dialogs.Video.AudioOnly}" />
+                        <z:ZidimiRadioButton x:Name="AudioOnly" GroupName="VideoFormat" Content="{DynamicResource Lng.Dialogs.Video.AudioOnly}" />
                         <TextBlock Grid.Column="1" Text="9 MB" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                     </Grid>
                 </Border>
-                <CheckBox x:Name="SubtitlesCheck" Content="{DynamicResource Lng.Dialogs.Video.Subtitles}" />
+                <z:ZidimiCheckBox x:Name="SubtitlesCheck" Content="{DynamicResource Lng.Dialogs.Video.Subtitles}" />
             </StackPanel>
         </Border>
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Video.Cancel}" Click="OnCancelClick" />
-                <Button Content="{DynamicResource Lng.Dialogs.FileInfo.Later}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnLaterClick" />
-                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Video.Download}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnDownloadClick" />
+                <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Video.Cancel}" Click="OnCancelClick" />
+                <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.FileInfo.Later}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnLaterClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.Video.Download}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnDownloadClick" />
             </StackPanel>
         </Border>
     </Grid>

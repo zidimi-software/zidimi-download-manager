@@ -30,8 +30,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Torrent.Source}" />
-                    <TextBox Grid.Column="2" x:Name="SourceBox" TextChanged="OnSourceChanged" />
-                    <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Torrent.ChooseFile}" Click="OnChooseFileClick" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="SourceBox" TextChanged="OnSourceChanged" />
+                    <z:ZidimiButton Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Torrent.ChooseFile}" Click="OnChooseFileClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 </Grid>
                 <Grid Grid.Row="1" Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -42,8 +42,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.SaveAt}" />
-                    <TextBox Grid.Column="2" x:Name="FolderBox" />
-                    <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Torrent.Change}" Click="OnChangeFolderClick" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="FolderBox" />
+                    <z:ZidimiButton Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Torrent.Change}" Click="OnChangeFolderClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 </Grid>
                 <Border Grid.Row="2" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource Design.Radius.Large}" Padding="{StaticResource Design.Padding.Horizontal12}">
                     <Grid>
@@ -67,8 +67,8 @@
                                            Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                             </Grid>
                         </Border>
-                        <ListBox Grid.Row="1" x:Name="FilesList" Background="Transparent" BorderThickness="0">
-                            <ListBox.ItemTemplate>
+                        <z:ZidimiListView Grid.Row="1" x:Name="FilesList" Background="Transparent" BorderThickness="0">
+                            <z:ZidimiListView.ItemTemplate>
                                 <DataTemplate>
                                     <Grid Height="34">
                                         <Grid.ColumnDefinitions>
@@ -77,27 +77,27 @@
                                             <ColumnDefinition Width="70" />
                                             <ColumnDefinition Width="110" />
                                         </Grid.ColumnDefinitions>
-                                        <CheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" />
+                                        <z:ZidimiCheckBox IsChecked="{Binding Selected, Mode=TwoWay}" VerticalAlignment="Center" />
                                         <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="{StaticResource Design.Font.Size.Nav}" Foreground="{DynamicResource TextPrimaryBrush}"
                                                    VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
-                                        <ComboBox Grid.Column="3" Height="26" ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority, Mode=TwoWay}" />
+                                        <z:ZidimiComboBox Grid.Column="3" Height="26" ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority, Mode=TwoWay}" />
                                     </Grid>
                                 </DataTemplate>
-                            </ListBox.ItemTemplate>
-                        </ListBox>
+                            </z:ZidimiListView.ItemTemplate>
+                        </z:ZidimiListView>
                     </Grid>
                 </Border>
-                <CheckBox Grid.Row="3" x:Name="SerialCheck" Content="{DynamicResource Lng.Dialogs.Torrent.Serial}" Margin="{StaticResource Design.Margin.Top10}" />
-                <CheckBox Grid.Row="4" x:Name="StopSeedCheck" Content="{DynamicResource Lng.Dialogs.Torrent.StopSeed}" IsChecked="True" Margin="{StaticResource Design.Margin.Top8}" />
+                <z:ZidimiCheckBox Grid.Row="3" x:Name="SerialCheck" Content="{DynamicResource Lng.Dialogs.Torrent.Serial}" Margin="{StaticResource Design.Margin.Top10}" />
+                <z:ZidimiCheckBox Grid.Row="4" x:Name="StopSeedCheck" Content="{DynamicResource Lng.Dialogs.Torrent.StopSeed}" IsChecked="True" Margin="{StaticResource Design.Margin.Top8}" />
             </Grid>
         </Border>
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <DockPanel LastChildFill="False">
                 <TextBlock x:Name="SummaryText" FontSize="{StaticResource Design.Font.Size.Small}" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.Cancel}" Click="OnCancelClick" />
-                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.FileInfo.Start}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnStartClick" />
+                    <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.FileInfo.Cancel}" Click="OnCancelClick" />
+                    <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.FileInfo.Start}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnStartClick" />
                 </StackPanel>
             </DockPanel>
         </Border>

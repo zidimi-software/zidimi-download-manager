@@ -12,6 +12,8 @@
     <Color x:Key="SurfaceColor">#FFFFFF</Color>
     <Color x:Key="SurfaceSecondaryColor">#F2F4F8</Color>
     <Color x:Key="BorderColor">#E0E3E9</Color>
+    <Color x:Key="ControlBorderColor">#C9CED8</Color>
+    <Color x:Key="StrongBorderColor">#868E9C</Color>
     <Color x:Key="RowLineColor">#ECEEF2</Color>
     <Color x:Key="ControlLineColor">#C9CED8</Color>
     <Color x:Key="InputLineColor">#868E9C</Color>
@@ -30,6 +32,7 @@
     <Color x:Key="SuccessColor">#17774A</Color>
     <Color x:Key="WarningColor">#8A5300</Color>
     <Color x:Key="DangerColor">#B3261E</Color>
+    <Color x:Key="DangerTextColor">#B3261E</Color>
     <Color x:Key="PausedColor">#868E9C</Color>
     <Color x:Key="TrackColor">#E4E7ED</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
@@ -47,6 +50,8 @@
     <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
     <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="{StaticResource SurfaceSecondaryColor}" />
     <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlBorderColor}" />
+    <SolidColorBrush x:Key="StrongBorderBrush" Color="{StaticResource StrongBorderColor}" />
     <SolidColorBrush x:Key="RowLineBrush" Color="{StaticResource RowLineColor}" />
     <SolidColorBrush x:Key="ControlLineBrush" Color="{StaticResource ControlLineColor}" />
     <SolidColorBrush x:Key="InputLineBrush" Color="{StaticResource InputLineColor}" />
@@ -65,12 +70,16 @@
     <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
     <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="DangerTextBrush" Color="{StaticResource DangerTextColor}" />
     <SolidColorBrush x:Key="PausedBrush" Color="{StaticResource PausedColor}" />
     <SolidColorBrush x:Key="TrackBrush" Color="{StaticResource TrackColor}" />
     <SolidColorBrush x:Key="OnDangerBrush" Color="{StaticResource OnDangerColor}" />
 
     <SolidColorBrush x:Key="DisabledSurfaceBrush" Color="{StaticResource DisabledSurfaceColor}" />
     <SolidColorBrush x:Key="DisabledTextBrush" Color="{StaticResource DisabledTextColor}" />
+
+    <SolidColorBrush x:Key="WindowChromeHoverBrush" Color="#1A000000" />
+    <SolidColorBrush x:Key="WindowChromePressedBrush" Color="#2E000000" />
 
     <SolidColorBrush x:Key="DialogOverlayBrush" Color="#66171B22" />
 </ResourceDictionary>

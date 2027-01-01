@@ -40,8 +40,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Url}" />
-                    <TextBox Grid.Column="2" x:Name="UrlBox" />
-                    <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Properties.Copy}" Click="OnCopyClick" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="UrlBox" />
+                    <z:ZidimiButton Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Properties.Copy}" Click="OnCopyClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -50,7 +50,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.SourcePage}" />
-                    <TextBox Grid.Column="2" x:Name="SourceBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="SourceBox" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -61,8 +61,8 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.SaveAt}" />
-                    <TextBox Grid.Column="2" x:Name="FolderBox" />
-                    <Button Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Properties.Open}" Click="OnOpenClick" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="FolderBox" />
+                    <z:ZidimiButton Grid.Column="4" Content="{DynamicResource Lng.Dialogs.Properties.Open}" Click="OnOpenClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -71,7 +71,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Account}" />
-                    <TextBox Grid.Column="2" x:Name="UserBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="UserBox" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -80,7 +80,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Password}" />
-                    <TextBox Grid.Column="2" x:Name="PassBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="PassBox" />
                 </Grid>
                 <Grid Margin="{StaticResource Design.Margin.RowBottom}">
                     <Grid.ColumnDefinitions>
@@ -89,7 +89,7 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Style="{StaticResource DialogLabel}" Text="{DynamicResource Lng.Dialogs.Properties.Note}" />
-                    <TextBox Grid.Column="2" x:Name="NoteBox" />
+                    <z:ZidimiTextBox Grid.Column="2" x:Name="NoteBox" />
                 </Grid>
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -105,10 +105,10 @@
         </Border>
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <DockPanel LastChildFill="False">
-                <Button Content="{DynamicResource Lng.Dialogs.Properties.ChangeUrl}" Click="OnChangeUrlClick" />
+                <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.Properties.ChangeUrl}" Click="OnChangeUrlClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.Properties.Cancel}" Click="OnCancelClick" />
-                    <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.Properties.Save}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnSaveClick" />
+                    <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.Properties.Cancel}" Click="OnCancelClick" />
+                    <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.Properties.Save}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnSaveClick" />
                 </StackPanel>
             </DockPanel>
         </Border>

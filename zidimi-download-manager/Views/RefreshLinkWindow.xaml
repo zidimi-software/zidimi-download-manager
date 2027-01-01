@@ -27,9 +27,9 @@
         </Border>
         <Border Grid.Row="1" Style="{StaticResource DialogFooter}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Style="{StaticResource TGhostButton}" Content="{DynamicResource Lng.Dialogs.RefreshLink.Cancel}" Click="OnCancelClick" />
-                <Button Content="{DynamicResource Lng.Dialogs.RefreshLink.PasteManual}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnPasteClick" />
-                <Button Style="{StaticResource TPrimaryButton}" Content="{DynamicResource Lng.Dialogs.RefreshLink.OpenPage}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenPageClick" />
+                <z:ZidimiButton Style="{StaticResource ZidimiSubtleButtonStyle}" Content="{DynamicResource Lng.Dialogs.RefreshLink.Cancel}" Click="OnCancelClick" />
+                <z:ZidimiButton Content="{DynamicResource Lng.Dialogs.RefreshLink.PasteManual}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnPasteClick" Style="{StaticResource ZidimiSecondaryButtonStyle}" />
+                <z:ZidimiButton Style="{StaticResource ZidimiPrimaryButtonStyle}" Content="{DynamicResource Lng.Dialogs.RefreshLink.OpenPage}" Margin="{StaticResource Design.Margin.InlineStart}" Click="OnOpenPageClick" />
             </StackPanel>
         </Border>
     </Grid>

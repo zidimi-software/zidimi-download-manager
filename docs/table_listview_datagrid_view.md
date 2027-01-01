@@ -10,6 +10,7 @@ Bộ nguyên tắc dùng chung cho mọi project giao diện desktop/WPF. Tài l
 - **Canh chỉnh theo kiểu dữ liệu.** Tên, mô tả, đường dẫn canh trái. Số, dung lượng, tốc độ, thời gian, ngày tháng canh phải và dùng số có bề rộng cố định (tabular) nếu có.
 - **Trạng thái không phụ thuộc vào màu.** Mọi trạng thái luôn có chữ hoặc biểu tượng đi kèm màu; người dùng vẫn hiểu khi không phân biệt được màu.
 - **Bảng chính tràn viền, bảng phụ có khung.** Bảng chính chiếm toàn bộ vùng nội dung, không viền ngoài. Bảng đặt trong dialog/tab/thẻ được bọc trong khung bo góc.
+- **Tràn chiều ngang thì có thanh cuộn ngang.** Khi tổng chiều rộng các cột vượt quá chiều rộng bảng (do resize, thêm cột, thu hẹp cửa sổ hoặc DPI lớn), bảng phải hiện thanh cuộn ngang và cho cuộn xem phần còn lại. Không cắt mất cột, không ép cột xuống dưới mức tối thiểu để tránh thanh cuộn. Header phải cuộn ngang cùng dữ liệu để cột và tiêu đề luôn thẳng hàng.
 - **Tương tác nhẹ.** Hover và selected chỉ đổi nền hoặc độ đậm nhẹ, không đổi chữ sang màu tương phản mạnh, không thêm viền nhấn quanh dòng. Focus phải nhìn thấy được và không chỉ dựa vào màu.
 - **Dùng token của project.** Khoảng cách, bo góc, cỡ chữ, màu nền, màu chữ, màu trạng thái đều lấy từ theme/token. Không viết giá trị màu trực tiếp trong control.
 - **Có trạng thái rỗng, đang tải và lỗi.** Không để bảng trống không thông báo; khi đang tải hiển thị placeholder hoặc tiến trình, khi lỗi hiển thị lý do và cách xử lý tiếp.
@@ -54,7 +55,8 @@ Quy tắc chữ: tên cột và nội dung dùng cùng hệ font của ứng d�
 - **Double-click đường phân cách:** tự động vừa với nội dung dài nhất của cột (auto-fit), có giới hạn trên để tránh cột quá dài.
 - **Không resize chiều cao dòng.** Chiều cao dòng do giao diện quy định, người dùng không kéo thay đổi.
 - **Lưu trạng thái:** lưu chiều rộng cột theo người dùng hoặc theo từng màn hình; khi mở lại phải khôi phục. Nếu dữ liệu hoặc danh sách cột thay đổi, giá trị không hợp lệ thì tự quay về mặc định.
-- **Hiển thị trong lúc kéo:** không lag, không làm nhảy bố cục ngoài bảng; các cột bên phải dịch chuyển mượt, không xuất hiện thanh cuộn ngang nếu không cần thiết.
+- **Hiển thị trong lúc kéo:** không lag, không làm nhảy bố cục ngoài bảng; các cột bên phải dịch chuyển mượt. Chỉ hiện thanh cuộn ngang khi tổng chiều rộng cột thực sự vượt quá chiều rộng khả dụng của bảng; khi thu hẹp lại mà vừa đủ thì thanh cuộn tự ẩn.
+- **Tràn chiều ngang:** cho phép kéo cột rộng hơn bảng. Nếu tổng chiều rộng các cột lớn hơn chiều rộng vùng hiển thị, bật thanh cuộn ngang thay vì ép cột hoặc cắt nội dung. Thanh cuộn ngang dùng chung hàng cuộn với dữ liệu, header cuộn đồng bộ với các dòng. Vùng cuộn phải chừa chỗ cho thanh cuộn dọc để thanh cuộn ngang không đè lên cột cuối.
 - **Bàn phím và trợ năng:** cho phép điều chỉnh độ rộng bằng bàn phím nếu nền tảng hỗ trợ; thông báo kích thước hiện tại cho trình đọc màn hình khi cần.
 
 ### 3.3. Thay đổi thứ tự cột (reorder)
@@ -124,7 +126,7 @@ Quy tắc chữ: tên cột và nội dung dùng cùng hệ font của ứng d�
 
 1. Header 28-30px, chữ 11.5 SemiBold, chỉ kẻ dưới; dòng 34px, chữ 12px, kẻ dưới; không kẻ dọc, không zebra.
 2. Cột tên co giãn (`*` hoặc min-width hợp lý); cột số/ngày có bề rộng cố định và canh phải; cột trạng thái có chữ đi kèm màu.
-3. Resize cột: kéo được đường phân cách, có min-width, double-click auto-fit, không resize chiều cao dòng, lưu chiều rộng.
+3. Resize cột: kéo được đường phân cách, có min-width, double-click auto-fit, không resize chiều cao dòng, lưu chiều rộng. Khi tổng chiều rộng cột vượt chiều rộng bảng phải hiện thanh cuộn ngang (`HorizontalScrollBarVisibility=Auto` với WPF, `ScrollBars=Both` hoặc tự động với WinForms), header cuộn ngang đồng bộ với dữ liệu, không cắt cột và không ép cột dưới `MinWidth`.
 4. Reorder cột: kéo thả header có chỉ báo vị trí, khóa cột checkbox/hành động, binding theo khoá cột, lưu thứ tự.
 5. Sort: click header đổi hướng, có chỉ báo, không xung đột với reorder, lưu hoặc reset được.
 6. Ẩn/hiện cột: có menu chọn cột, giữ tối thiểu một cột, lưu trạng thái, có "Đặt lại cột".

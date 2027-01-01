@@ -590,7 +590,7 @@
                                           BorderThickness="0"
                                           Padding="0"
                                           AlternatingRowBackground="Transparent"
-                                          HorizontalScrollBarVisibility="Disabled"
+                                          HorizontalScrollBarVisibility="Auto"
                                           VerticalScrollBarVisibility="Auto"
                                           ColumnHeaderStyle="{StaticResource DownloadHeaderStyle}"
                                           CellStyle="{StaticResource DownloadCellStyle}"

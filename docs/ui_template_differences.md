@@ -5,6 +5,8 @@ This document lists how the current application UI differs from the design templ
 Sources compared:
 
 - Template artboards: `docs/ui_template/code/*.dc.html` and `canvas.json`
+- Template screenshots: all 28 images in `docs/ui_template/images`
+- Application screenshots in `screenshot/`
 - WPF application: `zidimi-download-manager/*.xaml`, `Views/*.xaml`, `Themes/*.xaml`
 - Browser extension: `extension/popup.html`, `extension/options.html`, `extension/background.js`, `extension/content.js`, `extension/_locales/*`
 
@@ -59,6 +61,8 @@ The template artboards use Vietnamese as their default language. The app support
 | Seeds/Peers | not present | 86 |
 | Date Added | 76 | 90 |
 
+- **Sidebar:** in the template only the top "All downloads" row has a caret; the category and queue rows are text-only. The app shows an expand arrow column and a 15px icon on every row (category icons, plus the top row showing a download icon instead of the template caret).
+- **Status bar:** the app adds a queue note after the active count (for example "Night queue: running"). The template shows only the speed and active file count on the left.
 - **File-type badge:** the template draws a 30px-wide bordered chip in each row (`border: 1px solid #C9CED8`, radius 3, font 9 bold). The app uses `ZidimiBadge` at height 16 with transparent background and no border, so rows show a plain shortened extension label instead of a framed tile.
 - Non-torrent rows show the Seeds/Peers value as a dash.
 - Row height (34), header height (28), status progress bar (52x6), sidebar width (170), bottom details panel (146), toolbar height (58) and status bar height (28) match the template.
@@ -80,6 +84,7 @@ App order: Pause / Resume (single combined item), Retry download, separator, Ope
 
 Differences:
 
+- Delete uses the normal menu text colour in the app; the template draws it in the danger red.
 - Pause and Resume are combined into one item.
 - Adds "Details" (opens the info dialog) and "File info".
 - Uses "Retry download" where the template has "Download again".
@@ -103,7 +108,7 @@ Matches the template fields and footer: URL, file summary card (32x36 extension 
 
 App additions and differences:
 
-- The template dialog is a fixed 560x490 window inside a title bar. The app renders an in-window overlay card 560 wide with automatic height, so it grows when extra content is visible. The overlay header has no close button.
+- The template dialog is a fixed 560x490 window inside a title bar with the app icon and a close button. The app renders an in-window overlay card 560 wide with automatic height, so it grows when extra content is visible. The overlay header has no app icon or close button.
 - Optional video preview card when the URL points to a video (104x60 thumbnail, title, metadata, quality combo box). The template has no video preview inside Add link because it uses a separate Video dialog.
 - Inline validation errors below the URL, folder and other fields, plus a server probe state ("Checking server...").
 - The Queue select is populated from saved schedules plus "Download now" and defaults to "Download now". The template shows a fixed two-option select: "Download now" and "Night".
@@ -138,6 +143,9 @@ Differences on the Schedule tab:
 - The app adds an "Schedule enabled" checkbox next to the start/stop row. The template has no enabled toggle.
 - The template start/stop checkboxes are plain controls; in the app they are checked and not bound to settings. Start and stop times are always text boxes.
 - The app adds "Auto sort (smallest file first)" checkbox and an "After queue finishes" combo box with eight choices: Do nothing, Sleep, Hibernate, Shut down, Lock screen, Exit app, Run command, Sound. It also adds a text box for the command to run.
+- The command text box is always visible and has no label. When "When queue finishes" is set to Do nothing (or any action other than Run command) it still shows as an empty full-width input, which looks broken; the template has no such field.
+- The template start and stop time inputs show a clock icon inside the right edge; the app uses plain text boxes.
+- The template artboard lists four sample queues (Night queue, Main queue, Video weekend, Web sync); the app seeds only Night queue and Main queue, and new queues can be added with New.
 - The rest matches: Run once / Recurring sync radios, seven day checkboxes, retry count per failed file, Open when done, Disconnect network when done, Exit app when done, and the "When finished" checkbox with Sleep / Shut down / Hibernate combo.
 
 The Files in queue tab matches the template: simultaneous file count select, table (# / name / size), Move up / Move down / Remove from queue.
@@ -243,7 +251,7 @@ The same overlay approach is used for Add link, Batch, Pattern, About and Extens
 
 - App window is 292x202 with a 16px transparent margin, leaving a 260x170 outer card. The template artboard is a flat 260x170 surface (`#EEF0F4`) with 16px padding.
 - The app draws a visible rounded outer card with 1px border and uses 12px inner padding; the template has no outer border or card around the whole widget and uses 16px padding.
-- Top status card: same layout (speed left, file count right, 6px progress bar below) and same 12px padding.
+- Top status card: same layout (speed left, file count right, 6px progress bar below) and same 12px padding, but the template also has a blue rounded download icon tile to the left of the speed; the app card has no icon.
 - Drop zone border: the app uses a solid 1.5px `ControlLineBrush`; the template uses a 1.5px dashed `#868E9C` border.
 
 ## App-only dialogs
@@ -309,4 +317,7 @@ These have no template artboard:
 17. Toast action buttons: Open file, Open folder, Get new link.
 18. Delete / Duplicate dialogs: separate dialog windows with title bar buttons (app uses overlays).
 19. Extension context menu: Add to night queue.
-20. Mini drop box: flat 260x170 surface with 16px padding and dashed drop zone.
+20. Mini drop box: flat 260x170 surface with 16px padding, dashed drop zone and a blue download icon tile in the status card.
+21. Scheduler: clock icons inside the start and stop time inputs; hide the command box unless an action that needs it is selected.
+22. Row context menu: danger red colour on the Delete item.
+23. Main sidebar: text-only category and queue rows with a caret on the top row instead of an icon on every row.

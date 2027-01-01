@@ -1184,22 +1184,45 @@ public sealed class MainViewModel : ViewModelBase
             return 0;
         }
 
+        if (_sortField == SortField.Remaining)
+        {
+            var leftSeconds = left.RemainingSortSeconds;
+            var rightSeconds = right.RemainingSortSeconds;
+
+            if (leftSeconds < 0 || rightSeconds < 0)
+            {
+                if (leftSeconds < 0 && rightSeconds < 0)
+                {
+                    return 0;
+                }
+
+                // Unknown ETA always sorts to the end, in both directions.
+                return leftSeconds < 0 ? 1 : -1;
+            }
+
+            var eta = leftSeconds.CompareTo(rightSeconds);
+            return _sortAscending ? eta : -eta;
+        }
+
         var result = _sortField switch
         {
             SortField.Name => string.Compare(
                 left.FileName,
                 right.FileName,
                 StringComparison.CurrentCultureIgnoreCase),
-            SortField.Size => right.Model.TotalBytes.CompareTo(left.Model.TotalBytes),
+            SortField.Size => left.Model.TotalBytes.CompareTo(right.Model.TotalBytes),
             SortField.AddedTime => left.Model.CreatedAtUtc.CompareTo(right.Model.CreatedAtUtc),
             SortField.Status => ((int)left.Model.Status).CompareTo((int)right.Model.Status),
-            SortField.Speed => right.Model.CurrentSpeedBytesPerSecond
-                .CompareTo(left.Model.CurrentSpeedBytesPerSecond),
-            SortField.Progress => right.ProgressPercent.CompareTo(left.ProgressPercent),
+            SortField.Speed => left.Model.CurrentSpeedBytesPerSecond
+                .CompareTo(right.Model.CurrentSpeedBytesPerSecond),
+            SortField.Progress => left.ProgressPercent.CompareTo(right.ProgressPercent),
+            SortField.SeedsPeers => left.SeedCount != right.SeedCount
+                ? left.SeedCount.CompareTo(right.SeedCount)
+                : left.PeerCount.CompareTo(right.PeerCount),
             _ => 0
         };
 
-        return _sortAscending ? -result : result;
+        return _sortAscending ? result : -result;
     }
 
     public bool IsListEmpty => Items.Count == 0 || Items.All(item => !ApplyFilter(item));

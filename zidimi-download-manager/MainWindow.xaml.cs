@@ -1,8 +1,12 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using Zidimi.DownloadManager.Localization;
 using Zidimi.DownloadManager.Models;
 using Zidimi.DownloadManager.Services;
@@ -34,7 +38,33 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
     private DownloadItem? _duplicatePending;
     private bool _duplicateStart = true;
     private readonly Dictionary<Guid, DownloadDetailsWindow> _detailWindows = [];
+    private readonly DispatcherTimer _columnSaveTimer;
+    private ContextMenu? _headerMenu;
+    private bool _restoringColumns;
     private bool _forceExit;
+
+    private static readonly (string Key, double Width, double MinWidth)[] DefaultDownloadColumns =
+    [
+        ("Name", 0, 140),
+        ("Size", 78, 60),
+        ("Status", 118, 100),
+        ("Speed", 72, 64),
+        ("Remaining", 92, 80),
+        ("SeedsPeers", 86, 80),
+        ("Added", 90, 80)
+    ];
+
+    private static readonly Dictionary<string, SortField> ColumnSortFields =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Name"] = SortField.Name,
+            ["Size"] = SortField.Size,
+            ["Status"] = SortField.Status,
+            ["Speed"] = SortField.Speed,
+            ["Remaining"] = SortField.Remaining,
+            ["SeedsPeers"] = SortField.SeedsPeers,
+            ["Added"] = SortField.AddedTime
+        };
 
     public MainWindow(
         MainViewModel viewModel,
@@ -125,6 +155,14 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
             speedLimitProvider: () => _viewModel.SpeedLimitStatusText);
 
         DataContext = viewModel;
+
+        _columnSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
+        _columnSaveTimer.Tick += (_, _) =>
+        {
+            _columnSaveTimer.Stop();
+            PersistDownloadColumns();
+        };
+        InitDownloadColumns();
 
         viewModel.AddRequested += (_, _) => OpenAddDialog(null);
         viewModel.BatchRequested += (_, _) => OpenBatchDialog();
@@ -808,9 +846,346 @@ public partial class MainWindow : Zidimi.UI.Wpf.Controls.Window.ZidimiWindow
     public void PersistOnExit()
     {
         _trayService.Dispose();
+        _settings.Settings.DownloadListColumns = CaptureDownloadColumns();
+        _settings.SaveAsync().GetAwaiter().GetResult();
         // Park active operations first so segment positions settle, then flush once.
         _engine.ShutdownAsync().GetAwaiter().GetResult();
         _viewModel.SaveNowBlocking();
+    }
+
+    // ------------------------------------------------------------ download list columns
+
+    private IEnumerable<DataGridColumn> DownloadColumns =>
+        ItemsList.Columns.Cast<DataGridColumn>();
+
+    private static string ColumnKey(DataGridColumn column) =>
+        column.SortMemberPath ?? string.Empty;
+
+    private DataGridColumn? GetDownloadColumn(string key) =>
+        DownloadColumns.FirstOrDefault(column =>
+            string.Equals(ColumnKey(column), key, StringComparison.OrdinalIgnoreCase));
+
+    private void InitDownloadColumns()
+    {
+        _headerMenu = FindResource("DownloadHeaderMenu") as ContextMenu;
+        if (_headerMenu is not null)
+        {
+            _headerMenu.Opened += OnDownloadHeaderMenuOpened;
+        }
+
+        ItemsList.Sorting += OnDownloadGridSorting;
+        ItemsList.ColumnReordered += OnDownloadColumnReordered;
+
+        RestoreDownloadColumns();
+
+        var widthDescriptor = DependencyPropertyDescriptor.FromProperty(
+            DataGridColumn.WidthProperty,
+            typeof(DataGridColumn));
+        foreach (var column in DownloadColumns)
+        {
+            widthDescriptor?.AddValueChanged(column, OnDownloadColumnWidthChanged);
+        }
+
+        _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        UpdateSortIndicators();
+    }
+
+    private void RestoreDownloadColumns()
+    {
+        _restoringColumns = true;
+        try
+        {
+            var saved = _settings.Settings.DownloadListColumns;
+            if (saved is not { Count: > 0 })
+            {
+                return;
+            }
+
+            var map = new Dictionary<string, ColumnLayout>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in saved)
+            {
+                if (!string.IsNullOrWhiteSpace(item.Key))
+                {
+                    map[item.Key] = item;
+                }
+            }
+
+            foreach (var column in DownloadColumns)
+            {
+                var key = ColumnKey(column);
+                if (!map.TryGetValue(key, out var state))
+                {
+                    continue;
+                }
+
+                if (state.Width > 0 && !double.IsNaN(state.Width) && !double.IsInfinity(state.Width))
+                {
+                    var min = column.MinWidth > 0 ? column.MinWidth : 44;
+                    column.Width = new DataGridLength(
+                        Math.Clamp(state.Width, min, 1600),
+                        DataGridLengthUnitType.Pixel);
+                }
+
+                if (!string.Equals(key, "Name", StringComparison.OrdinalIgnoreCase))
+                {
+                    column.Visibility = state.Visible ? Visibility.Visible : Visibility.Collapsed;
+                }
+            }
+
+            var ordered = DownloadColumns
+                .Select((column, index) => (
+                    column,
+                    index,
+                    savedIndex: map.TryGetValue(ColumnKey(column), out var state)
+                        ? state.DisplayIndex
+                        : index))
+                .OrderBy(entry => entry.savedIndex)
+                .ThenBy(entry => entry.index)
+                .Select(entry => entry.column)
+                .ToList();
+
+            for (var i = 0; i < ordered.Count; i++)
+            {
+                ordered[i].DisplayIndex = i;
+            }
+        }
+        finally
+        {
+            _restoringColumns = false;
+        }
+    }
+
+    private List<ColumnLayout> CaptureDownloadColumns() =>
+        DownloadColumns.Select(column =>
+        {
+            var key = ColumnKey(column);
+            var width = column.Width.IsAbsolute
+                ? column.Width.Value
+                : column.ActualWidth;
+            if (double.IsNaN(width) || double.IsInfinity(width) || width <= 0)
+            {
+                width = column.Width.DisplayValue > 0
+                    ? column.Width.DisplayValue
+                    : column.MinWidth;
+            }
+
+            var min = column.MinWidth > 0 ? column.MinWidth : 44;
+            return new ColumnLayout
+            {
+                Key = key,
+                Width = Math.Clamp(width, min, 1600),
+                DisplayIndex = column.DisplayIndex,
+                Visible = column.Visibility == Visibility.Visible
+            };
+        }).ToList();
+
+    private void PersistDownloadColumns()
+    {
+        if (_restoringColumns)
+        {
+            return;
+        }
+
+        _settings.Settings.DownloadListColumns = CaptureDownloadColumns();
+        _ = _settings.SaveAsync();
+    }
+
+    private void ScheduleColumnSave()
+    {
+        if (_restoringColumns)
+        {
+            return;
+        }
+
+        _columnSaveTimer.Stop();
+        _columnSaveTimer.Start();
+    }
+
+    private void OnDownloadColumnWidthChanged(object? sender, EventArgs e) => ScheduleColumnSave();
+
+    private void OnDownloadColumnReordered(object? sender, DataGridColumnEventArgs e) =>
+        ScheduleColumnSave();
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(MainViewModel.SortField) or nameof(MainViewModel.SortAscending))
+        {
+            UpdateSortIndicators();
+        }
+    }
+
+    private void OnDownloadGridSorting(object sender, DataGridSortingEventArgs e)
+    {
+        e.Handled = true;
+        if (!ColumnSortFields.TryGetValue(ColumnKey(e.Column), out var field))
+        {
+            return;
+        }
+
+        if (_viewModel.SortField == field)
+        {
+            _viewModel.SortAscending = !_viewModel.SortAscending;
+        }
+        else
+        {
+            _viewModel.SortField = field;
+            _viewModel.SortAscending = true;
+        }
+
+        UpdateSortIndicators();
+    }
+
+    private void UpdateSortIndicators()
+    {
+        foreach (var column in DownloadColumns)
+        {
+            var active = ColumnSortFields.TryGetValue(ColumnKey(column), out var field) &&
+                         field == _viewModel.SortField;
+            column.SortDirection = active
+                ? _viewModel.SortAscending
+                    ? ListSortDirection.Ascending
+                    : ListSortDirection.Descending
+                : null;
+        }
+    }
+
+    private void OnDownloadColumnHeaderDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is not DataGridColumnHeader header || header.Column is null)
+        {
+            return;
+        }
+
+        var position = e.GetPosition(header);
+        if (header.ActualWidth - position.X > 10)
+        {
+            return;
+        }
+
+        AutoFitDownloadColumn(header.Column);
+        e.Handled = true;
+    }
+
+    private void AutoFitDownloadColumn(DataGridColumn column)
+    {
+        var min = column.MinWidth > 0 ? column.MinWidth : 44;
+        column.Width = DataGridLength.Auto;
+        Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+        {
+            if (column.ActualWidth > 420)
+            {
+                column.Width = new DataGridLength(420, DataGridLengthUnitType.Pixel);
+            }
+            else if (column.ActualWidth < min)
+            {
+                column.Width = new DataGridLength(min, DataGridLengthUnitType.Pixel);
+            }
+
+            PersistDownloadColumns();
+        }));
+    }
+
+    private void OnColumnsMenuOpened(object sender, RoutedEventArgs e)
+    {
+        if (sender is MenuItem item)
+        {
+            PopulateColumnsMenu(item.Items);
+        }
+    }
+
+    private void OnDownloadHeaderMenuOpened(object sender, RoutedEventArgs e)
+    {
+        if (sender is ContextMenu menu)
+        {
+            PopulateColumnsMenu(menu.Items);
+        }
+    }
+
+    private void PopulateColumnsMenu(ItemCollection items)
+    {
+        items.Clear();
+
+        foreach (var column in DownloadColumns.OrderBy(c => c.DisplayIndex))
+        {
+            var key = ColumnKey(column);
+            var menuItem = new MenuItem
+            {
+                Header = _localization["Columns." + key],
+                IsCheckable = true,
+                IsChecked = column.Visibility == Visibility.Visible,
+                IsEnabled = !string.Equals(key, "Name", StringComparison.OrdinalIgnoreCase),
+                Tag = column
+            };
+            menuItem.Click += OnToggleColumnVisibilityClick;
+            items.Add(menuItem);
+        }
+
+        items.Add(new Separator());
+        var reset = new MenuItem { Header = _localization["Columns.Reset"] };
+        reset.Click += OnResetColumnsClick;
+        items.Add(reset);
+    }
+
+    private void OnToggleColumnVisibilityClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem { Tag: DataGridColumn column })
+        {
+            return;
+        }
+
+        if (string.Equals(ColumnKey(column), "Name", StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        column.Visibility = column.Visibility == Visibility.Visible
+            ? Visibility.Collapsed
+            : Visibility.Visible;
+        PersistDownloadColumns();
+    }
+
+    private void OnResetColumnsClick(object sender, RoutedEventArgs e) => ResetDownloadColumns();
+
+    private void ResetDownloadColumns()
+    {
+        _restoringColumns = true;
+        try
+        {
+            foreach (var (key, width, minWidth) in DefaultDownloadColumns)
+            {
+                var column = GetDownloadColumn(key);
+                if (column is null)
+                {
+                    continue;
+                }
+
+                column.Visibility = Visibility.Visible;
+                column.SortDirection = null;
+                column.MinWidth = minWidth;
+                column.Width = string.Equals(key, "Name", StringComparison.OrdinalIgnoreCase)
+                    ? new DataGridLength(1, DataGridLengthUnitType.Star)
+                    : new DataGridLength(width, DataGridLengthUnitType.Pixel);
+            }
+
+            var ordered = DownloadColumns
+                .OrderBy(column => Array.FindIndex(
+                    DefaultDownloadColumns,
+                    entry => string.Equals(entry.Key, ColumnKey(column), StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+            for (var i = 0; i < ordered.Count; i++)
+            {
+                ordered[i].DisplayIndex = i;
+            }
+        }
+        finally
+        {
+            _restoringColumns = false;
+        }
+
+        _viewModel.SortField = SortField.AddedTime;
+        _viewModel.SortAscending = false;
+        UpdateSortIndicators();
+        PersistDownloadColumns();
     }
 
     protected override void OnClosing(CancelEventArgs e)

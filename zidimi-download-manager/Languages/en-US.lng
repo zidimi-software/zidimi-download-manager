@@ -154,6 +154,8 @@ Speed=Speed
 Remaining=Time Left
 SeedsPeers=Seeds/Peers
 Added=Date added
+Menu=Columns
+Reset=Reset columns
 
 [Details]
 FileName=File name

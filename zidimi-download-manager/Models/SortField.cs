@@ -10,7 +10,9 @@ public enum SortField
     AddedTime,
     Status,
     Speed,
-    Progress
+    Progress,
+    Remaining,
+    SeedsPeers
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]

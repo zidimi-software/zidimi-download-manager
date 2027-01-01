@@ -182,6 +182,26 @@ public sealed class DownloadItemViewModel : ObservableObject
     public string SeedsPeersText =>
         Model.IsTorrent ? $"{_seedCount}/{_peerCount}" : "—";
 
+    public int SeedCount => _seedCount;
+
+    public int PeerCount => _peerCount;
+
+    /// <summary>Seconds left for the active transfer, or -1 when unknown.</summary>
+    public double RemainingSortSeconds
+    {
+        get
+        {
+            if (_status != DownloadStatus.Downloading ||
+                _totalBytes <= 0 ||
+                _speedBytesPerSecond < 1024)
+            {
+                return -1;
+            }
+
+            return (_totalBytes - _downloadedBytes) / _speedBytesPerSecond;
+        }
+    }
+
     public string EtaText
     {
         get

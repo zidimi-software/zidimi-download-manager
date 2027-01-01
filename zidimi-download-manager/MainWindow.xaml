@@ -236,6 +236,8 @@
                       Command="{Binding Main.DeleteCommand}" CommandParameter="{Binding}" />
         </ContextMenu>
 
+        <ContextMenu x:Key="DownloadHeaderMenu" />
+
         <Style x:Key="DownloadHeaderStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource ZidimiDataGridColumnHeaderStyle}">
             <Setter Property="Height" Value="28" />
             <Setter Property="Background" Value="Transparent" />
@@ -245,6 +247,49 @@
             <Setter Property="Padding" Value="{StaticResource Design.Padding.Small}" />
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="ContextMenu" Value="{StaticResource DownloadHeaderMenu}" />
+            <EventSetter Event="MouseDoubleClick" Handler="OnDownloadColumnHeaderDoubleClick" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridColumnHeader">
+                        <Grid Background="Transparent">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ContentPresenter Grid.Column="0"
+                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <Grid Grid.Column="1" VerticalAlignment="Center">
+                                        <Path x:Name="SortArrowAsc" Width="8" Height="4" Margin="4,0,0,0"
+                                              Data="M 0,4 L 4,0 L 8,4 Z" Stretch="Fill"
+                                              Fill="{DynamicResource TextMutedBrush}" Visibility="Collapsed" />
+                                        <Path x:Name="SortArrowDesc" Width="8" Height="4" Margin="4,0,0,0"
+                                              Data="M 0,0 L 4,4 L 8,0 Z" Stretch="Fill"
+                                              Fill="{DynamicResource TextMutedBrush}" Visibility="Collapsed" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                            <Thumb x:Name="PART_RightHeaderGripper"
+                                   HorizontalAlignment="Right" Width="8" Margin="0,0,-4,0"
+                                   Background="Transparent" Opacity="0" Cursor="SizeWE" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="SortDirection" Value="Ascending">
+                                <Setter TargetName="SortArrowAsc" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="SortDirection" Value="Descending">
+                                <Setter TargetName="SortArrowDesc" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
         <Style x:Key="DownloadHeaderRightStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource DownloadHeaderStyle}">
             <Setter Property="HorizontalContentAlignment" Value="Right" />
@@ -319,6 +364,7 @@
                 <MenuItem Header="{DynamicResource Lng.Menu.View}">
                     <MenuItem Header="{DynamicResource Lng.Menu.Find}" InputGestureText="Ctrl+F" Command="{Binding FocusSearchCommand}" />
                     <MenuItem Header="{DynamicResource Lng.Toolbar.SortTooltip}" Command="{Binding ToggleSortDirectionCommand}" />
+                    <MenuItem x:Name="ColumnsMenuItem" Header="{DynamicResource Lng.Columns.Menu}" SubmenuOpened="OnColumnsMenuOpened" />
                     <MenuItem Header="{DynamicResource Lng.Menu.MiniBox}" Click="OnMiniBoxClick" />
                     <Separator />
                     <MenuItem Header="{DynamicResource Lng.Menu.Theme}">
@@ -533,8 +579,10 @@
                                           GridLinesVisibility="None"
                                           CanUserAddRows="False"
                                           CanUserDeleteRows="False"
-                                          CanUserReorderColumns="False"
-                                          CanUserSortColumns="False"
+                                          CanUserResizeColumns="True"
+                                          CanUserResizeRows="False"
+                                          CanUserReorderColumns="True"
+                                          CanUserSortColumns="True"
                                           RowHeaderWidth="0"
                                           RowHeight="34"
                                           ColumnHeaderHeight="28"
@@ -548,7 +596,7 @@
                                           CellStyle="{StaticResource DownloadCellStyle}"
                                           RowStyle="{StaticResource DownloadRowStyle}">
                             <z:ZidimiDataGrid.Columns>
-                                <DataGridTemplateColumn Header="{DynamicResource Lng.Columns.Name}" Width="*" MinWidth="140">
+                                <DataGridTemplateColumn Header="{DynamicResource Lng.Columns.Name}" SortMemberPath="Name" Width="*" MinWidth="140">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vm:DownloadItemViewModel}">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" ToolTip="{Binding FileName}">
@@ -563,12 +611,12 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
 
-                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Size}" Width="78"
+                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Size}" SortMemberPath="Size" Width="78" MinWidth="60"
                                                     Binding="{Binding SizeShortText, Mode=OneWay}"
                                                     HeaderStyle="{StaticResource DownloadHeaderRightStyle}"
                                                     ElementStyle="{StaticResource DownloadCellTextRight}" />
 
-                                <DataGridTemplateColumn Header="{DynamicResource Lng.Columns.Status}" Width="118">
+                                <DataGridTemplateColumn Header="{DynamicResource Lng.Columns.Status}" SortMemberPath="Status" Width="118" MinWidth="100">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate DataType="{x:Type vm:DownloadItemViewModel}">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -610,22 +658,22 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
 
-                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Speed}" Width="72"
+                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Speed}" SortMemberPath="Speed" Width="72" MinWidth="64"
                                                     Binding="{Binding SpeedText, Mode=OneWay}"
                                                     HeaderStyle="{StaticResource DownloadHeaderRightStyle}"
                                                     ElementStyle="{StaticResource DownloadCellTextRight}" />
 
-                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Remaining}" Width="92"
+                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Remaining}" SortMemberPath="Remaining" Width="92" MinWidth="80"
                                                     Binding="{Binding EtaShortText, Mode=OneWay}"
                                                     HeaderStyle="{StaticResource DownloadHeaderRightStyle}"
                                                     ElementStyle="{StaticResource DownloadCellTextRight}" />
 
-                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.SeedsPeers}" Width="86"
+                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.SeedsPeers}" SortMemberPath="SeedsPeers" Width="86" MinWidth="80"
                                                     Binding="{Binding SeedsPeersText, Mode=OneWay}"
                                                     HeaderStyle="{StaticResource DownloadHeaderRightStyle}"
                                                     ElementStyle="{StaticResource DownloadCellTextRight}" />
 
-                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Added}" Width="90"
+                                <DataGridTextColumn Header="{DynamicResource Lng.Columns.Added}" SortMemberPath="Added" Width="90" MinWidth="80"
                                                     Binding="{Binding DateAddedText, Mode=OneWay}"
                                                     HeaderStyle="{StaticResource DownloadHeaderRightStyle}"
                                                     ElementStyle="{StaticResource DownloadCellTextMutedRight}" />

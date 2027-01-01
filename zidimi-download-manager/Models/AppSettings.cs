@@ -24,6 +24,14 @@ public enum CompletionAction
     ExitApp
 }
 
+public sealed class ColumnLayout
+{
+    public string Key { get; set; } = string.Empty;
+    public double Width { get; set; }
+    public int DisplayIndex { get; set; }
+    public bool Visible { get; set; } = true;
+}
+
 public sealed class SiteCredential
 {
     public string Pattern { get; set; } = string.Empty;
@@ -133,6 +141,9 @@ public sealed class AppSettings
     // Sort
     public SortField SortField { get; set; } = SortField.AddedTime;
     public bool SortAscending { get; set; }
+
+    // Main download list column layout (width, order, visibility)
+    public List<ColumnLayout> DownloadListColumns { get; set; } = [];
 
     public const string DefaultUserAgent =
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
